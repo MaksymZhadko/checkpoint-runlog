@@ -1,0 +1,20 @@
+.route-layout{display:grid;grid-template-columns:minmax(235px,.8fr) minmax(0,1.7fr);align-items:start;gap:1rem}
+.route-directory .manager-head,.route-detail .manager-head{padding-bottom:.5rem}
+.route-search-controls,.route-resource-links,.route-actions,.route-flag>div:first-child,.route-timing-row{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.route-search-controls,.route-resource-links{padding:.65rem 1.15rem 1rem}
+.route-search-controls .search{flex:1 1 11rem;min-width:0}.route-search-controls .search input{width:100%}
+.route-search-controls select{padding:.52rem .5rem;border:1px solid #43434b;border-radius:5px;background:#202124;color:var(--text);max-width:100%}
+.route-resource-links{padding-top:.15rem;padding-bottom:.6rem;gap:.6rem 1rem}.route-resource-links a,.route-import-help a,.route-flag details a{color:#ffab9b}
+.route-message:empty{display:none}.route-message{margin:0 0 .8rem;color:#b3dfc0}
+#route-games{border-top:1px solid var(--line);max-height:60vh;overflow-y:auto;scrollbar-width:thin}
+#route-games>button{display:flex;flex-direction:column;align-items:start;gap:.15rem;width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);padding:.7rem 1.15rem;text-align:left;color:var(--text)}
+#route-games>button strong{font-weight:600;overflow-wrap:anywhere}#route-games>button span,.route-type,.route-meta,.route-import-help p,#route-timing-count{font-size:.9rem;color:var(--muted)}
+#route-games>button:hover{background:#29282b}#route-games>button[aria-pressed=true]{box-shadow:inset 3px 0 var(--red);background:var(--red-dim)}
+#route-games .route-more,.route-pinned{color:#ffab9b}
+.route-import-help{padding:.85rem 1.15rem}.route-import-help summary,.route-flag summary{cursor:pointer}.route-import-help p,.route-import-help .btn,.route-import-help a{margin-top:.65rem}
+.route-flag{padding:1rem 1.15rem;border-top:1px solid var(--line)}.route-flag h3{font:600 1.35rem/1.15 var(--head);margin:.55rem 0 .15rem}.route-flag p:not(.route-meta){margin:.35rem 0;color:#e0dee2}
+.route-flag code{font:600 .8rem/1.35 ui-monospace,monospace;color:#ffac98;background:#392724;padding:.16rem .42rem;border:1px solid #60423a;border-radius:4px;overflow-wrap:anywhere}
+.route-flag details{margin:.65rem 0}.route-flag details ol{margin:.4rem 0 .5rem;padding-left:1.2rem}.route-flag .route-actions{margin-top:.65rem}.route-actions .btn{padding:.3rem .7rem;min-height:30px;font-size:.86rem}.route-actions .btn[aria-pressed=true]{color:#acd9b6;border-color:#497054}
+.route-retry{margin:.6rem 1.15rem 1rem}.route-timing-row{justify-content:space-between;padding:.65rem 1.15rem;border-top:1px solid var(--line)}.route-timing-row .text-link{color:#ffab9b}.route-timing-row strong{font-weight:600}
+@media(max-width:830px){.route-layout{grid-template-columns:1fr}.route-layout #route-games{max-height:14rem}}
+@media(max-height:670px){.sidebar-body{overflow-y:auto}}

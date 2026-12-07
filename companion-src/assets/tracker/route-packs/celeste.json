@@ -1,0 +1,92 @@
+{
+  "Game": "Celeste",
+  "AppIds": [
+    "504230"
+  ],
+  "Zones": [
+    "Prologue",
+    "Forsaken City",
+    "Old Site",
+    "Celestial Resort",
+    "Golden Ridge",
+    "Mirror Temple",
+    "Reflection",
+    "The Summit",
+    "Other area"
+  ],
+  "Flags": [
+    {
+      "Code": "T01",
+      "Zone": "Forsaken City",
+      "Title": "Chasm cassette",
+      "Achievement": "Gateway",
+      "Hint": "At the Chasm checkpoint, look behind the first moving block. Climb two rooms and search behind the next moving platform for the rhythm room.",
+      "Requires": [],
+      "Source": "https://celestegame.fandom.com/wiki/Cassette_Guide"
+    },
+    {
+      "Code": "C01",
+      "Zone": "Forsaken City",
+      "Title": "Forsaken City A-Side",
+      "Achievement": "Forsaken",
+      "Hint": "Reach the end of Forsaken City A-Side. Watch for the chapter-complete screen.",
+      "Requires": [],
+      "Source": "https://celestegame.fandom.com/wiki/Achievements"
+    },
+    {
+      "Code": "C02",
+      "Zone": "Old Site",
+      "Title": "Old Site A-Side",
+      "Achievement": "Archaeology",
+      "Hint": "Follow the A-Side dream-block route to the end of Old Site.",
+      "Requires": [],
+      "Source": "https://celestegame.fandom.com/wiki/Achievements"
+    },
+    {
+      "Code": "C03",
+      "Zone": "Celestial Resort",
+      "Title": "Celestial Resort A-Side",
+      "Achievement": "Checking Out",
+      "Hint": "Finish the A-Side hotel route through the rooftop chase.",
+      "Requires": [],
+      "Source": "https://celestegame.fandom.com/wiki/Achievements"
+    },
+    {
+      "Code": "C04",
+      "Zone": "Golden Ridge",
+      "Title": "Golden Ridge A-Side",
+      "Achievement": "Breathe",
+      "Hint": "Reach the A-Side exit beyond Golden Ridge’s windy climbing sections.",
+      "Requires": [],
+      "Source": "https://celestegame.fandom.com/wiki/Achievements"
+    },
+    {
+      "Code": "C05",
+      "Zone": "Mirror Temple",
+      "Title": "Mirror Temple A-Side",
+      "Achievement": "In the Mirror",
+      "Hint": "Lead Theo’s crystal out through the Mirror Temple A-Side exit.",
+      "Requires": [],
+      "Source": "https://celestegame.fandom.com/wiki/Achievements"
+    },
+    {
+      "Code": "C06",
+      "Zone": "Reflection",
+      "Title": "Reflection A-Side",
+      "Achievement": "Reflection",
+      "Hint": "Complete Reflection’s A-Side route.",
+      "Requires": [],
+      "Source": "https://celestegame.fandom.com/wiki/Achievements"
+    },
+    {
+      "Code": "C07",
+      "Zone": "The Summit",
+      "Title": "The Summit A-Side",
+      "Achievement": "Celeste",
+      "Hint": "Pass the final summit flags on 7A and finish the climb. A fresh clear in the selected slot can stop the clock.",
+      "Requires": [],
+      "Source": "https://celestegame.fandom.com/wiki/Achievements"
+    }
+  ],
+  "Rules": []
+}

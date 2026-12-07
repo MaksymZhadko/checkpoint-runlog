@@ -1,0 +1,496 @@
+{
+  "Game": "Metro 2033 Redux",
+  "AppIds": [
+    "286690"
+  ],
+  "Zones": [
+    "Tower · Prologue",
+    "Hunter",
+    "Exhibition",
+    "Riga",
+    "Lost Tunnel",
+    "Market",
+    "Dead City",
+    "Dry",
+    "Ghosts",
+    "Cursed",
+    "Armory",
+    "Front Line",
+    "Trolley Combat",
+    "Depot",
+    "Defense",
+    "Outpost",
+    "Black Station",
+    "Polis",
+    "Alley",
+    "Depository",
+    "Archives",
+    "Church",
+    "Dark Star",
+    "Cave",
+    "D6",
+    "Tower · Finale"
+  ],
+  "Flags": [
+    {
+      "Code": "D01",
+      "Zone": "Tower · Prologue",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Tower · Prologue",
+      "Hint": "Check Tower · Prologue in the pause-menu diary. The linked walkthrough shows this pickup at 0:05. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=5s"
+    },
+    {
+      "Code": "D02",
+      "Zone": "Hunter",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Hunter",
+      "Hint": "Check Hunter in the pause-menu diary. The linked walkthrough shows this pickup at 0:35. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=35s"
+    },
+    {
+      "Code": "D03",
+      "Zone": "Exhibition",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Exhibition",
+      "Hint": "Check Exhibition in the pause-menu diary. The linked walkthrough shows this pickup at 0:59. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=59s"
+    },
+    {
+      "Code": "D04",
+      "Zone": "Exhibition",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Exhibition",
+      "Hint": "Check Exhibition in the pause-menu diary. The linked walkthrough shows this pickup at 1:27. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=87s"
+    },
+    {
+      "Code": "D05",
+      "Zone": "Riga",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Riga",
+      "Hint": "Check Riga in the pause-menu diary. The linked walkthrough shows this pickup at 2:01. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=121s"
+    },
+    {
+      "Code": "D06",
+      "Zone": "Riga",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Riga",
+      "Hint": "Check Riga in the pause-menu diary. The linked walkthrough shows this pickup at 2:28. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=148s"
+    },
+    {
+      "Code": "D07",
+      "Zone": "Riga",
+      "Achievement": "Blogger",
+      "Title": "Diary 3 · Riga",
+      "Hint": "Check Riga in the pause-menu diary. The linked walkthrough shows this pickup at 2:48. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=168s"
+    },
+    {
+      "Code": "D08",
+      "Zone": "Lost Tunnel",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Lost Tunnel",
+      "Hint": "Check Lost Tunnel in the pause-menu diary. The linked walkthrough shows this pickup at 3:25. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=205s"
+    },
+    {
+      "Code": "D09",
+      "Zone": "Lost Tunnel",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Lost Tunnel",
+      "Hint": "Check Lost Tunnel in the pause-menu diary. The linked walkthrough shows this pickup at 3:59. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=239s"
+    },
+    {
+      "Code": "D10",
+      "Zone": "Market",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Market",
+      "Hint": "Check Market in the pause-menu diary. The linked walkthrough shows this pickup at 4:30. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=270s"
+    },
+    {
+      "Code": "D11",
+      "Zone": "Market",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Market",
+      "Hint": "Check Market in the pause-menu diary. The linked walkthrough shows this pickup at 4:48. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=288s"
+    },
+    {
+      "Code": "D12",
+      "Zone": "Dead City",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Dead City",
+      "Hint": "Check Dead City in the pause-menu diary. The linked walkthrough shows this pickup at 5:24. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=324s"
+    },
+    {
+      "Code": "D13",
+      "Zone": "Dead City",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Dead City",
+      "Hint": "Check Dead City in the pause-menu diary. The linked walkthrough shows this pickup at 6:03. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=363s"
+    },
+    {
+      "Code": "D14",
+      "Zone": "Dead City",
+      "Achievement": "Blogger",
+      "Title": "Diary 3 · Dead City",
+      "Hint": "Check Dead City in the pause-menu diary. The linked walkthrough shows this pickup at 6:44. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=404s"
+    },
+    {
+      "Code": "D15",
+      "Zone": "Dry",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Dry",
+      "Hint": "Check Dry in the pause-menu diary. The linked walkthrough shows this pickup at 7:19. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=439s"
+    },
+    {
+      "Code": "D16",
+      "Zone": "Dry",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Dry",
+      "Hint": "Check Dry in the pause-menu diary. The linked walkthrough shows this pickup at 7:48. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=468s"
+    },
+    {
+      "Code": "D17",
+      "Zone": "Ghosts",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Ghosts",
+      "Hint": "Check Ghosts in the pause-menu diary. The linked walkthrough shows this pickup at 8:30. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=510s"
+    },
+    {
+      "Code": "D18",
+      "Zone": "Ghosts",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Ghosts",
+      "Hint": "Check Ghosts in the pause-menu diary. The linked walkthrough shows this pickup at 8:58. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=538s"
+    },
+    {
+      "Code": "D19",
+      "Zone": "Ghosts",
+      "Achievement": "Blogger",
+      "Title": "Diary 3 · Ghosts",
+      "Hint": "Check Ghosts in the pause-menu diary. The linked walkthrough shows this pickup at 9:29. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=569s"
+    },
+    {
+      "Code": "D20",
+      "Zone": "Cursed",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Cursed",
+      "Hint": "Check Cursed in the pause-menu diary. The linked walkthrough shows this pickup at 9:56. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=596s"
+    },
+    {
+      "Code": "D21",
+      "Zone": "Armory",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Armory",
+      "Hint": "Check Armory in the pause-menu diary. The linked walkthrough shows this pickup at 10:34. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=634s"
+    },
+    {
+      "Code": "D22",
+      "Zone": "Armory",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Armory",
+      "Hint": "Check Armory in the pause-menu diary. The linked walkthrough shows this pickup at 11:06. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=666s"
+    },
+    {
+      "Code": "D23",
+      "Zone": "Front Line",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Front Line",
+      "Hint": "Check Front Line in the pause-menu diary. The linked walkthrough shows this pickup at 11:41. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=701s"
+    },
+    {
+      "Code": "D24",
+      "Zone": "Trolley Combat",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Trolley Combat",
+      "Hint": "Check Trolley Combat in the pause-menu diary. The linked walkthrough shows this pickup at 12:21. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=741s"
+    },
+    {
+      "Code": "D25",
+      "Zone": "Depot",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Depot",
+      "Hint": "Check Depot in the pause-menu diary. The linked walkthrough shows this pickup at 12:50. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=770s"
+    },
+    {
+      "Code": "D26",
+      "Zone": "Defense",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Defense",
+      "Hint": "Check Defense in the pause-menu diary. The linked walkthrough shows this pickup at 13:31. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=811s"
+    },
+    {
+      "Code": "D27",
+      "Zone": "Defense",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Defense",
+      "Hint": "Check Defense in the pause-menu diary. The linked walkthrough shows this pickup at 13:54. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=834s"
+    },
+    {
+      "Code": "D28",
+      "Zone": "Defense",
+      "Achievement": "Blogger",
+      "Title": "Diary 3 · Defense",
+      "Hint": "Check Defense in the pause-menu diary. The linked walkthrough shows this pickup at 14:51. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=891s"
+    },
+    {
+      "Code": "D29",
+      "Zone": "Defense",
+      "Achievement": "Blogger",
+      "Title": "Diary 4 · Defense",
+      "Hint": "Check Defense in the pause-menu diary. The linked walkthrough shows this pickup at 15:22. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=922s"
+    },
+    {
+      "Code": "D30",
+      "Zone": "Outpost",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Outpost",
+      "Hint": "Check Outpost in the pause-menu diary. The linked walkthrough shows this pickup at 15:59. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=959s"
+    },
+    {
+      "Code": "D31",
+      "Zone": "Outpost",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Outpost",
+      "Hint": "Check Outpost in the pause-menu diary. The linked walkthrough shows this pickup at 16:36. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=996s"
+    },
+    {
+      "Code": "D32",
+      "Zone": "Black Station",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Black Station",
+      "Hint": "Check Black Station in the pause-menu diary. The linked walkthrough shows this pickup at 17:30. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1050s"
+    },
+    {
+      "Code": "D33",
+      "Zone": "Black Station",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Black Station",
+      "Hint": "Check Black Station in the pause-menu diary. The linked walkthrough shows this pickup at 18:14. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1094s"
+    },
+    {
+      "Code": "D34",
+      "Zone": "Polis",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Polis",
+      "Hint": "Check Polis in the pause-menu diary. The linked walkthrough shows this pickup at 19:05. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1145s"
+    },
+    {
+      "Code": "D35",
+      "Zone": "Polis",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Polis",
+      "Hint": "Check Polis in the pause-menu diary. The linked walkthrough shows this pickup at 19:46. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1186s"
+    },
+    {
+      "Code": "D36",
+      "Zone": "Alley",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Alley",
+      "Hint": "Check Alley in the pause-menu diary. The linked walkthrough shows this pickup at 20:05. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1205s"
+    },
+    {
+      "Code": "D37",
+      "Zone": "Alley",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Alley",
+      "Hint": "Check Alley in the pause-menu diary. The linked walkthrough shows this pickup at 20:31. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1231s"
+    },
+    {
+      "Code": "D38",
+      "Zone": "Depository",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Depository",
+      "Hint": "Check Depository in the pause-menu diary. The linked walkthrough shows this pickup at 20:56. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1256s"
+    },
+    {
+      "Code": "D39",
+      "Zone": "Archives",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Archives",
+      "Hint": "Check Archives in the pause-menu diary. The linked walkthrough shows this pickup at 21:17. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1277s"
+    },
+    {
+      "Code": "D40",
+      "Zone": "Church",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Church",
+      "Hint": "Check Church in the pause-menu diary. The linked walkthrough shows this pickup at 21:45. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1305s"
+    },
+    {
+      "Code": "D41",
+      "Zone": "Church",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Church",
+      "Hint": "Check Church in the pause-menu diary. The linked walkthrough shows this pickup at 22:13. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1333s"
+    },
+    {
+      "Code": "D42",
+      "Zone": "Dark Star",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Dark Star",
+      "Hint": "Check Dark Star in the pause-menu diary. The linked walkthrough shows this pickup at 22:43. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1363s"
+    },
+    {
+      "Code": "D43",
+      "Zone": "Cave",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Cave",
+      "Hint": "Check Cave in the pause-menu diary. The linked walkthrough shows this pickup at 23:05. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1385s"
+    },
+    {
+      "Code": "D44",
+      "Zone": "Cave",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Cave",
+      "Hint": "Check Cave in the pause-menu diary. The linked walkthrough shows this pickup at 23:37. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1417s"
+    },
+    {
+      "Code": "D45",
+      "Zone": "Cave",
+      "Achievement": "Blogger",
+      "Title": "Diary 3 · Cave",
+      "Hint": "Check Cave in the pause-menu diary. The linked walkthrough shows this pickup at 24:20. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1460s"
+    },
+    {
+      "Code": "D46",
+      "Zone": "D6",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · D6",
+      "Hint": "Check D6 in the pause-menu diary. The linked walkthrough shows this pickup at 24:50. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1490s"
+    },
+    {
+      "Code": "D47",
+      "Zone": "D6",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · D6",
+      "Hint": "Check D6 in the pause-menu diary. The linked walkthrough shows this pickup at 25:12. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1512s"
+    },
+    {
+      "Code": "D48",
+      "Zone": "D6",
+      "Achievement": "Blogger",
+      "Title": "Diary 3 · D6",
+      "Hint": "Check D6 in the pause-menu diary. The linked walkthrough shows this pickup at 25:43. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1543s"
+    },
+    {
+      "Code": "D49",
+      "Zone": "D6",
+      "Achievement": "Blogger",
+      "Title": "Diary 4 · D6",
+      "Hint": "Check D6 in the pause-menu diary. The linked walkthrough shows this pickup at 26:20. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1580s"
+    },
+    {
+      "Code": "D50",
+      "Zone": "Tower · Finale",
+      "Achievement": "Blogger",
+      "Title": "Diary 1 · Tower · Finale",
+      "Hint": "Check Tower · Finale in the pause-menu diary. The linked walkthrough shows this pickup at 27:19. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1639s"
+    },
+    {
+      "Code": "D51",
+      "Zone": "Tower · Finale",
+      "Achievement": "Blogger",
+      "Title": "Diary 2 · Tower · Finale",
+      "Hint": "Check Tower · Finale in the pause-menu diary. The linked walkthrough shows this pickup at 27:52. Mark it after collecting it.",
+      "Requires": [],
+      "Source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1672s"
+    }
+  ],
+  "Rules": []
+}

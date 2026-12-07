@@ -1,0 +1,8 @@
+.vs/
+bin/
+obj/
+__pycache__/
+companion-build/tooling/
+companion-build/staging/
+companion-build/release/
+*.user

@@ -1,0 +1,5 @@
+Valve Steam achievement catalogs (English)
+IPlayerService/GetGameAchievements/v1, appid 412020, 1449560, 367520, 504230; language=english.
+URLs: https://api.steampowered.com/IPlayerService/GetGameAchievements/v1/?appid=APPID&language=english
+Achievement icons are from Valve's Steam CDN for each game, with identical content hashes shared across editions.
+Personal account records are never included in bundled catalogs.

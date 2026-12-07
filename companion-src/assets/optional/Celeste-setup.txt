@@ -1,0 +1,22 @@
+Checkpoint Celeste telemetry 1.0
+
+Set up
+1. This optional mod works with the Steam desktop version of Celeste running Everest 1.6722.0 or later. Keep the mod ZIP intact and copy it to the game's Mods folder. Restart Celeste with Everest active. The ZIP contains the mod DLL and manifest. Installing Checkpoint alone leaves your game unchanged.
+2. In Checkpoint Desktop select Celeste, use the adapter event file %LOCALAPPDATA%\Checkpoint\celeste-events.log, and enable the overlay. The mod creates that file. For the mod-defined run timer, choose the event-based start condition in Checkpoint.
+3. Play one of the original campaign's A-side chapters. Get within 96 game pixels of a visible, available red strawberry in the current room. The overlay receives a short code, name, and straight-line distance in pixels. The ID follows that particular map, room and berry across attempts. A wall or a difficult jump can still stand between Madeline and the berry.
+
+What is recorded
+The game’s public Everest events are sampled about four times a second. Nearby targets exclude already collected berries, berries with missing seeds, and berries that are currently following Madeline. When the game adds a strawberry to the current session collection, the mod emits a pickup record. It also emits the vanilla chapter name and player-center coordinates (world pixels, z=0).
+Opening with a save in progress establishes a pickup baseline. No historical berries are logged as fresh pickups. The desktop overlay expires old position/nearby data after three seconds without updates.
+The log is local plain text. On game launch, a log over 8 MiB is archived as celeste-events.log.previous; a long single session continues writing its current log.
+
+Timer boundaries
+Fresh Prologue A-side entry emits CP|RunStart when Everest raises Level.OnEnter for a new session starting at the beginning, with zero elapsed session time and deaths. Save resumes, subsequent rooms, checkpoints and deaths do not start the clock. Entering Chapter 1 directly does not produce the Prologue start signal.
+Summit A-side completion emits CP|RunFinish when Everest raises Level.OnComplete after the game registers chapter completion. This can time a replay on a previously cleared slot because it observes the chapter event. The displayed time is measured when the desktop app reads the signals; the interval includes game loading and menus unless you pause it. Timing uses these custom boundaries. 
+The mod reads live state and writes only its own event log. It uses the public mod loader already installed by the player. The package excludes game assets, game binary files, and library references.
+
+API and reference assembly sources
+https://github.com/EverestAPI/Everest/releases/tag/stable-1.6722.0
+https://github.com/EverestAPI/Everest/blob/stable-1.6722.0/Celeste.Mod.mm/Patches/LevelEnter.cs
+https://github.com/EverestAPI/Everest/blob/stable-1.6722.0/Celeste.Mod.mm/Patches/Level.cs
+https://github.com/EverestAPI/Resources/wiki/Everest-Events

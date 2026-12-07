@@ -1,0 +1,59 @@
+CHECKPOINT COMPANION FOR WINDOWS
+================================
+
+Getting started
+
+1. Extract the setup ZIP, run CheckpointCompanion-Setup.exe, then open Checkpoint Companion from Start. The application and installer are unsigned. This is a per-user installation and requires Microsoft .NET Framework 4.8 or later.
+2. Open the companion before launching a Steam game. The dashboard shows the selected game. To choose a different game yourself, clear Detect the running Steam game. Use Rescan Steam after installing a game. An extra library folder can be set under Steam & timing.
+3. Use the Dashboard for Start, Pause, Split and Finish. Select Local dashboard in the sidebar to open your games, campaign progress, achievement guides, challenge rules and history in a browser on this PC. The companion needs to stay open while it serves this dashboard.
+
+Steam achievements
+
+Checkpoint can follow the Steam account signed in on this PC, including when Steam opens after Checkpoint. Use signed-in Steam account is in Steam & timing. Turn it off and apply settings to use an explicit account. Under Steam & timing you can enter a 17-digit SteamID64 and press Apply settings. Check the Achievements tab to see the result and last available lock states. The Steam catalog loads independently of the personal account. Metro Exodus, Metro Exodus Enhanced Edition, Hollow Knight and Celeste include complete bundled achievement catalogs and artwork. A supported online Steam title can load its catalog when selected. The Achievements page lets you search names and descriptions and filter by Unlocked, Locked or Unknown. Unknown means no confirmed personal result for that entry. With a visible Steam profile the companion can refresh personal unlocks. The optional Web API key stays in memory. Export catalog saves a JSON snapshot for the hosted web dashboard.
+
+Achievements are checked roughly once a minute. Check Steam now refreshes immediately. A private profile, an offline session, or a game without a supported feed can leave the last successful result visible. An achievement lock bit establishes whether Steam has granted an unlock. It provides no live player coordinates, precise in-game event clock, or partial item-by-item inventory for arbitrary titles.
+
+Timer and run completion
+
+Game launch starts the timer when Checkpoint first detects a newly running game. This includes intro screens and menus. A game already open when the companion starts can be timed from the manual Start button. Start event mode waits for a compatible source to append CP|RunStart. Manual mode waits for Start. Start mode and category are per game.
+
+Finish ends a run manually. A compatible CP|RunFinish event also ends an active attempt. The base Celeste adapter can finish a run when the selected save first records a newly completed Summit A-Side. On Metro Exodus and Enhanced Edition, ending-unlock timing defaults to Eternal Voyage and Your Destination. Steam must return a baseline for this attempt and then report a newly unlocked ending. The time reflects detection. An already-unlocked ending cannot serve as a repeat-run finish trigger. Choose a game-specific finish event or manual Finish for those runs. Exiting a detected game without a finish records an interruption. Menu time, polling, pauses, and differing finish evidence make these personal timing categories.
+
+Mini overlay and recording
+
+Recording lets you choose a display and corner, test the desktop HUD, and copy the local OBS URL. Preview desktop HUD displays it for 15 seconds without launching a game. Keep desktop HUD visible while idle shows it even when the selected game cannot be detected. The OBS feed works independently of the desktop visibility setting. The HUD appears when a selected game is detected or a timer is active. Use windowed or borderless mode for the desktop HUD. Global shortcuts are Ctrl+Alt+F6 to toggle the HUD, F7 to split, F8 to check the selected route flag, and F9 to pause or resume (all with Ctrl+Alt). The Dashboard lists the shortcuts Windows successfully registered.
+
+For OBS, add a Browser source above your Game Capture source. Turn Local file off, paste the address from Recording and enter 480 by 180. The feed contains just the selected game, clock, and focus flag. The companion serves it on this PC only. With other recording software, display capture may include the desktop overlay. If capturing the entire screen in OBS, use one overlay layer to avoid recording it twice. OBS reference: https://obsproject.com/kb/Browser-Source
+
+Flags and collectibles
+
+Select an area and a goal in Route flags. Choose a row to pin the next step on the HUD. Complete selected flag or Ctrl+Alt+F8 records a completed step. Metro A02 is the Patient File in Moscow clinic. P01 is the clinic postcard. In the Volga, G02 and G03 can be collected in either order. Recording both makes G04 available back in Volga crew camp. These eleven Metro entries are a starter route, not the complete collectible catalog.
+
+Metro's included guide uses area/landmark selection; a compatible log may set the area. It does not read Metro's live coordinates. For a game adapter supplying player coordinates, custom route flags can use position and radius. Read routes/event-format.txt for the stable event protocol and sample radius.
+
+Celeste's base adapter watches a selected numeric slot, usually Saves/0.celeste. Steam & timing lets you choose another slot. It imports recorded chapter clears and the Forsaken City cassette; saved area and completion can lag play. Use a fresh slot for first-clear timing. For live strawberry proximity in vanilla Celeste, use the optional Checkpoint-Celeste-Everest.zip add-on with a compatible Everest installation. From Route flags, open the optional add-on folder. Read the included guide and copy the mod ZIP intact into Celeste's Mods folder. Launch modded Celeste. The companion defaults to the local event log produced by the add-on. Focus All achievements or Nearby strawberries to see a standard red berry within 96 game pixels. Pickups and distance come from live game events. Choose Start event to time a fresh Prologue A-Side to a completed Summit A-Side. This measures the companion's observation of these events. Modded gameplay may belong to a different leaderboard category.
+
+Reports and file analysis
+
+At start, the companion snapshots the selected save folder. At finish or interruption, it compares relative file names, sizes and modification times. The report names changes, lists remaining route steps, and records how the run was timed. Missing folders, skipped links, unreadable files and scan limits appear in the report. The scanner looks at up to 8,192 entries and 16 levels. A metadata comparison cannot decode arbitrary binary save formats or analyze gameplay video.
+
+Reports are stored at %LOCALAPPDATA%\CheckpointCompanion\Reports. Preferences and per-user Steam caches are in the parent directory. The local dashboard imports reports automatically while open. In Achievements, Steam database reads personal states from the companion cache. The hosted dashboard loads the bundled catalog and can accept a personal snapshot or report under Desktop companion → Import JSON. My guides remains your editable checklist. Importing a run report also updates matching checklist unlocks. Interrupted attempts do not enter completed-run history. The hosted and local browser workspaces keep independent data; use Backup to transfer an entire workspace.
+
+Source references
+
+Steam achievement API: https://partner.steamgames.com/doc/webapi/ISteamUserStats
+Steam community data: https://partner.steamgames.com/documentation/community_data
+Metro achievement guide: https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748
+Each included route flag has its source in routes/metro-exodus.json or routes/celeste.json.
+
+
+
+Route library in version 1.2
+
+Open Route library in the browser dashboard. Import a Steam GetOwnedGames JSON, the Steam Store's signed-in userdata JSON, a Steam Community games XML, or an AppID/name list. Owned apps may include free games, DLC and software. Imported titles and checklist progress stay with your local workspace. The public game-name index resolves recognized IDs from the Steam Store export.
+
+Select a game to see available route packs and Steam achievement goals. A curated flag describes a particular step, location or prerequisite. Metro 2033 Redux includes D01 through D51 for its Blogger diary collection. Each entry has an area and timestamped walkthrough. Achievement goals use the same stable A-prefixed code on Windows and the web. Mark these manually when playing or verify personal unlocks through Steam in the companion. Only a compatible game's adapter can supply in-game proximity.
+
+The Community timing tools directory links published LiveSplit integrations and can be searched independently of your own library. Use the Steam Guides link to browse community-written guides for a selected app. The complete game list for a signed-in Steam Store account is available at https://store.steampowered.com/dynamicstore/userdata/ . Save its JSON on your PC to import into Route library.
+
+For a large library, open Dashboard, import the games, then choose Index library achievements. Keep Checkpoint open while it requests public definitions one title at a time. You can pause and resume. Each game with a returned schema gets stable goal flags. Select that game to check the signed-in player's unlocks separately. In the browser, Route library accepts a Checkpoint library-progress JSON and merges its game list and dated personal snapshots in one import.

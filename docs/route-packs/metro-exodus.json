@@ -1,0 +1,122 @@
+{
+  "Game": "Metro Exodus",
+  "AppIds": [
+    "412020",
+    "1449560"
+  ],
+  "Zones": [
+    "Moscow",
+    "Moscow clinic",
+    "Moscow apartments",
+    "Winter",
+    "Volga crew camp",
+    "Volga guitar tower",
+    "Volga silos",
+    "Volga terminal"
+  ],
+  "Flags": [
+    {
+      "Code": "A01",
+      "Zone": "Moscow",
+      "Title": "Half-Torn Notebook",
+      "Achievement": "Librarian",
+      "Hint": "After the opening tunnel encounter, check the candlelit desk on your right.",
+      "Requires": [],
+      "Source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/"
+    },
+    {
+      "Code": "A02",
+      "Zone": "Moscow clinic",
+      "Title": "Patient File",
+      "Achievement": "Librarian",
+      "Hint": "When you regain control in the clinic, search the desk ahead on the right.",
+      "Requires": [],
+      "Source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/"
+    },
+    {
+      "Code": "P01",
+      "Zone": "Moscow clinic",
+      "Title": "Clinic postcard",
+      "Achievement": "Old world pictures",
+      "Hint": "Before the green meeting-room door, inspect the locker on the right.",
+      "Requires": [],
+      "Source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/"
+    },
+    {
+      "Code": "P02",
+      "Zone": "Moscow apartments",
+      "Title": "Apartment postcard",
+      "Achievement": "Old world pictures",
+      "Hint": "After the first stairs with Anna, enter the apartment and check the wall by the window.",
+      "Requires": [],
+      "Source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/"
+    },
+    {
+      "Code": "A03",
+      "Zone": "Moscow apartments",
+      "Title": "Dusty Diary",
+      "Achievement": "Librarian",
+      "Hint": "In the room beside the postcard, check the little table near the sofa.",
+      "Requires": [],
+      "Source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/"
+    },
+    {
+      "Code": "A04",
+      "Zone": "Winter",
+      "Title": "Survey Report",
+      "Achievement": "Librarian",
+      "Hint": "On the Aurora, descend from the driver’s compartment. Check the dark crates at the foot of the stairs.",
+      "Requires": [],
+      "Source": "https://www.psu.com/news/metro-exodus-collectible-guide/"
+    },
+    {
+      "Code": "G01",
+      "Zone": "Volga crew camp",
+      "Title": "Mark the crew requests",
+      "Achievement": "Friend of the Crew",
+      "Hint": "Before collecting the items, listen for the guitar request and ask Nastya about her bear. You may also collect them independently.",
+      "Requires": [],
+      "Source": "https://www.powerpyx.com/metro-exodus-trophy-guide-roadmap/"
+    },
+    {
+      "Code": "G02",
+      "Zone": "Volga guitar tower",
+      "Title": "Take the guitar",
+      "Achievement": "Friend of the Crew",
+      "Hint": "Climb the camp tower to the upper balcony. The guitar rests against the railing.",
+      "Requires": [],
+      "Source": "https://www.gosunoob.com/metro-exodus/guitar-teddy-bear-locations-friend-of-the-crew-trophy/"
+    },
+    {
+      "Code": "G03",
+      "Zone": "Volga silos",
+      "Title": "Take the teddy bear",
+      "Achievement": "Friend of the Crew",
+      "Hint": "Climb the silos in the southeast. Search the suitcase beside the rooftop nest.",
+      "Requires": [],
+      "Source": "https://www.gosunoob.com/metro-exodus/guitar-teddy-bear-locations-friend-of-the-crew-trophy/"
+    },
+    {
+      "Code": "G04",
+      "Zone": "Volga crew camp",
+      "Title": "Confirm both keepsakes",
+      "Achievement": "Friend of the Crew",
+      "Hint": "Both pickups are recorded. Check the Steam unlock and tick this route checkpoint.",
+      "Requires": [
+        "G02",
+        "G03"
+      ],
+      "Source": "https://www.gosunoob.com/metro-exodus/guitar-teddy-bear-locations-friend-of-the-crew-trophy/"
+    },
+    {
+      "Code": "A05",
+      "Zone": "Volga terminal",
+      "Title": "Thick Ledger",
+      "Achievement": "Librarian",
+      "Hint": "Near the terminal rail switch, look in the adjoining room for a ledger on a chair.",
+      "Requires": [],
+      "Source": "https://www.powerpyx.com/metro-exodus-the-volga-collectible-locations-diaries-post-cards/"
+    }
+  ],
+  "Rules": []
+}

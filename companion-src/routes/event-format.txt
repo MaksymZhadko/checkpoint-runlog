@@ -1,0 +1,36 @@
+Checkpoint route events
+
+Choose a UTF-8 text log in the companion. A compatible game adapter or a tool you control can append one complete line per event, ending each line with a newline. The native Metro Exodus game does not produce these example lines. You can use the companion's manual area and flag controls while playing Metro.
+
+CP|RunStart
+CP|Zone|Moscow
+CP|FlagComplete|A01
+CP|Zone|Moscow clinic
+CP|FlagComplete|A02
+CP|FlagComplete|P01
+CP|RunFinish
+
+RunStart and RunFinish have no value. Use them exactly once, at the start and finish conditions for the category you are timing. The sample transitions illustrate the format rather than a full Metro campaign speedrun. Zone values match the route pack's Zones entries; FlagComplete values reference its flag codes. Append the event as the action happens. Loading a log that already contains events starts the reader at the end.
+
+The Rules list in a route JSON file can map existing single-line messages from a game or adapter to an event. Use the exact documented line emitted by your source. Example:
+  {"Match":"Example: level entered","Kind":"Zone","Value":"Moscow clinic"}
+This example only matches a line containing exactly the text Example: level entered. Lines with timestamps, prefixes or dynamic values need an adapter that normalizes them first. There is no pattern matching or code execution. Zone names and flag codes are case-insensitive. Event names are case-sensitive.
+
+Metro route key
+A = diary page. P = postcard. G = Friend of the Crew route. The number is stable inside this pack. G02 and G03 may be collected in either order; completing both reveals confirmation flag G04 in Volga crew camp. G01 is an optional marker, and the game can award the achievement as soon as both items are found. This starter covers selected landmarks. The Source link in every flag points to its walkthrough.
+
+File analysis
+The companion compares filenames, sizes and last-write times in the save folder you select at the start and finish of a session. A report lists every observed change within the scan limits (8192 entries, depth 16). A partial scan is labelled. Matching metadata can hide a content change of the same length and timestamp. Separate native or adapter signals supply unlock and finish evidence.
+
+Celeste native slot reader
+Select a numbered standard desktop save (for example steamapps/common/Celeste/Saves/0.celeste for slot 1). Checkpoint reads its XML on change. The saved A-Side chapter drives chapter-level hints. C01 through C07 track the first seven chapter clears. T01 tracks the Forsaken City cassette. A transition to a newly cleared A-Side Summit emits RunFinish. Already earned flags are imported at baseline without finishing the run. A save edit, cloud restore or slot replacement can look like fresh game progress. Start with the intended slot and use manual finish for replays on an already-cleared slot. Timing is the instant Checkpoint observes the saved result and can lag the in-game event.
+
+Native save format sources
+https://github.com/frissyn/celeste-saves
+https://github.com/solunian/celeste-savefiles
+https://saveeditors.org/games/celeste/
+
+Optional coordinate proximity
+A game adapter with a documented position feed can append CP|Zone|<zone>, followed by a fresh CP|Position|x,y,z line several times per second. Use the same axis order, coordinate origin and game units in the route pack and the feed. Supply the zone when crossing between maps. Numbers use a decimal point and commas separate the axes.
+
+For a calibration test only, add "Position": [30, 40, 0], "Radius": 5 to a flag in a copy of a route. These are synthetic coordinates in arbitrary game units. With the correct zone selected and prerequisites met, CP|Position|27,36,0 is exactly five units from the target and shows the flag. CP|Position|26,36,0 is outside and hides it. A position sample expires three seconds after the companion receives it. A zone change clears it immediately. A flag disappears after its pickup is recorded. The bundled Metro and Celeste guides use landmark/chapter hints because their supplied integrations do not provide validated 3D pickup coordinates.
