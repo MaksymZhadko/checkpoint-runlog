@@ -7,6 +7,8 @@ A Windows game companion and a browser dashboard for tracking Steam achievements
 **Source** · [Visual Studio solution](CheckpointCompanion.sln) · [Build instructions](companion-build/BUILD.md)  
 **Routes** · [Route library and data sources](ROUTES.md) · [Game route files](companion-src/routes) · [Achievement goal index](companion-src/assets/goal-catalog/index.json)
 
+The downloadable installer is the **1.2.0 release**. Source changes on development branches need a new Windows build before they are included in that installer.
+
 ## Getting started
 
 1. Extract the installer ZIP on Windows, close any running copy of Checkpoint, and run `CheckpointCompanion-Setup.exe`. This is an unsigned per-user installer requiring .NET Framework 4.8 or later.
@@ -25,8 +27,36 @@ A Windows game companion and a browser dashboard for tracking Steam achievements
 | `companion-build/` | Windows installer and packaging inputs |
 | `docs/` | GitHub Pages dashboard, screenshots and Windows downloads |
 | `tools/` | Rebuild scripts for the public app-name, goal, timing and route indexes |
-| `qa/` | Native and JavaScript regression checks |
+| `qa/` | [Test commands and coverage](qa/README.md), native checks and browser regression suites |
+| `.github/workflows/` | Browser, source-package and Windows build validation |
 
-To serve the dashboard locally, run `python -m http.server --directory docs 8000` and open `http://localhost:8000/#routes`. A GitHub project site can serve the same files from the `docs` directory on `main`. Run `node qa/route-library.cjs docs` to verify route files after editing them.
+## Development commands
+
+Run these commands from the repository root. Browser tests use only Node.js built-in modules; no dependency installation is required.
+
+| Task | Command |
+| --- | --- |
+| Test both browser bundles | `npm test` or `node qa/run.cjs` |
+| Test only the hosted dashboard | `node qa/run.cjs docs` |
+| Serve the hosted dashboard | `python -m http.server --directory docs 8000` |
+| Check source packaging | `python companion-build/test_build.py` |
+| Build a source ZIP without Windows tools | `python companion-build/build.py --source-only` |
+| Run isolated native checks on Windows | `powershell -File companion-build/test-native.ps1` |
+
+For the local website, open `http://localhost:8000/#routes`. GitHub Pages serves `docs/` from `main`.
+
+### Keep generated data in sync
+
+Edit authored routes under `companion-src/routes/` and public catalogs under `companion-src/assets/`. Rebuild both dashboards after changing these inputs:
+
+```sh
+python tools/build-web-routes.py --source companion-src --output docs
+python tools/build-web-routes.py --source companion-src --output companion-src/assets/tracker
+node qa/run.cjs
+```
+
+Shared browser scripts in `docs/` and `companion-src/assets/tracker/` must stay identical; the asset regression suite checks them. The hosted download page, installed local-sync script, entry-point HTML and platform-specific styling are intentionally different.
+
+The source-only ZIP includes both editable dashboards, the Visual Studio solution, build tools and QA. It excludes `docs/downloads/` so release archives are not nested inside later source archives. Use the repository's release downloads when you need the published installer.
 
 See [verification notes](VERIFICATION.md) for the test coverage. Game names, artwork, Steam achievement definitions and linked community work belong to their respective owners. Data source links and bundled font licenses are kept with the assets.

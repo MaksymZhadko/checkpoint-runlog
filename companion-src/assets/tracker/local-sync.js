@@ -18,9 +18,14 @@ async function syncLocalRuns(){
     let changed=false;
     for(const file of pending){
       const res=await fetch('/run-report/'+file,opts);if(!res.ok)continue;
+      let raw;
+      try{raw=await res.json();}
+      catch{skippedLocalReports.add(file);continue;}
+      // Reading response JSON can yield to another tab or a local edit. Merge
+      // only after it has completed, using the newest saved workspace.
       const old=localStorage.getItem(STORE_KEY),base=old?JSON.parse(old):state;
       let result;
-      try{result=mergeDesktopReport(base,await res.json());}
+      try{result=mergeDesktopReport(base,raw);}
       catch{skippedLocalReports.add(file);continue;}
       if(result.changed){localStorage.setItem(STORE_KEY,JSON.stringify(result.workspace));state=result.workspace;changed=true;}
     }

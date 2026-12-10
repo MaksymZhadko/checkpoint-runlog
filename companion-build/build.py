@@ -13,8 +13,11 @@ ASSEMBLIES = [
     "System.Web.Extensions", "System.Xml", "System.Security", "System.Net.Http",
     "System.IO.Compression", "System.IO.Compression.FileSystem", "System.Management",
 ]
-BUILD_INPUTS = ["build.py", "installer.nsi", "checkpoint.ico", "Checkpoint.manifest",
-                "CheckpointCompanion.exe.config", "BUILD.md"]
+BUILD_INPUTS = ["build.py", "test_build.py", "test-native.ps1", "installer.nsi", "checkpoint.ico",
+                "Checkpoint.manifest", "CheckpointCompanion.exe.config", "BUILD.md"]
+ROOT_INPUTS = ["README.md", "ROUTES.md", "VERIFICATION.md", "CheckpointCompanion.sln",
+               "Publish-GitHub.ps1", ".gitignore", "package.json"]
+IGNORED_DIRECTORIES = {".git", "node_modules", "__pycache__", "bin", "obj"}
 
 
 def zipped(destination, entries):
@@ -27,6 +30,49 @@ def zipped(destination, entries):
 
 def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def native_resources(source):
+    resources = []
+    for name in ("routes", "assets", "overlay"):
+        directory = source / name
+        if directory.is_dir():
+            resources.extend(p for p in directory.rglob("*") if p.is_file()
+                             and not IGNORED_DIRECTORIES.intersection(p.relative_to(directory).parts))
+    resources.extend(p for p in source.iterdir() if p.is_file()
+                     and p.suffix.lower() in (".md", ".txt", ".html", ".json"))
+    return sorted(resources)
+
+
+def source_entries(source, build_directory=HERE):
+    """Include the editable native and hosted app without nested release downloads."""
+    root = source.parent
+    entries = [("companion-src/" + p.relative_to(source).as_posix(), p)
+               for p in sorted(source.glob("*.cs")) + native_resources(source)]
+    entries.append(("companion-src/CheckpointCompanion.csproj", source / "CheckpointCompanion.csproj"))
+    entries.extend(("companion-build/" + name, build_directory / name) for name in BUILD_INPUTS)
+    entries.extend((name, root / name) for name in ROOT_INPUTS)
+    for directory in ("qa", "tools", "docs", ".github/workflows"):
+        folder = root / directory
+        for path in sorted(folder.rglob("*")):
+            relative = path.relative_to(folder)
+            if not path.is_file() or IGNORED_DIRECTORIES.intersection(relative.parts):
+                continue
+            if directory == "docs" and relative.parts[0] == "downloads":
+                continue
+            entries.append((directory + "/" + relative.as_posix(), path))
+    for name, path in entries:
+        if not path.is_file():
+            raise FileNotFoundError("Missing source-package input: " + name)
+    return entries
+
+
+def package_source(source, release):
+    archive = release / "CheckpointCompanion-Source.zip"
+    zipped(archive, source_entries(source))
+    checksum = sha(archive) + "  " + archive.name + "\n"
+    archive.with_suffix(archive.suffix + ".sha256").write_text(checksum, encoding="ascii")
+    return archive
 
 
 def nsis_file_actions(payload, stage):
@@ -59,16 +105,25 @@ def nsis_file_actions(payload, stage):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=HERE.parent / "companion-src")
-    parser.add_argument("--csc", type=Path, required=True, help="Path to Roslyn csc.exe")
-    parser.add_argument("--references", type=Path, required=True, help="Path to .NET Framework v4.8 reference assemblies")
+    parser.add_argument("--source-only", action="store_true", help="Package the editable source without compiling Windows binaries")
+    parser.add_argument("--csc", type=Path, help="Path to Roslyn csc.exe")
+    parser.add_argument("--references", type=Path, help="Path to .NET Framework v4.8 reference assemblies")
     parser.add_argument("--mono", type=Path, help="Path to mono when building outside Windows")
-    parser.add_argument("--makensis", type=Path, required=True)
+    parser.add_argument("--makensis", type=Path)
     args = parser.parse_args()
     source = args.source.resolve()
     sources = sorted(source.glob("*.cs"))
     if not sources:
         raise SystemExit("No C# source files found.")
     stage, release = HERE / "staging", HERE / "release"
+    if args.source_only:
+        release.mkdir(exist_ok=True)
+        archive = package_source(source, release)
+        print(archive.with_suffix(archive.suffix + ".sha256").read_text(encoding="ascii"), end="")
+        return
+    for name in ("csc", "references", "makensis"):
+        if getattr(args, name) is None:
+            parser.error("--" + name + " is required unless --source-only is used")
     payload = stage / "payload"
     if payload.is_dir():
         shutil.rmtree(payload)
@@ -84,12 +139,7 @@ def main():
     compiler += ["/r:" + str(args.references.resolve() / (name + ".dll")) for name in ASSEMBLIES]
     subprocess.run(compiler + [str(p) for p in sources], check=True)
     shutil.copy2(HERE / "CheckpointCompanion.exe.config", payload)
-    resources = []
-    for root in ["routes", "assets", "overlay"]:
-        directory = source / root
-        if directory.is_dir():
-            resources.extend(p for p in directory.rglob("*") if p.is_file())
-    resources.extend(p for p in source.iterdir() if p.is_file() and p.suffix.lower() in (".md", ".txt", ".html", ".json"))
+    resources = native_resources(source)
     for item in resources:
         path = payload / item.relative_to(source)
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -98,15 +148,7 @@ def main():
     subprocess.run([str(args.makensis.resolve()), "-V2" if os.name != "nt" else "/V2", "installer.nsi"], cwd=HERE, check=True)
     portable = release / "CheckpointCompanion-Portable.zip"
     zipped(portable, [(p.relative_to(payload).as_posix(), p) for p in payload.rglob("*") if p.is_file()])
-    code = release / "CheckpointCompanion-Source.zip"
-    zipped(code, [("companion-src/" + p.relative_to(source).as_posix(), p) for p in sources + resources]
-           + [("companion-build/" + f, HERE / f) for f in BUILD_INPUTS]
-           + [("qa/" + name, source.parent / "qa" / name) for name in sorted(p.name for p in (source.parent / "qa").iterdir() if p.suffix in (".cs", ".cjs"))]
-           + [("tools/" + p.name, p) for p in sorted((source.parent / "tools").glob("*.py"))]
-           + [("ROUTES.md", source.parent / "ROUTES.md")]
-           + [("VERIFICATION.md", source.parent / "VERIFICATION.md")]
-           + [("CheckpointCompanion.sln", source.parent / "CheckpointCompanion.sln"),
-              ("companion-src/CheckpointCompanion.csproj", source / "CheckpointCompanion.csproj")])
+    code = package_source(source, release)
     setup = release / "CheckpointCompanion-Setup.exe"
     setup_zip = release / "Checkpoint-Companion-Setup.zip"
     zipped(setup_zip, [(setup.name, setup), ("START-HERE.txt", payload / "START-HERE.txt")])

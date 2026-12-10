@@ -51,8 +51,11 @@ namespace CheckpointDesktop {
             } finally {if(File.Exists(tmp))File.Delete(tmp);}
         }
         public static string Time(long ms) {
-            var ts=TimeSpan.FromMilliseconds(Math.Max(0,ms));
-            return String.Format("{0:00}:{1:00}:{2:00}.{3:00}",(int)ts.TotalHours,ts.Minutes,ts.Seconds,ts.Milliseconds/10);
+            ms=Math.Max(0,ms);
+            // Keep elapsed values integral: TimeSpan converts through double and can overflow
+            // on an invalid report duration before the report viewer can display it.
+            return String.Format(System.Globalization.CultureInfo.InvariantCulture,"{0:00}:{1:00}:{2:00}.{3:00}",
+                ms/3600000,(ms/60000)%60,(ms/1000)%60,(ms%1000)/10);
         }
     }
 }

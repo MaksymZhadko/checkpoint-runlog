@@ -59,7 +59,7 @@ namespace CheckpointDesktop {
             if(!p.CustomEndings && (game.Id=="412020"||game.Id=="1449560"))p.Endings="Eternal Voyage\nYour Destination";
             endings.Text=(p.Endings??"").Replace("\r","").Replace("\n",Environment.NewLine);
             RefreshPaths();rendering=false;
-            ConfigureReaders();DrawFlags();clock.Reset();finishedLabel="Ready";LoadSteamCache();
+            ConfigureReaders();DrawFlags();clock.Reset();runSplits.Clear();finishedLabel="Ready";LoadSteamCache();
             nextSync=DateTime.MinValue;Persist();UpdateHUD();
         }
         void RefreshPaths(){

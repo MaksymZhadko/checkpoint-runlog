@@ -15,7 +15,13 @@ function catalogGameId(id) {
   return Object.keys(seedAppIds).find(key=>seedAppIds[key]===id) || 'steam-'+id;
 }
 function validAppNumber(id) { return typeof id==='string' && /^[1-9]\d{0,9}$/.test(id) && Number(id)<=4294967295; }
-function checkedTime(text) { return typeof text==='string' && /Z$/.test(text) && Number.isFinite(Date.parse(text)); }
+function checkedTime(text) {
+  if(typeof text!=='string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,7})?Z$/.test(text))return false;
+  const time=Date.parse(text);
+  // Date.parse normalizes impossible dates such as February 30. Keep snapshots
+  // chronological only when their UTC date and time survive a round trip.
+  return Number.isFinite(time) && new Date(time).toISOString().slice(0,19)===text.slice(0,19);
+}
 function safeSteamIcon(value) {
   if (!value) return '';
   try {

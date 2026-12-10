@@ -1,0 +1,58 @@
+name: Checkpoint verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checkpoint-verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-and-packaging:
+    name: Browser and packaging checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify hosted and native browser bundles
+        run: node qa/run.cjs
+      - name: Verify source packaging
+        run: python -m unittest discover -s companion-build -p 'test_*.py' -v
+      - name: Build source archive
+        run: python companion-build/build.py --source-only
+
+  windows:
+    name: Windows build and native core checks
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
+      - name: Build Debug
+        run: msbuild CheckpointCompanion.sln /m /p:Configuration=Debug '/p:Platform=Any CPU' /verbosity:minimal
+      - name: Build Release
+        run: msbuild CheckpointCompanion.sln /m /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal
+      - name: Run native core regressions
+        shell: pwsh
+        run: ./companion-build/test-native.ps1

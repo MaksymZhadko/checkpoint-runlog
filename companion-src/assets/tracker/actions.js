@@ -74,7 +74,12 @@ function doAction(action,id='',value=''){
     case 'export':exportJSON(JSON.stringify(state,null,2));break;
     case 'export-original':try{const raw=localStorage.getItem(STORE_KEY);if(raw)exportJSON(raw);else toast('No previous backup found.')}catch{toast('Stored data is unavailable.')}break;
     case 'import':el('restore-file')?.click();break;
-    case 'confirm-restore':if(pendingBackup){state=pendingBackup;saveAllowed=true;save();closeDialog();go('dashboard');toast('Workspace restored.')}break;
+    case 'confirm-restore':{
+      if(!pendingBackup)break;
+      try{localStorage.setItem(STORE_KEY,JSON.stringify(pendingBackup));}
+      catch{toast('Browser storage is full or unavailable. Your current workspace was kept. Try restoring again after freeing space.');break;}
+      state=pendingBackup;saveAllowed=true;storeError='';closeDialog();go('dashboard');toast('Workspace restored.');break;
+    }
   }
 }
 document.addEventListener('click',event=>{

@@ -86,6 +86,12 @@ namespace CheckpointDesktop {
                 Test(window.visibleFlags.Count==0,"Steam-unlocked goals removed from outstanding list");
                 window.routeStatus.SelectedItem="Completed";
                 Test(window.visibleFlags.Count==1&&!window.route.Done.Contains(window.CurrentFlag().Code),"verified completion is independent of manual history");
+                window.saveDir.Clear();window.BeginRun("Regression test");window.AddSplit();
+                window.FinishRun("Regression test","Completed");
+                Test(window.runSplits.Count==1,"completed run retains its split summary");
+                window.SelectGame(Builtin("504230","Celeste"));
+                Test(window.runSplits.Count==0&&window.clock.ElapsedMilliseconds==0&&window.finishedLabel=="Ready","switching games clears the previous run's timer and splits");
+                window.SelectGame(Builtin("412020","Metro Exodus"));
                 window.feed.Dispose();
             }
             using(var reopened=new ConsoleWindow()){

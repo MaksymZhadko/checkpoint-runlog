@@ -1,4 +1,16 @@
-# Checkpoint Companion release verification
+# Checkpoint Companion verification
+
+## Development regression coverage — December 10, 2026
+
+The current source adds targeted fixes for failed backup restores, imports that lose resolved names, edits overwritten during local report synchronization, impossible snapshot dates, incomplete saved Steam libraries, extreme-duration formatting and stale split counts after changing games. New tests reproduce those behaviors. `node qa/run.cjs` runs the hosted and installed browser bundles; see [QA commands](qa/README.md) for the full test matrix.
+
+The source-packaging path now includes the editable website, native project, development instructions and test runner while excluding nested release downloads. A source-only archive can be generated without compiling a Windows binary.
+
+GitHub CI validates browser behavior, source packaging, Windows Debug/Release compilation and the isolated native core suite. A successful CI run does not establish that a live Windows game or OBS capture was tested. The broader native UI suite remains separate and requires a fresh temporary profile and a graphical environment. Installer ZIPs are still the previously published 1.2.0 artifacts until a new release is built.
+
+## Historical 1.2 release verification
+
+The sections below are the verification record shipped with the 1.2 release. They describe that release's tests, not a rerun of its live services or UI checks for the current development changes.
 
 The Windows application and setup program target .NET Framework 4.8. The solution rebuilt in Debug and Release using Microsoft MSBuild and the official reference assemblies on Linux. The installer was compiled with NSIS. The released installer payload was extracted and compared byte for byte with the compiled program and staged files.
 
