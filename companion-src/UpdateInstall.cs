@@ -86,7 +86,7 @@ namespace CheckpointDesktop {
                     !UpdateRoot.StartsWith(registered+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)&&
                     !registered.StartsWith(UpdateRoot+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase)&&
                     File.Exists(Path.Combine(registered,AppName))&&File.Exists(Path.Combine(registered,"Uninstall.exe"));
-            }catch(Exception e) when(e is IOException||e is UnauthorizedAccessException||e is ArgumentException||e is System.Security.SecurityException){return false;}
+            }catch(Exception e) when(e is IOException||e is InvalidDataException||e is UnauthorizedAccessException||e is ArgumentException||e is System.Security.SecurityException){return false;}
         }
         internal static bool UpdateIsRunning() {
             try {using(var guard=Mutex.OpenExisting(GuardName)){bool acquired=false;try{acquired=guard.WaitOne(0);}catch(AbandonedMutexException){acquired=true;}
@@ -200,7 +200,7 @@ namespace CheckpointDesktop {
                     foreach(string relative in newer.files){PayloadPath(directory,relative);if(!original.Contains(relative))added.Add(relative);}
                     complete=true;
                 }
-            }catch(Exception e) when(e is IOException||e is ArgumentException||e is InvalidOperationException){added.Clear();}
+            }catch(Exception e) when(e is IOException||e is InvalidDataException||e is ArgumentException||e is InvalidOperationException){added.Clear();}
             foreach(string relative in original){string to=PayloadPath(directory,relative);Directory.CreateDirectory(Path.GetDirectoryName(to));File.Copy(PayloadPath(backup,relative),to,true);}
             foreach(string relative in added){string path=PayloadPath(directory,relative);if(File.Exists(path))File.Delete(path);}
             return complete;

@@ -283,7 +283,7 @@ namespace CheckpointDesktop {
                         }
                     }
                     throw new InvalidDataException("The update download redirected too many times.");
-                } catch(Exception error) when(error is WebException||error is IOException||error is OperationCanceledException) {
+                } catch(Exception error) when(error is InvalidDataException||error is WebException||error is IOException||error is OperationCanceledException) {
                     cancellation.ThrowIfCancellationRequested();
                     if(timeout.IsCancellationRequested)throw new IOException("The update request timed out. It can be retried later.",error);
                     throw;
@@ -311,7 +311,7 @@ namespace CheckpointDesktop {
                         new UpdateCheckResult(UpdateCheckStatus.Available,"Checkpoint "+release.Tag+" is available.",release);
                 }
             } catch(OperationCanceledException) { throw; }
-            catch(Exception error) when(error is IOException||error is WebException||error is ArgumentException||error is InvalidOperationException) {
+            catch(Exception error) when(error is InvalidDataException||error is IOException||error is WebException||error is ArgumentException||error is InvalidOperationException) {
                 return new UpdateCheckResult(UpdateCheckStatus.Unavailable,error is InvalidDataException?error.Message:"The update service could not be reached or read. Your installed version is unchanged.");
             }
         }

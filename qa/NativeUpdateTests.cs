@@ -133,7 +133,10 @@ namespace CheckpointDesktop {
             fake.Responses[UpdatePolicy.LatestUrl]=new Response{Status=403};
             Test(Check(fake).Status==UpdateCheckStatus.Unavailable,"an unrelated HTTP denial is not mislabeled as an update or a quota reset");
             fake.Responses[UpdatePolicy.LatestUrl]=new Response{Body=Encoding.UTF8.GetBytes("{broken")};
-            Test(Check(fake).Status==UpdateCheckStatus.Unavailable,"invalid release JSON leaves the installed app unchanged");
+            var malformed=Check(fake);
+            Test(malformed.Status==UpdateCheckStatus.Unavailable&&malformed.Message=="GitHub returned invalid release metadata.","invalid release JSON returns an unavailable status and its validation explanation");
+            fake.Responses[UpdatePolicy.LatestUrl]=new Response{Body=new byte[UpdatePolicy.MaxMetadataBytes+1]};
+            Test(Check(fake).Status==UpdateCheckStatus.Unavailable,"transport size validation failures also return a recoverable update status");
             Test(Check(new FakeTransport()).Status==UpdateCheckStatus.Unavailable,"offline checks return a recoverable status");
             fake.Responses[UpdatePolicy.LatestUrl]=new Response{Body=new byte[]{0xff,0xff}};
             Test(Check(fake).Status==UpdateCheckStatus.Unavailable,"invalid UTF-8 release responses fail safely");

@@ -145,6 +145,11 @@ namespace CheckpointDesktop {
                 Invalid(()=>UpdateInstaller.RestoreInstallation(directory,backup,new[]{UpdateInstaller.AppName,"../outside.txt"}),"a mixed valid and escaping rollback list is rejected as a whole");
                 Test(File.ReadAllBytes(app).SequenceEqual(beforeInvalidRequest),"the complete rollback list is validated before its first file is copied");
                 File.WriteAllBytes(app,before[UpdateInstaller.AppName]);
+                replacement=Manifest();replacement.version="1.4.0";replacement.files.Add("../outside.txt");WriteManifest(directory,replacement);
+                File.WriteAllText(app,"Partially replaced application bytes.");
+                Test(!UpdateInstaller.RestoreInstallation(directory,backup,copied,new Version(1,4,0)),"an invalid replacement manifest reports incomplete cleanup without blocking restoration");
+                Test(copied.All(name=>File.ReadAllBytes(UpdateInstaller.PayloadPath(directory,name)).SequenceEqual(before[name]))&&File.ReadAllText(outside)=="Outside fixture remains unchanged.",
+                    "invalid replacement paths still restore every protected file without touching outside files");
 
                 pending=Pending(stageId);
                 Test(!UpdateInstaller.KeepPending(null,Available(Release())),"there is no fallback update when no verified update is staged");
