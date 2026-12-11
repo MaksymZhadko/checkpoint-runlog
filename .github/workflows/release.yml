@@ -10,7 +10,7 @@ on:
       tag:
         description: 'Stable tag matching the version in AssemblyInfo.cs'
         required: true
-        default: 'v1.3.0'
+        default: 'v1.4.0'
         type: string
 
 permissions:

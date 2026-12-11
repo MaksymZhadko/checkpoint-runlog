@@ -9,7 +9,7 @@ const {webcrypto} = require('node:crypto');
 
 const root = path.resolve(process.argv[2] || path.join(__dirname, '../companion-src/assets/tracker'));
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const scriptNames = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)].map(match => match[1]);
+const scriptNames = [...html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"[^>]*>/g)].map(match => match[1].split("?")[0]);
 const labels = [
   'Story & Progression', 'Challenge & Difficulty', 'Playstyle & Self-Imposed Rules',
   'Collectibles & Exploration', 'Grind', 'Misc & Quirky', 'Multiplayer / Online',

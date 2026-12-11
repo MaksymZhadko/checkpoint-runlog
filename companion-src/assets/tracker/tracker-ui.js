@@ -60,7 +60,7 @@ async function loadSupplementalCatalog(id){
 }
 function renderTrackerNavigation(){
   const groups=[['Play',[['dashboard','Overview','grid'],['now','Available now','star'],['achievements','Achievements','trophy']]],
-    ['Plan',[['library','Game library','library'],['routes','Routes & exploration','route'],['challenges','Personal challenges','flag']]],
+    ['Plan',[['library','Game library','library'],['routes','Routes & exploration','route'],['challenges','Personal challenges','flag'],['community','speedrun.com','trophy']]],
     ['Tools',[['speedrun','Speedrun timer','timer'],['desktop','Desktop & overlay','device'],['backup','Backup & restore','save']]]];
   return '<nav class="tracker-navigation" aria-label="Main navigation">'+groups.map(([label,links])=>
     '<section class="nav-group"><h2 class="nav-label">'+label+'</h2>'+links.map(link=>navLink(...link)).join('')+'</section>').join('')+'</nav>';

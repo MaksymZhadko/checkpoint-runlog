@@ -1,3 +1,13 @@
+# Version 1.4 speedrun and challenge verification
+
+This revision adds native and browser timing workbenches, structured personal challenge evidence, and public speedrun.com category/leaderboard access. Local browser suites cover timer/challenge integration, conservative unknown progress, asynchronous requests, explicit variable selections, immutable attempts, source/route/timing comparison identity and exact RTA exports. Native production cores have deterministic fixture tests for timing, load-state coverage, adapter input, public-API responses, cache policy and challenge state transitions. Windows CI must pass Debug and Release compilation plus the native and actual installer/worker gates before release.
+
+A live public API check successfully parsed Celeste metadata and a filtered Any% leaderboard with the selected timing and official run links. This demonstrates public API access, not game telemetry or community verification. Rule/leaderboard freshness is tracked separately. Personal challenges require final review for unobserved full-run conditions; existing campaign finish signals cannot terminate a longer personal challenge automatically.
+
+The new full WinForms pages, live game adapters and actual OBS recordings have not yet been tested in a real game session. Core tests and simulated evidence do not establish those outcomes. Existing installer/updater safety tests remain part of release gates. Release notes link the actual CI run for the released commit.
+
+---
+
 # Checkpoint Companion verification
 
 ## Automatic updates — version 1.3

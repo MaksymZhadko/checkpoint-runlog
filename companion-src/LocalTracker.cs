@@ -36,11 +36,11 @@ namespace CheckpointDesktop {
                 if(target.StartsWith("/achievement-catalog/",StringComparison.Ordinal) && localHeader){
                     string id=target.Substring("/achievement-catalog/".Length);
                     if(!Regex.IsMatch(id,@"^[1-9][0-9]{0,9}$"))return false;
-                    var data=AchievementStore.Load(id,selectedAccount);
+                    string account=selectedAccount;var data=AchievementStore.Load(id,account);
                     if(data.Rows==null||data.Rows.Count==0)return false;
                     var serializer=new JavaScriptSerializer{MaxJsonLength=16*1024*1024};
                     string title; if(!gameNames.TryGetValue(id,out title))title="Steam app "+id;
-                    bytes=Encoding.UTF8.GetBytes(serializer.Serialize(CatalogExport.Create(id,title,data.Rows,data.PersonalCheckedUtc)));
+                    bytes=Encoding.UTF8.GetBytes(serializer.Serialize(CatalogExport.Create(id,title,data.Rows,data.PersonalCheckedUtc,account)));
                     mime="application/json";return true;
                 }
                 if(target=="/run-reports" && localHeader){

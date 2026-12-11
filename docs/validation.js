@@ -66,7 +66,7 @@ function validWorkspace(value) {
     if (route.length && splits.length > route.length) return false;
     let previous = 0;
     return splits.every((item, index) => {
-      if (!record(item) || !text(item.label) || !ms(item.elapsed) || !ms(item.segment)) return false;
+      if (!record(item) || !text(item.label) || !ms(item.elapsed) || !ms(item.segment) || (item.skipped!==undefined&&typeof item.skipped!=='boolean')) return false;
       if (route.length && route[index] !== item.label) return false;
       if (item.elapsed - previous !== item.segment) return false;
       previous = item.elapsed;
@@ -82,20 +82,37 @@ function validWorkspace(value) {
 
   function run(item) {
     return timestamp(item.finishedAt) && (item.category === undefined || text(item.category)) &&
+      (item.timingMethod===undefined||['Real time','Active time','Game time','Real time without loads'].includes(item.timingMethod))&&
+      (item.contextKey===undefined||string(item.contextKey)&&item.contextKey.length<=100000)&&
+      (item.pauseCount===undefined||ms(item.pauseCount))&&
+      (item.realTime===undefined||ms(item.realTime))&&
+      (item.skippedSplits===undefined||typeof item.skippedSplits==='boolean')&&
       checkSplits(item.route, item.splits) && finalTime(item.route, item.splits, item.total);
   }
 
   function clock(item) {
     if (!record(item) || !records(item.history, run) || !ms(item.accumulated) ||
         !checkSplits(item.route, item.splits)) return false;
+    if(item.observedAt!==undefined&&!timestamp(item.observedAt))return false;
+    if(item.finishedActiveTime!==undefined&&item.finishedActiveTime!==null&&!ms(item.finishedActiveTime))return false;
+    if(item.timingMethod!==undefined&&!['Real time','Active time'].includes(item.timingMethod))return false;
+    if(item.realAccumulated!==undefined&&!ms(item.realAccumulated))return false;
+    if(item.realStartedAt!==undefined&&item.realStartedAt!==null&&!timestamp(item.realStartedAt))return false;
+    if(item.contextKey!==undefined&&(!string(item.contextKey)||item.contextKey.length>100000))return false;
+    if(item.timingMethod==='Real time'&&(!ms(item.realAccumulated)||(['running','paused'].includes(item.status)&&!timestamp(item.realStartedAt))))return false;
     if (item.status === 'running') return timestamp(item.startedAt);
     if (item.startedAt !== null) return false;
     if (item.status === 'idle') return item.accumulated === 0 && item.splits.length === 0;
-    if (item.status === 'paused') return item.accumulated >= (item.splits.at(-1)?.elapsed ?? 0);
+    if (item.status === 'paused') return item.timingMethod==='Real time'||item.accumulated >= (item.splits.at(-1)?.elapsed ?? 0);
     return item.status === 'finished' && finalTime(item.route, item.splits, item.accumulated);
   }
 
   function game(item) {
+    if(item.challengeWorkspace!==undefined&&(typeof ChallengeEngine==='undefined'||!ChallengeEngine.validateWorkspace(item.challengeWorkspace)))return false;
+    if(item.speedrunCom!==undefined){
+      const s=item.speedrunCom;
+      if(typeof SpeedrunCom==='undefined'||!record(s)||!string(s.gameId)||s.gameId!==''&&!SpeedrunCom.validId(s.gameId)||!string(s.categoryId)||s.categoryId!==''&&!SpeedrunCom.validId(s.categoryId)||!string(s.gameName)||!string(s.categoryName)||!string(s.gameUrl)||s.gameUrl!==''&&!SpeedrunCom.safeWebUrl(s.gameUrl)||!['per-game','per-level'].includes(s.categoryType)||!string(s.levelId)||s.levelId!==''&&!SpeedrunCom.validId(s.levelId)||!string(s.levelName)||!SpeedrunCom.methods.includes(s.timingMethod)||!record(s.variables)||Object.keys(s.variables).length>500||!Object.entries(s.variables).every(([key,value])=>SpeedrunCom.validId(key)&&SpeedrunCom.validId(value)))return false;
+    }
     if(item.steamCatalog!=null){
       try{if(readCatalogSnapshot(item.steamCatalog).appId!==appIdFor(item))return false;}catch{return false;}
     }

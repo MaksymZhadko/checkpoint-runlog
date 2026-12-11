@@ -79,7 +79,7 @@ namespace CheckpointDesktop
                 // The timestamp below stays at the file's write time when Poll returns no changes.
                 events.Add(new RouteEvent { Kind = "Zone", Value = nextZone });
                 var added = present.Where(code => !recorded.Contains(code)).OrderBy(code => code).ToArray();
-                foreach (var code in added) events.Add(new RouteEvent { Kind = "FlagComplete", Value = code });
+                foreach (var code in added) events.Add(new RouteEvent { Kind = "FlagComplete", Value = code, Baseline = !initialized });
                 // This is a first-clear signal, observed on disk. Keep a high-water mark if an older slot reappears.
                 if (initialized && added.Contains("C07")) events.Add(new RouteEvent { Kind = "RunFinish", Value = "" });
 

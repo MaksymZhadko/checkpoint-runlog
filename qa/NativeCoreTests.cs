@@ -42,6 +42,10 @@ namespace CheckpointDesktop {
                 Test(Disk.Time(360000000)=="100:00:00.00","hours do not wrap at 24 or 99");
                 Test(Disk.Time(Int64.MaxValue)=="2562047788015:12:55.80","oversized report durations cannot overflow the formatter");
                 checks+=NativeOpportunityTests.Run();
+                checks+=NativeTimingTests.Run();
+                checks+=NativeSpeedrunComTests.Run();
+                checks+=NativeChallengeTests.Run();
+                checks+=NativeCelesteTimingTests.Run();
                 checks+=NativeUpdateTests.Run();
                 checks+=NativeUpdateInstallTests.Run();
                 Console.WriteLine(checks+" native core checks passed.");return 0;

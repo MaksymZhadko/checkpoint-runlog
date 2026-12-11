@@ -22,6 +22,9 @@ namespace CheckpointDesktop {
     public class GamePrefs {
         public string StartMode = "Game launch", Category = "Any%", EventFile = "", SaveFolder = "", Zone = "", Endings = "", CelesteFile = "";
         public bool AutoEnd = false, CustomEndings = false;
+        public SpeedrunSettings Timing = new SpeedrunSettings();
+        public SpeedrunComSelection SpeedrunCom = new SpeedrunComSelection();
+        public ChallengeWorkspace Challenges = new ChallengeWorkspace();
         public string RouteView="", PinnedFlag="", RouteFocus="";
         public string OpportunityChapter="", OpportunityDifficulty="", OpportunityMode="";
         public bool FollowOpportunitySignals=true;
@@ -35,6 +38,9 @@ namespace CheckpointDesktop {
     public class RunReport {
         public string format = "checkpoint.desktop/1", id, appId, game, category, startedUtc, finishedUtc, startSource, endSource, outcome, zone, fileAnalysis;
         public long durationMs;
+        public SpeedrunEvidence timing;
+        public ChallengeAttempt challenge;
+        public SpeedrunComSelection speedrunCom;
         public List<RunSplit> splits;
         public List<string> flags, steamUnlocked, flagsThisAttempt, remainingRouteFlags, lockedAchievements;
         public string steamCheckedUtc;

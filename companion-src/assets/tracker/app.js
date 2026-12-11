@@ -1,6 +1,6 @@
 'use strict';
 const STORE_KEY = 'checkpoint.workspace.v1';
-const nav = [['dashboard','Overview','grid'],['now','Available now','star'],['library','Game library','library'],['achievements','Achievements','trophy'],['routes','Route library','route'],['challenges','Challenges','flag'],['speedrun','Speedrun timer','timer'],['desktop','Desktop companion','device']];
+const nav = [['dashboard','Overview','grid'],['now','Available now','star'],['library','Game library','library'],['achievements','Achievements','trophy'],['routes','Route library','route'],['challenges','Challenges','flag'],['speedrun','Speedrun timer','timer'],['community','speedrun.com','trophy'],['desktop','Desktop companion','device']];
 const colors = ['ember','violet','mint','gold','sky'];
 const el = key => document.getElementById(key);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -36,7 +36,7 @@ function navLink(id,text,glyph){const active=page===id || (id==='library'&&page=
 function displayPage(name){return nav.find(x=>x[0]===name)?.[1] || (name==='game'?current().name:'Backup')}
 function syncRoute(){
   const route=location.hash.slice(1).split('/');
-  page=['dashboard','now','library','achievements','challenges','speedrun','game','backup','desktop','routes'].includes(route[0])?route[0]:'dashboard';
+  page=['dashboard','now','library','achievements','challenges','speedrun','game','backup','desktop','routes','community'].includes(route[0])?route[0]:'dashboard';
   if(page!=='routes' && route[1] && gameBy(route[1])){state.active=route[1];save()}
   if(page==='routes' && validAppNumber(route[1]))routeUi.appId=route[1];
   query='';filter='All';menuOpen=false;render();window.scrollTo(0,0);
@@ -45,6 +45,7 @@ function go(next){if(location.hash==='#'+next) syncRoute();else location.hash=ne
 function setGame(id){if(!gameBy(id))return;state.active=id;save();if(location.hash.includes('/'))history.replaceState(null,'','#'+page);render()}
 function render(){
   const g=current();
+  if(typeof observeBrowserChallengeAchievements==='function')observeBrowserChallengeAchievements(g);
   document.title=displayPage(page)+' · Checkpoint';
   el('app').innerHTML=`<div class="layout ${menuOpen?'menu-open':''}"><button class="backdrop" data-action="menu" aria-label="Close navigation"></button>
   <aside class="sidebar"><a class="brand" href="#dashboard" aria-label="Checkpoint dashboard"><img src="assets/checkpoint.svg" alt=""><span>CHECKPOINT</span></a>
@@ -56,6 +57,7 @@ function render(){
   </div></div>`;
   if(menuOpen) document.querySelector('.sidebar .active')?.focus();
   if(typeof refreshTrackerView==='function')refreshTrackerView();
+  if(typeof refreshWorkbenchView==='function')refreshWorkbenchView();
 }
 function heading(title,side='',meta=''){return `<div class="page-heading"><div><h1>${esc(title)}</h1>${meta?`<p>${esc(meta)}</p>`:''}</div>${side}</div>`}
 function selector(g){return `<div class="select-wrap">${icon('game',16)}<select aria-label="Selected game" id="game-select">${state.games.map(a=>`<option value="${esc(a.id)}" ${g.id===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select>${icon('down',15)}</div>`}
@@ -67,6 +69,7 @@ function bodyPage(g){
     case 'achievements':return achievementPage(g);
     case 'challenges':return challengePage(g);
     case 'speedrun':return speedPage(g);
+    case 'community':return typeof communityPage==='function'?communityPage(g):speedPage(g);
     case 'desktop':return desktopPage();
     case 'routes':return routeLibraryPage();
     case 'backup':return backupPage();
@@ -112,6 +115,7 @@ function best(g){
   return g.clock.history.filter(h=>(h.category||'Any%')===g.category && JSON.stringify(h.route)===route).reduce((min,h)=>Math.min(min,h.total),Infinity);
 }
 function timerPanel(g,full){
+  if(typeof workbenchTimerPanel==='function')return workbenchTimerPanel(g,full);
   const c=g.clock,s=c.status,live=s==='running',paused=s==='paused',final=c.route.length>0 && c.route.length-c.splits.length<=1;
   const pb=best(g), pbText=Number.isFinite(pb)?RunClock.format(pb):'—';
   let controls;
@@ -144,12 +148,14 @@ function achievementMatches(g){
   return matches.length?matches.map(a=>achievementRow(g,a,true)).join(''):empty('No achievements match this view.');
 }
 function challengePage(g){
+  if(typeof challengeWorkbench==='function')return challengeWorkbench(g);
   return heading('Challenges',selector(g))+`<section class="panel">${sectionTitle('flag','Challenge settings',btn('challenge-create','New challenge','secondary','plus'))}
   ${g.challenges.length?g.challenges.map(c=>`<article class="challenge"><div class="challenge-top"><div class="badge level">${esc(c.level)}</div><span class="badge ${c.status==='Active'?'active-badge':''}">${esc(c.status)}</span></div><h3>${esc(c.title)}</h3><p>${esc(c.rules)}</p><div class="inline-actions">
   ${btn('challenge-status',c.status==='Ready'?'Start challenge':c.status==='Active'?'Complete challenge':'Try again','secondary',c.status==='Active'?'check':'play',`data-id="${esc(c.id)}"`)}
   ${btn('challenge-edit','Edit rules','muted','edit',`data-id="${esc(c.id)}"`)}${c.status==='Active'?btn('challenge-reset','End attempt','muted','reset',`data-id="${esc(c.id)}"`):''}</div></article>`).join(''):empty('Create a challenge with a goal, rules, and difficulty.')}</section>`;
 }
 function speedPage(g){
+ if(typeof speedrunWorkbench==='function')return speedrunWorkbench(g);
  const c=g.clock,rows=c.route.length?c.route:c.splits.map(s=>s.label);
  return heading('Speedrun timer',selector(g))+`<div class="detail-grid speed-layout">${timerPanel(g,true)}<section class="panel">${sectionTitle('flag','Splits',`<span class="count-text">${c.splits.length} recorded</span>`)}
  ${rows.length?rows.map((label,i)=>`<div class="split-line"><span>${esc(label)}</span><b>${c.splits[i]?RunClock.format(c.splits[i].elapsed):'—'}</b></div>`).join(''):empty('Press Split during a run to mark a checkpoint, or name your splits in Run setup.')}</section></div>

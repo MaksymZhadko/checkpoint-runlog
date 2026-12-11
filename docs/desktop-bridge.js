@@ -33,7 +33,7 @@ function desktopPage() {
     <a class="text-link" href="#speedrun/${esc(game.id)}">Open game run history</a></div></details>`).join('');
   return heading('Desktop companion') + `<section class="desktop-release panel" aria-labelledby="desktop-release-title">
     <div class="desktop-intro">
-      <p class="desktop-version">${icon('device',17)} Windows · Version 1.3.0</p>
+      <p class="desktop-version">${icon('device',17)} Windows · Version 1.4.0</p>
       <h2 id="desktop-release-title">Checkpoint for Windows</h2>
       <p>Start the timer when your Steam game launches. Keep the next route flag in view while you play, and capture it with your timer in OBS.</p>
       <div class="desktop-downloads"><a class="btn primary" href="https://github.com/MaksymZhadko/checkpoint-runlog/releases/latest/download/Checkpoint-Companion-Setup.zip">${icon('download',17)} Download installer</a>
@@ -75,18 +75,37 @@ function readDesktopReport(value) {
   if (typeof value.id !== 'string' || !guid.test(value.id)) fail('The report ID is missing or malformed.');
   if (typeof value.appId !== 'string' || !/^[1-9]\d{0,9}$/.test(value.appId) || Number(value.appId) > 4294967295) fail('The Steam app ID is invalid.');
   if (![value.game,value.category,value.startSource,value.endSource].every(v => short(v))) fail('The game or timing description is missing.');
-  const outcome = { completed:'Completed', interrupted:'Interrupted' }[String(value.outcome).toLowerCase()];
-  if (outcome !== 'Completed' && outcome !== 'Interrupted') fail('The report must be completed or interrupted.');
+  const outcome = { completed:'Completed', interrupted:'Interrupted', reset:'Reset' }[String(value.outcome).toLowerCase()];
+  if (!['Completed','Interrupted','Reset'].includes(outcome)) fail('The report must be completed, interrupted, or reset.');
   const startedAt = timeStamp(value.startedUtc), finishedAt = timeStamp(value.finishedUtc);
   if (!Number.isFinite(startedAt) || !Number.isFinite(finishedAt) || startedAt < 0 || finishedAt < startedAt ||
-      !ms(value.durationMs) || value.durationMs > finishedAt - startedAt + 2000) fail('The run timestamps and elapsed duration are inconsistent.');
+      !ms(value.durationMs) || value.durationMs > 31622400000 || (!value.timing && value.durationMs > finishedAt - startedAt + 2000)) fail('The run timestamps and elapsed duration are inconsistent.');
+  let timing=null,selection=null;
+  if(value.timing!=null){
+    const t=value.timing;
+    if(!object(t)||t.Format!=='checkpoint.timing/1'||!['Real time','Game time','Active time','Real time without loads'].includes(t.Method)||
+      !ms(t.RealTimeMs)||t.RealTimeMs>finishedAt-startedAt+2000||!ms(t.ActiveTimeMs)||t.ActiveTimeMs>t.RealTimeMs||
+      !Number.isInteger(t.ManualPauses)||t.ManualPauses<0||!Array.isArray(t.Splits)||t.Splits.length>20000||
+      !Array.isArray(t.SplitPlan)||t.SplitPlan.some(label=>!short(label,120))||
+      (t.DurationMethod!=null&&!['Real time','Game time','Active time','Real time without loads'].includes(t.DurationMethod))||
+      typeof t.CompleteRoute!=='boolean'||typeof t.Practice!=='boolean'||typeof t.TimingAvailable!=='boolean')fail('The timing evidence is invalid.');
+    const durationMethod=t.DurationMethod||(t.UsesRealTimeFallback?'Real time':t.Method);
+    const expected=durationMethod==='Game time'?t.GameTimeMs:durationMethod==='Real time without loads'?t.LoadRemovedMs:durationMethod==='Active time'?t.ActiveTimeMs:t.RealTimeMs;
+    if(!ms(expected)||expected!==value.durationMs)fail('The timing method does not match the saved duration.');
+    timing=JSON.parse(JSON.stringify(t));
+  }
+  if(value.speedrunCom&&typeof SpeedrunCom!=='undefined'){
+    const s=value.speedrunCom;
+    selection=SpeedrunCom.normalizeSelection({gameId:s.GameId,gameName:s.GameName,gameUrl:s.GameUrl,categoryId:s.CategoryId,categoryName:s.CategoryName,categoryType:s.CategoryType,levelId:s.LevelId,levelName:s.LevelName,timingMethod:s.TimingMethod,variables:s.Variables});
+  }
   if (!Array.isArray(value.splits) || value.splits.length > 20000) fail('The split list is invalid.');
   let last = 0;
-  const splits = value.splits.map(split => {
+  const splits = value.splits.map((split,index) => {
     if (!object(split) || !short(split.label) || !ms(split.elapsed) || !ms(split.segment) ||
         split.elapsed > value.durationMs || split.elapsed - last !== split.segment) fail('The split times are out of order or inconsistent.');
     last = split.elapsed;
-    return {label:split.label.trim(), elapsed:split.elapsed, segment:split.segment};
+    const skipped=timing?.Splits?.[index]?.Skipped===true;
+    return {label:split.label.trim(),elapsed:split.elapsed,segment:split.segment,...(skipped?{skipped:true}:{}),...(ms(timing?.Splits?.[index]?.RealTimeMs)?{realTime:timing.Splits[index].RealTimeMs}:{}),...(ms(timing?.Splits?.[index]?.ActiveTimeMs)?{activeTime:timing.Splits[index].ActiveTimeMs}:{})};
   });
   if (value.steamUnlocked != null && !stringList(value.steamUnlocked,20000)) fail('The Steam unlock list is invalid.');
   if (value.flags != null && !stringList(value.flags,20000)) fail('The flag list is invalid.');
@@ -94,7 +113,7 @@ function readDesktopReport(value) {
   if (value.fileAnalysis != null && (typeof value.fileAnalysis !== 'string' || value.fileAnalysis.length > 8*1024*1024)) fail('The file analysis is invalid.');
   return {id:value.id.toLowerCase().replaceAll('-',''),appId:value.appId,game:value.game.trim(),category:value.category.trim(),
     startSource:value.startSource.trim(),endSource:value.endSource.trim(),startedAt,finishedAt,total:value.durationMs,
-    outcome,splits,flags:[...new Set(value.flags || [])],steamUnlocked:value.steamUnlocked || [],zone:value.zone || '',fileAnalysis:value.fileAnalysis || ''};
+    outcome,splits,timing,selection,flags:[...new Set(value.flags || [])],steamUnlocked:value.steamUnlocked || [],zone:value.zone || '',fileAnalysis:value.fileAnalysis || ''};
 }
 
 function mergeDesktopReport(workspace, raw) {
@@ -131,12 +150,14 @@ function mergeDesktopReport(workspace, raw) {
   if (report.outcome === 'Completed') {
     // Preserve freely recorded split timestamps. A finish can fall after the last manual split.
     game.clock.history.push({id:historyId,finishedAt:report.finishedAt,category:report.category+' · Desktop · '+report.startSource+' → '+report.endSource,
-      total:report.total,route:[],splits:report.splits});
+      total:report.total,route:[],splits:report.splits,timingMethod:report.timing?.DurationMethod||report.timing?.Method||'Active time',
+      realTime:report.timing?.RealTimeMs??report.total,pauseCount:report.timing?.ManualPauses||0,skippedSplits:report.splits.some(s=>s.skipped),
+      source:'Desktop companion · '+report.startSource,speedrunCom:report.selection,timingEvidence:report.timing});
     game.clock.history.sort((a,b) => b.finishedAt - a.finishedAt);
   }
   if (!Array.isArray(game.desktopReports)) game.desktopReports = [];
   game.desktopReports.unshift({id:report.id,gameId:game.id,finishedAt:report.finishedAt,total:report.total,outcome:report.outcome,
-    category:report.category,startSource:report.startSource,endSource:report.endSource,zone:report.zone,flags:report.flags,fileAnalysis:report.fileAnalysis});
+    category:report.category,startSource:report.startSource,endSource:report.endSource,zone:report.zone,flags:report.flags,fileAnalysis:report.fileAnalysis,timing:report.timing,speedrunCom:report.selection});
   if (!validWorkspace(next)) throw new Error('The report could not be merged into this workspace.');
   const action = report.outcome === 'Completed' ? 'Added completed run' : 'Imported interrupted attempt';
   return {workspace:next,changed:true,message:action+' for '+game.name+'. '+added+' newly matched achievement'+(added===1?'':'s')+'.'};
