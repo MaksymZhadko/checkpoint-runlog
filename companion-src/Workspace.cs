@@ -59,7 +59,7 @@ namespace CheckpointDesktop {
             if(!p.CustomEndings && (game.Id=="412020"||game.Id=="1449560"))p.Endings="Eternal Voyage\nYour Destination";
             endings.Text=(p.Endings??"").Replace("\r","").Replace("\n",Environment.NewLine);
             RefreshPaths();rendering=false;
-            ConfigureReaders();DrawFlags();clock.Reset();runSplits.Clear();finishedLabel="Ready";LoadSteamCache();
+            ConfigureReaders();DrawFlags();clock.Reset();runSplits.Clear();finishedLabel="Ready";LoadSteamCache();ConfigureOpportunityContext();
             nextSync=DateTime.MinValue;Persist();UpdateHUD();
         }
         void RefreshPaths(){
@@ -105,7 +105,7 @@ namespace CheckpointDesktop {
             p.AutoEnd=steamEnd.Checked;p.Endings=endings.Text.Replace("\r","").Trim();p.CustomEndings=true;p.SaveFolder=saveDir.Text.Trim();p.CelesteFile=slotFile.Text.Trim();p.EventFile=eventFile.Text.Trim();
             Persist();ConfigureReaders();if(oldId!=id)LoadSteamCache();nextSync=DateTime.MinValue;if(oldRoot!=prefs.SteamRoot)_=ScanGames();Log("Settings applied to "+selected.Name+".");
         }
-        void RememberRoute(){var p=prefs.For(selected.Id);p.Zone=route.Zone;p.Done=route.Done.ToList();Persist();}
+        void RememberRoute(){var p=prefs.For(selected.Id);p.Zone=route.Zone;p.Done=route.Done.ToList();Persist();PublishPlayContext();}
         List<RouteFlag> visibleFlags=new List<RouteFlag>();
         void DrawFlags(){
             if(route==null)return;
@@ -136,19 +136,27 @@ namespace CheckpointDesktop {
             }
             if(route.Complete(f.Code)){Log("Collected "+f.Code+" · "+f.Title);RememberRoute();DrawFlags();}
         }
-        void ResetRoute(){if(MessageBox.Show(this,"Clear the route flags for "+selected.Name+"?","Reset checklist",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;route.Reset();prefs.For(selected.Id).PinnedFlag="";zones.SelectedIndex=-1;RememberRoute();DrawFlags();}
+        void ResetRoute(){
+            if(MessageBox.Show(this,"Clear the route flags for "+selected.Name+"?","Reset checklist",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
+            route.Reset();var settings=prefs.For(selected.Id);settings.PinnedFlag="";settings.OpportunityChapter="";zones.SelectedIndex=-1;
+            contextChapter.Text="";opportunityFromAdapter=false;playContext=new PlayContext{appId=selected.Id};
+            RememberRoute();DrawFlags();RefreshOpportunityView(true);
+        }
         void ProcessEvent(RouteEvent ev,bool native){
             if(!native && selected.Id=="504230" && (ev.Kind=="Position"||ev.Kind=="Nearby"||ev.Kind=="RunStart"))lastCelesteLive=DateTime.UtcNow;
             if(native && (ev.Kind=="Zone"||ev.Kind=="RunFinish") && DateTime.UtcNow-lastCelesteLive<TimeSpan.FromSeconds(10))return;
             if(ev.Kind=="NearbyClear"){berryCode="";return;}
             if(ev.Kind=="Nearby"){var parts=ev.Value.Split('|');berryCode=parts[0];berryPixels=parts[2];berryAt=DateTime.UtcNow;return;}
             if(ev.Kind=="Pickup"){string id=ev.Value.Split('|')[0];if(berryCode==id)berryCode="";if(route.Done.Add(id)){RememberRoute();Log("Strawberry recorded: "+id);}return;}
-            if(ev.Kind=="Position"){route.SetPosition(ev.Value);return;}
+            if(ev.Kind=="Position"){route.SetPosition(ev.Value);if(!native)RefreshOpportunitySignalTimestamp();return;}
+            if(ev.Kind=="Zone"){
+                if(ev.Value!=route.Zone&&route.SetZone(ev.Value)){
+                    rendering=true;zones.SelectedItem=route.Zone;rendering=false;RememberRoute();DrawFlags();
+                }
+                ObserveOpportunityContext(native,ev.Value);return;
+            }
             if(ev.Kind=="RunStart"){if(!active&&prefs.For(selected.Id).StartMode=="Start event")BeginRun("Adapter start");}
             else if(ev.Kind=="RunFinish"){if(active)FinishRun(native?"Celeste Summit save":"Adapter finish","Completed");}
-            else if(ev.Kind=="Zone"&&ev.Value!=route.Zone&&route.SetZone(ev.Value)){
-                rendering=true;zones.SelectedItem=route.Zone;rendering=false;RememberRoute();DrawFlags();
-            }
             else if(ev.Kind=="FlagComplete"&&route.Complete(ev.Value)){Log("Flag recorded: "+ev.Value);RememberRoute();DrawFlags();}
         }
         DateTime nextSignals=DateTime.MinValue;
@@ -166,6 +174,7 @@ namespace CheckpointDesktop {
             }
             if(now>=nextDetect && !detectBusy){nextDetect=now.AddSeconds(1.5);_=DetectGame();}
             if(now>=nextSync && !steamBusy){nextSync=now.AddSeconds(60);_=SyncSteam();}
+            if(now>=nextOpportunityRefresh){nextOpportunityRefresh=now.AddSeconds(2);RefreshOpportunityView();}
             UpdateHUD();
         }
         async Task DetectGame(){
@@ -207,10 +216,15 @@ namespace CheckpointDesktop {
             if(achList==null||achSummary==null||steamRows==null)return;
             string query=(achSearch.Text??"").Trim();
             string filter=Convert.ToString(achFilter.SelectedItem);
+            string categoryId=SelectedCategory(achievementCategory);
+            var definition=OpportunityEngine.Game(opportunityRules,selected==null?null:selected.Id);
             int unlocked=steamRows.Count(x=>!x.Unknown&&x.Unlocked);
             int unknown=steamRows.Count(x=>x.Unknown);
             var matches=steamRows.Where(a=>{
                 string status=a.Unknown?"Unknown":a.Unlocked?"Unlocked":"Locked";
+                var rule=OpportunityEngine.Rule(definition,a);bool inferred;
+                if(!prefs.ShowAchievementSpoilers&&(a.Hidden||(rule!=null&&rule.hidden))&&(a.Unknown||!a.Unlocked))return false;
+                if(categoryId!="all"&&!OpportunityEngine.Classify(a,rule,out inferred).Contains(categoryId))return false;
                 return (String.IsNullOrEmpty(filter)||filter=="All"||filter==status) &&
                     (String.IsNullOrEmpty(query)||String.Join(" ",a.Name,a.ApiName,a.Description).IndexOf(query,StringComparison.OrdinalIgnoreCase)>=0);
             }).OrderBy(a=>a.Unknown?1:a.Unlocked?2:0).ThenBy(a=>a.Name,StringComparer.CurrentCultureIgnoreCase).ToList();
@@ -223,7 +237,9 @@ namespace CheckpointDesktop {
                 achList.Items.Clear();
                 foreach(var a in matches){
                     string art=String.IsNullOrEmpty(a.LocalIcon)?null:Path.Combine(AppDomain.CurrentDomain.BaseDirectory,a.LocalIcon);
-                    achList.Items.Add(new AchievementDisplay(String.IsNullOrEmpty(a.Name)?a.ApiName:a.Name,a.Description??"",
+                    bool inferred;var categories=OpportunityEngine.Classify(a,OpportunityEngine.Rule(definition,a),out inferred);
+                    string detail=(a.Description??"")+" · "+String.Join(" / ",categories.Select(OpportunityEngine.CategoryLabel))+(inferred?" (suggested)":"");
+                    achList.Items.Add(new AchievementDisplay(String.IsNullOrEmpty(a.Name)?a.ApiName:a.Name,detail,
                         a.Unknown?"Unknown":a.Unlocked?"Unlocked":"Locked",art));
                 }
                 if(achList.Items.Count>0)achList.TopIndex=Math.Min(scroll,achList.Items.Count-1);

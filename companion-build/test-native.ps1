@@ -23,8 +23,8 @@ try {
         $compilerArguments += '/r:' + (Join-Path $ReferenceDirectory ($assembly + '.dll'))
     }
     foreach ($sourceFile in @('companion-src/Data.cs', 'companion-src/SteamGames.cs',
-                              'companion-src/RouteSignals.cs', 'companion-src/LibraryRoutes.cs',
-                              'qa/NativeCoreTests.cs')) {
+                              'companion-src/RouteSignals.cs', 'companion-src/LibraryRoutes.cs', 'companion-src/OpportunityEngine.cs',
+                              'qa/NativeCoreTests.cs', 'qa/NativeOpportunityTests.cs')) {
         $compilerArguments += Join-Path $repositoryRoot $sourceFile
     }
     & $CompilerPath @compilerArguments

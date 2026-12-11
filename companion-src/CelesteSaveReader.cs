@@ -19,6 +19,8 @@ namespace CheckpointDesktop
         private bool initialized;
         private string zone;
         public string Status { get; private set; }
+        public DateTime? ObservedUtc { get; private set; }
+        public string ObservedMode { get; private set; }
 
         public CelesteSaveReader(string slotPath)
         {
@@ -73,7 +75,9 @@ namespace CheckpointDesktop
                 if (location != null && Vanilla(location) && location.GetAttribute("Mode") == "Normal" &&
                     Int32.TryParse(location.GetAttribute("ID"), out chapter) && chapter >= 0 && chapter < Zones.Length)
                     nextZone = Zones[chapter];
-                if (nextZone != zone) events.Add(new RouteEvent { Kind = "Zone", Value = nextZone });
+                // A newly written save is evidence even when its chapter did not change.
+                // The timestamp below stays at the file's write time when Poll returns no changes.
+                events.Add(new RouteEvent { Kind = "Zone", Value = nextZone });
                 var added = present.Where(code => !recorded.Contains(code)).OrderBy(code => code).ToArray();
                 foreach (var code in added) events.Add(new RouteEvent { Kind = "FlagComplete", Value = code });
                 // This is a first-clear signal, observed on disk. Keep a high-water mark if an older slot reappears.
@@ -81,6 +85,8 @@ namespace CheckpointDesktop
 
                 recorded.UnionWith(present);
                 zone = nextZone; initialized = true; lastWrite = stamp; lastSize = size;
+                ObservedUtc = file.LastWriteTimeUtc;
+                ObservedMode = nextZone == "Other area" ? "" : "A-Side";
                 Status = "Celeste save " + Path.GetFileName(path) + " | Last saved area: " + zone +
                     (present.Contains("C07") ? " | Summit A-Side cleared." : " | Watching first Summit A-Side clear.");
             }

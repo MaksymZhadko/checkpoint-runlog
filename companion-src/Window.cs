@@ -40,8 +40,8 @@ namespace CheckpointDesktop {
         readonly Label crumb=Note();
         readonly GameHero hero=new GameHero();
         readonly AchievementList achPreview=new AchievementList();
-        readonly string[] navNames={"Dashboard","Route flags","Achievements","Steam & timing","Recording","Reports"};
-        readonly string[] navIcons={"run","flag","trophy","settings","display","report"};
+        readonly string[] navNames={"Dashboard","Route flags","Achievements","Steam & timing","Recording","Reports","Available now"};
+        readonly string[] navIcons={"run","flag","trophy","settings","display","report","trophy"};
         readonly RecorderFeed feed=new RecorderFeed();
         readonly MiniOverlay overlay=new MiniOverlay();
         readonly List<RoutePack> packs=new List<RoutePack>();
@@ -67,7 +67,7 @@ namespace CheckpointDesktop {
             try{feed.Start();sourceUrl.Text=feed.Url;}catch(Exception e){sourceUrl.Text="Recorder feed unavailable: "+e.Message;}
             ReadLibrary();LoadPacks();PopulateGames(new List<SteamGame>());
             games.SelectedIndexChanged+=(s,e)=>{if(rendering)return;var item=games.SelectedItem as GameChoice;if(item!=null)SelectGame(item.Game);};
-            zones.SelectedIndexChanged+=(s,e)=>{if(!rendering&&route!=null){route.SetZone(Convert.ToString(zones.SelectedItem));RememberRoute();DrawFlags();Message("Selected route area · "+route.Zone);}};
+            zones.SelectedIndexChanged+=(s,e)=>{if(!rendering&&route!=null){route.SetZone(Convert.ToString(zones.SelectedItem));RememberRoute();DrawFlags();ManualRouteContext();Message("Selected route area · "+route.Zone);}};
             goals.SelectedIndexChanged+=(s,e)=>{if(!rendering&&route!=null){prefs.For(selected.Id).RouteFocus=Convert.ToString(goals.SelectedItem);Persist();DrawFlags();}};
             routeView.SelectedIndexChanged+=(s,e)=>{if(rendering||route==null)return;prefs.For(selected.Id).RouteView=Convert.ToString(routeView.SelectedItem);Persist();DrawFlags();};
             routeSearch.TextChanged+=(s,e)=>{if(!rendering&&route!=null)DrawFlags();};

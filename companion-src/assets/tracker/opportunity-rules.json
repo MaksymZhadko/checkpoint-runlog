@@ -1,0 +1,3263 @@
+{
+  "version": 1,
+  "provenance": "Category tags are editorial organization of bundled Valve definitions and existing Checkpoint guides. Chapter mappings are limited to explicit chapter names and already-authored route/guide steps. They are opportunities to pursue or make progress, never proof of a reward, precise proximity, current inventory, or full-run restrictions. Untagged definitions use visibly inferred categories.",
+  "staleAfterMs": 120000,
+  "games": {
+    "412020": {
+      "name": "Metro Exodus",
+      "chapters": [
+        "Moscow",
+        "Winter",
+        "The Volga",
+        "Spring",
+        "Yamantau",
+        "The Caspian",
+        "Summer",
+        "The Taiga",
+        "Autumn",
+        "The Dead City",
+        "The Two Colonels",
+        "Sam's Story"
+      ],
+      "zoneChapters": {
+        "Moscow": "Moscow",
+        "Winter": "Winter",
+        "The Volga": "The Volga",
+        "Spring": "Spring",
+        "Yamantau": "Yamantau",
+        "The Caspian": "The Caspian",
+        "Summer": "Summer",
+        "The Taiga": "The Taiga",
+        "Autumn": "Autumn",
+        "The Dead City": "The Dead City",
+        "The Two Colonels": "The Two Colonels",
+        "Sam's Story": "Sam's Story",
+        "Moscow clinic": "Moscow",
+        "Moscow apartments": "Moscow",
+        "Volga": "The Volga",
+        "Volga crew camp": "The Volga",
+        "Volga guitar tower": "The Volga",
+        "Volga silos": "The Volga",
+        "Volga terminal": "The Volga",
+        "Caspian": "The Caspian",
+        "Taiga": "The Taiga",
+        "Dead City": "The Dead City"
+      },
+      "achievements": {
+        "coachman": {
+          "name": "Brakeman",
+          "hidden": true,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "challenge",
+            "missable"
+          ],
+          "chapters": [
+            "Moscow"
+          ],
+          "aliases": [
+            "brakeman"
+          ],
+          "note": "Detach both train cars during the pursuing-train sequence.",
+          "warning": "Check both coupling levers before leaving the train."
+        },
+        "exodus": {
+          "name": "Exodus",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Moscow"
+          ],
+          "note": "Finish the Moscow chapter and continue to Winter."
+        },
+        "aurora": {
+          "name": "Aurora",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Winter"
+          ],
+          "note": "Join the crew and the locomotive-naming conversation."
+        },
+        "regatta": {
+          "name": "Regatta",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Volga"
+          ],
+          "note": "Board the rowboat on the guide route near the flooded church."
+        },
+        "railwayman": {
+          "name": "Railwayman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Volga"
+          ],
+          "note": "Take the controls of the trolley during the railcar assignment."
+        },
+        "crew_friend": {
+          "name": "Friend of the Crew",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "exploration",
+            "missable"
+          ],
+          "chapters": [
+            "The Volga"
+          ],
+          "aliases": [
+            "crew-friend"
+          ],
+          "partial": true,
+          "note": "Collect the guitar and teddy bear; either pickup makes progress toward the combined goal.",
+          "warning": "Check both keepsakes before leaving the Volga chapter."
+        },
+        "long_distance_passenger": {
+          "name": "Long distance passenger",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ]
+        },
+        "fisherman": {
+          "name": "Fisherman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ]
+        },
+        "d1": {
+          "name": "Duke",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "lower_the_b": {
+          "name": "Lower the Bridge",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Volga"
+          ],
+          "note": "Finish this named chapter."
+        },
+        "righteous_vengeance": {
+          "name": "Righteous vengeance",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "grind"
+          ]
+        },
+        "spoiled_dinner": {
+          "name": "Spoiled dinner",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Yamantau"
+          ],
+          "note": "Finish this named chapter."
+        },
+        "driver": {
+          "name": "Driver",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ]
+        },
+        "carmaheddon": {
+          "name": "Carmaheddon",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "grind"
+          ]
+        },
+        "roller_coaster": {
+          "name": "Roller coaster",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Caspian"
+          ],
+          "note": "Use the bucket lift to reach the Oasis."
+        },
+        "all_road_map": {
+          "name": "Complete road map",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ]
+        },
+        "d2": {
+          "name": "Damir",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "new_order": {
+          "name": "New order",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Caspian"
+          ],
+          "note": "Finish this named chapter."
+        },
+        "gorko": {
+          "name": "Gor'ko!",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Summer"
+          ],
+          "note": "Attend the wedding during Summer."
+        },
+        "decommunization": {
+          "name": "Decommunization",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "The Taiga"
+          ],
+          "note": "Destroy the biggest statue in front of the children's camp."
+        },
+        "master_of_the_forest": {
+          "name": "Master of the Forest",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "5oclock": {
+          "name": "5 o'clock",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "The Taiga"
+          ],
+          "note": "Take part in the Admiral's tea party."
+        },
+        "forest_child": {
+          "name": "Forest child",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge",
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "The Taiga"
+          ],
+          "checks": [
+            "Confirm you have not attacked anyone or been noticed during this Taiga attempt."
+          ],
+          "note": "Maintain both restrictions until the chapter is complete.",
+          "warning": "Earlier attacks or detections can invalidate this attempt; the tracker does not inspect that history."
+        },
+        "a3": {
+          "name": "Alyosha",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "sword_of_damocles": {
+          "name": "Sword of Damocles",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Taiga"
+          ],
+          "note": "Finish this named chapter."
+        },
+        "putrification": {
+          "name": "Putrification",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ]
+        },
+        "guide": {
+          "name": "Guide",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "The Dead City"
+          ],
+          "checks": [
+            "Confirm no Blind One was killed during this Research Facility attempt."
+          ],
+          "note": "Pass the Research Facility without killing a Blind One."
+        },
+        "full_band": {
+          "name": "Full Strength",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "hardcore": {
+          "name": "Hardcore",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ],
+          "chapters": [
+            "Moscow",
+            "Winter",
+            "The Volga",
+            "Spring",
+            "Yamantau",
+            "The Caspian",
+            "Summer",
+            "The Taiga",
+            "Autumn",
+            "The Dead City"
+          ],
+          "difficulty": [
+            "Ranger Hardcore"
+          ],
+          "checks": [
+            "Confirm Ranger Hardcore was used for the entire run."
+          ],
+          "partial": true,
+          "note": "Finish the full campaign with the required difficulty history."
+        },
+        "all_bad": {
+          "name": "Eternal Voyage",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "all_good": {
+          "name": "Your Destination",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "professional": {
+          "name": "Professional",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "playstyle"
+          ]
+        },
+        "gunsmith": {
+          "name": "Gunsmith",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "playstyle"
+          ]
+        },
+        "tidyman": {
+          "name": "Tidyman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "grind"
+          ]
+        },
+        "constructor": {
+          "name": "Handyman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "grind"
+          ]
+        },
+        "full_armor_set": {
+          "name": "Dressed for Success",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "martian": {
+          "name": "Martian",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "quirky"
+          ]
+        },
+        "last_minute_man": {
+          "name": "Last Breath",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "quirky"
+          ]
+        },
+        "mutant_killer": {
+          "name": "Antibiotic",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "grind"
+          ]
+        },
+        "sniper": {
+          "name": "Stand back",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "grind"
+          ]
+        },
+        "silent_marksman": {
+          "name": "Silent marksman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "playstyle",
+            "grind"
+          ]
+        },
+        "robin_hood": {
+          "name": "Robin Hood",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "playstyle",
+            "grind"
+          ]
+        },
+        "headhunter": {
+          "name": "Headhunter",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "grind"
+          ]
+        },
+        "polite_saboteur": {
+          "name": "Saboteur",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "grind"
+          ]
+        },
+        "kaleidoscope": {
+          "name": "Kaleidoscope",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "firebird": {
+          "name": "Firebird",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "librarian": {
+          "name": "Librarian",
+          "hidden": false,
+          "source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Moscow",
+            "Winter",
+            "The Volga"
+          ],
+          "partial": true,
+          "note": "Existing route guides contain diary steps in Moscow, Winter and the Volga. The full goal requires all 70 pages.",
+          "sources": [
+            "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/",
+            "https://www.psu.com/news/metro-exodus-collectible-guide/",
+            "https://www.powerpyx.com/metro-exodus-the-volga-collectible-locations-diaries-post-cards/"
+          ]
+        },
+        "old_world_pictures": {
+          "name": "Old world pictures",
+          "hidden": false,
+          "source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Moscow"
+          ],
+          "partial": true,
+          "note": "Existing route guides contain Moscow postcard steps. The full goal requires all 21 postcards.",
+          "sources": [
+            "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/"
+          ]
+        },
+        "on_the_air": {
+          "name": "Join us on air",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "Winter"
+          ],
+          "aliases": [
+            "on-air"
+          ],
+          "note": "Sweep through the radio frequencies and listen to a music station."
+        },
+        "toy_seller": {
+          "name": "Toy seller",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "exploration"
+          ],
+          "mode": [
+            "New Game+"
+          ]
+        },
+        "mutation_1": {
+          "name": "Mutation",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ],
+          "mode": [
+            "New Game+"
+          ]
+        },
+        "iron_man_1": {
+          "name": "Iron Mode",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ],
+          "mode": [
+            "Iron Mode"
+          ]
+        },
+        "dlc_01_new_year": {
+          "name": "New Year",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_duty_and_conscience": {
+          "name": "Duty and conscience",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_father_and_son": {
+          "name": "Father and son",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_real_colonel": {
+          "name": "Real Colonel",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_the_whole_picture": {
+          "name": "The whole picture",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": true
+        },
+        "dlc_01_quite_heavy": {
+          "name": "Mind you, it's quite heavy!",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_dodge_master": {
+          "name": "Dodge master",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false,
+          "checks": [
+            "Confirm no Blind One throwing attack hit you in this attempt."
+          ]
+        },
+        "dlc_01_just_scratch": {
+          "name": "It's just a scratch",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge",
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false,
+          "difficulty": [
+            "Normal",
+            "Hard",
+            "Hardcore",
+            "Ranger Hardcore"
+          ],
+          "checks": [
+            "Confirm no Medkits were used and Normal or higher difficulty was maintained for this chapter."
+          ]
+        },
+        "dlc_02_cinephile": {
+          "name": "Cinephile",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": false
+        },
+        "dlc_02_trapper": {
+          "name": "Trapper",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": true
+        },
+        "dlc_02_untouchable": {
+          "name": "Untouchable",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "challenge",
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": false,
+          "difficulty": [
+            "Normal",
+            "Hard",
+            "Hardcore",
+            "Ranger Hardcore"
+          ],
+          "checks": [
+            "Confirm no death occurred in Batwing encounters and Normal or higher difficulty was maintained."
+          ]
+        },
+        "dlc_02_the_last_hero": {
+          "name": "The Last Hero",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": false
+        },
+        "dlc_02_a_man_of_principle": {
+          "name": "A Man of Principle",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": false,
+          "checks": [
+            "Confirm the Captain's full trust was earned during this chapter."
+          ]
+        },
+        "dlc_02_great_owl": {
+          "name": "Great Owl",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": true
+        },
+        "dlc_02_music_lover": {
+          "name": "Music Lover",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": true
+        },
+        "dlc_02_lord_of_war": {
+          "name": "Lord of War",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/412020",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": true
+        }
+      },
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Hardcore",
+        "Ranger Hardcore"
+      ],
+      "modes": [
+        "Single player",
+        "New Game+",
+        "Iron Mode"
+      ]
+    },
+    "1449560": {
+      "name": "Metro Exodus Enhanced Edition",
+      "chapters": [
+        "Moscow",
+        "Winter",
+        "The Volga",
+        "Spring",
+        "Yamantau",
+        "The Caspian",
+        "Summer",
+        "The Taiga",
+        "Autumn",
+        "The Dead City",
+        "The Two Colonels",
+        "Sam's Story"
+      ],
+      "zoneChapters": {
+        "Moscow": "Moscow",
+        "Winter": "Winter",
+        "The Volga": "The Volga",
+        "Spring": "Spring",
+        "Yamantau": "Yamantau",
+        "The Caspian": "The Caspian",
+        "Summer": "Summer",
+        "The Taiga": "The Taiga",
+        "Autumn": "Autumn",
+        "The Dead City": "The Dead City",
+        "The Two Colonels": "The Two Colonels",
+        "Sam's Story": "Sam's Story",
+        "Moscow clinic": "Moscow",
+        "Moscow apartments": "Moscow",
+        "Volga": "The Volga",
+        "Volga crew camp": "The Volga",
+        "Volga guitar tower": "The Volga",
+        "Volga silos": "The Volga",
+        "Volga terminal": "The Volga",
+        "Caspian": "The Caspian",
+        "Taiga": "The Taiga",
+        "Dead City": "The Dead City"
+      },
+      "achievements": {
+        "coachman": {
+          "name": "Brakeman",
+          "hidden": true,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "challenge",
+            "missable"
+          ],
+          "chapters": [
+            "Moscow"
+          ],
+          "aliases": [
+            "brakeman"
+          ],
+          "note": "Detach both train cars during the pursuing-train sequence.",
+          "warning": "Check both coupling levers before leaving the train."
+        },
+        "exodus": {
+          "name": "Exodus",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Moscow"
+          ],
+          "note": "Finish the Moscow chapter and continue to Winter."
+        },
+        "aurora": {
+          "name": "Aurora",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Winter"
+          ],
+          "note": "Join the crew and the locomotive-naming conversation."
+        },
+        "regatta": {
+          "name": "Regatta",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Volga"
+          ],
+          "note": "Board the rowboat on the guide route near the flooded church."
+        },
+        "railwayman": {
+          "name": "Railwayman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Volga"
+          ],
+          "note": "Take the controls of the trolley during the railcar assignment."
+        },
+        "crew_friend": {
+          "name": "Friend of the Crew",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "exploration",
+            "missable"
+          ],
+          "chapters": [
+            "The Volga"
+          ],
+          "aliases": [
+            "crew-friend"
+          ],
+          "partial": true,
+          "note": "Collect the guitar and teddy bear; either pickup makes progress toward the combined goal.",
+          "warning": "Check both keepsakes before leaving the Volga chapter."
+        },
+        "long_distance_passenger": {
+          "name": "Long distance passenger",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ]
+        },
+        "fisherman": {
+          "name": "Fisherman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ]
+        },
+        "d1": {
+          "name": "Duke",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "lower_the_b": {
+          "name": "Lower the Bridge",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Volga"
+          ],
+          "note": "Finish this named chapter."
+        },
+        "righteous_vengeance": {
+          "name": "Righteous vengeance",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "grind"
+          ]
+        },
+        "spoiled_dinner": {
+          "name": "Spoiled dinner",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Yamantau"
+          ],
+          "note": "Finish this named chapter."
+        },
+        "driver": {
+          "name": "Driver",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ]
+        },
+        "carmaheddon": {
+          "name": "Carmaheddon",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "grind"
+          ]
+        },
+        "roller_coaster": {
+          "name": "Roller coaster",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Caspian"
+          ],
+          "note": "Use the bucket lift to reach the Oasis."
+        },
+        "all_road_map": {
+          "name": "Complete road map",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ]
+        },
+        "d2": {
+          "name": "Damir",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "new_order": {
+          "name": "New order",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Caspian"
+          ],
+          "note": "Finish this named chapter."
+        },
+        "gorko": {
+          "name": "Gor'ko!",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Summer"
+          ],
+          "note": "Attend the wedding during Summer."
+        },
+        "decommunization": {
+          "name": "Decommunization",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "The Taiga"
+          ],
+          "note": "Destroy the biggest statue in front of the children's camp."
+        },
+        "master_of_the_forest": {
+          "name": "Master of the Forest",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "5oclock": {
+          "name": "5 o'clock",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "The Taiga"
+          ],
+          "note": "Take part in the Admiral's tea party."
+        },
+        "forest_child": {
+          "name": "Forest child",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge",
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "The Taiga"
+          ],
+          "checks": [
+            "Confirm you have not attacked anyone or been noticed during this Taiga attempt."
+          ],
+          "note": "Maintain both restrictions until the chapter is complete.",
+          "warning": "Earlier attacks or detections can invalidate this attempt; the tracker does not inspect that history."
+        },
+        "a3": {
+          "name": "Alyosha",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "sword_of_damocles": {
+          "name": "Sword of Damocles",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Taiga"
+          ],
+          "note": "Finish this named chapter."
+        },
+        "putrification": {
+          "name": "Putrification",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ]
+        },
+        "guide": {
+          "name": "Guide",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "The Dead City"
+          ],
+          "checks": [
+            "Confirm no Blind One was killed during this Research Facility attempt."
+          ],
+          "note": "Pass the Research Facility without killing a Blind One."
+        },
+        "full_band": {
+          "name": "Full Strength",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "hardcore": {
+          "name": "Hardcore",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ],
+          "chapters": [
+            "Moscow",
+            "Winter",
+            "The Volga",
+            "Spring",
+            "Yamantau",
+            "The Caspian",
+            "Summer",
+            "The Taiga",
+            "Autumn",
+            "The Dead City"
+          ],
+          "difficulty": [
+            "Ranger Hardcore"
+          ],
+          "checks": [
+            "Confirm Ranger Hardcore was used for the entire run."
+          ],
+          "partial": true,
+          "note": "Finish the full campaign with the required difficulty history."
+        },
+        "all_bad": {
+          "name": "Eternal Voyage",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "all_good": {
+          "name": "Your Destination",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "professional": {
+          "name": "Professional",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "playstyle"
+          ]
+        },
+        "gunsmith": {
+          "name": "Gunsmith",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "playstyle"
+          ]
+        },
+        "tidyman": {
+          "name": "Tidyman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "grind"
+          ]
+        },
+        "constructor": {
+          "name": "Handyman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "grind"
+          ]
+        },
+        "full_armor_set": {
+          "name": "Dressed for Success",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "martian": {
+          "name": "Martian",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "quirky"
+          ]
+        },
+        "last_minute_man": {
+          "name": "Last Breath",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "quirky"
+          ]
+        },
+        "mutant_killer": {
+          "name": "Antibiotic",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "grind"
+          ]
+        },
+        "sniper": {
+          "name": "Stand back",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "grind"
+          ]
+        },
+        "silent_marksman": {
+          "name": "Silent marksman",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "playstyle",
+            "grind"
+          ]
+        },
+        "robin_hood": {
+          "name": "Robin Hood",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "playstyle",
+            "grind"
+          ]
+        },
+        "headhunter": {
+          "name": "Headhunter",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "grind"
+          ]
+        },
+        "polite_saboteur": {
+          "name": "Saboteur",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "grind"
+          ]
+        },
+        "kaleidoscope": {
+          "name": "Kaleidoscope",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "firebird": {
+          "name": "Firebird",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "librarian": {
+          "name": "Librarian",
+          "hidden": false,
+          "source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Moscow",
+            "Winter",
+            "The Volga"
+          ],
+          "partial": true,
+          "note": "Existing route guides contain diary steps in Moscow, Winter and the Volga. The full goal requires all 70 pages.",
+          "sources": [
+            "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/",
+            "https://www.psu.com/news/metro-exodus-collectible-guide/",
+            "https://www.powerpyx.com/metro-exodus-the-volga-collectible-locations-diaries-post-cards/"
+          ]
+        },
+        "old_world_pictures": {
+          "name": "Old world pictures",
+          "hidden": false,
+          "source": "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Moscow"
+          ],
+          "partial": true,
+          "note": "Existing route guides contain Moscow postcard steps. The full goal requires all 21 postcards.",
+          "sources": [
+            "https://www.powerpyx.com/metro-exodus-moscow-collectible-locations-diaries-post-cards/"
+          ]
+        },
+        "on_the_air": {
+          "name": "Join us on air",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=2559673748",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "Winter"
+          ],
+          "aliases": [
+            "on-air"
+          ],
+          "note": "Sweep through the radio frequencies and listen to a music station."
+        },
+        "toy_seller": {
+          "name": "Toy seller",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "exploration"
+          ],
+          "mode": [
+            "New Game+"
+          ]
+        },
+        "mutation_1": {
+          "name": "Mutation",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ],
+          "mode": [
+            "New Game+"
+          ]
+        },
+        "iron_man_1": {
+          "name": "Iron Mode",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ],
+          "mode": [
+            "Iron Mode"
+          ]
+        },
+        "dlc_01_new_year": {
+          "name": "New Year",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_duty_and_conscience": {
+          "name": "Duty and conscience",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_father_and_son": {
+          "name": "Father and son",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_real_colonel": {
+          "name": "Real Colonel",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_the_whole_picture": {
+          "name": "The whole picture",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": true
+        },
+        "dlc_01_quite_heavy": {
+          "name": "Mind you, it's quite heavy!",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false
+        },
+        "dlc_01_dodge_master": {
+          "name": "Dodge master",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false,
+          "checks": [
+            "Confirm no Blind One throwing attack hit you in this attempt."
+          ]
+        },
+        "dlc_01_just_scratch": {
+          "name": "It's just a scratch",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge",
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "The Two Colonels"
+          ],
+          "partial": false,
+          "difficulty": [
+            "Normal",
+            "Hard",
+            "Hardcore",
+            "Ranger Hardcore"
+          ],
+          "checks": [
+            "Confirm no Medkits were used and Normal or higher difficulty was maintained for this chapter."
+          ]
+        },
+        "dlc_02_cinephile": {
+          "name": "Cinephile",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": false
+        },
+        "dlc_02_trapper": {
+          "name": "Trapper",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": true
+        },
+        "dlc_02_untouchable": {
+          "name": "Untouchable",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "challenge",
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": false,
+          "difficulty": [
+            "Normal",
+            "Hard",
+            "Hardcore",
+            "Ranger Hardcore"
+          ],
+          "checks": [
+            "Confirm no death occurred in Batwing encounters and Normal or higher difficulty was maintained."
+          ]
+        },
+        "dlc_02_the_last_hero": {
+          "name": "The Last Hero",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": false
+        },
+        "dlc_02_a_man_of_principle": {
+          "name": "A Man of Principle",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": false,
+          "checks": [
+            "Confirm the Captain's full trust was earned during this chapter."
+          ]
+        },
+        "dlc_02_great_owl": {
+          "name": "Great Owl",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": true
+        },
+        "dlc_02_music_lover": {
+          "name": "Music Lover",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": true
+        },
+        "dlc_02_lord_of_war": {
+          "name": "Lord of War",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/1449560",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Sam's Story"
+          ],
+          "partial": true
+        }
+      },
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Hardcore",
+        "Ranger Hardcore"
+      ],
+      "modes": [
+        "Single player",
+        "New Game+",
+        "Iron Mode"
+      ]
+    },
+    "504230": {
+      "name": "Celeste",
+      "chapters": [
+        "Prologue",
+        "Forsaken City",
+        "Old Site",
+        "Celestial Resort",
+        "Golden Ridge",
+        "Mirror Temple",
+        "Reflection",
+        "The Summit",
+        "Core",
+        "Farewell"
+      ],
+      "zoneChapters": {
+        "Prologue": "Prologue",
+        "Forsaken City": "Forsaken City",
+        "Old Site": "Old Site",
+        "Celestial Resort": "Celestial Resort",
+        "Golden Ridge": "Golden Ridge",
+        "Mirror Temple": "Mirror Temple",
+        "Reflection": "Reflection",
+        "The Summit": "The Summit",
+        "Core": "Core",
+        "Farewell": "Farewell",
+        "Chapter 1": "Forsaken City",
+        "Chapter 2": "Old Site",
+        "Chapter 3": "Celestial Resort",
+        "Chapter 4": "Golden Ridge",
+        "Chapter 5": "Mirror Temple",
+        "Chapter 6": "Reflection",
+        "Chapter 7": "The Summit",
+        "Chapter 8": "Core"
+      },
+      "achievements": {
+        "CH7": {
+          "name": "Celeste",
+          "hidden": false,
+          "source": "https://celestegame.fandom.com/wiki/Achievements",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "The Summit"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "aliases": [],
+          "note": "Finish this chapter on its A-Side."
+        },
+        "CH1": {
+          "name": "Forsaken",
+          "hidden": true,
+          "source": "https://celestegame.fandom.com/wiki/Achievements",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Forsaken City"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "aliases": [
+            "forsaken"
+          ],
+          "note": "Finish this chapter on its A-Side."
+        },
+        "CH2": {
+          "name": "Archaeology",
+          "hidden": true,
+          "source": "https://celestegame.fandom.com/wiki/Achievements",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Old Site"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "aliases": [
+            "archaeology"
+          ],
+          "note": "Finish this chapter on its A-Side."
+        },
+        "CH3": {
+          "name": "Checking Out",
+          "hidden": true,
+          "source": "https://celestegame.fandom.com/wiki/Achievements",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Celestial Resort"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "aliases": [
+            "checking-out"
+          ],
+          "note": "Finish this chapter on its A-Side."
+        },
+        "CH4": {
+          "name": "Breathe",
+          "hidden": true,
+          "source": "https://celestegame.fandom.com/wiki/Achievements",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Golden Ridge"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "aliases": [
+            "breathe"
+          ],
+          "note": "Finish this chapter on its A-Side."
+        },
+        "CH5": {
+          "name": "In the Mirror",
+          "hidden": true,
+          "source": "https://celestegame.fandom.com/wiki/Achievements",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Mirror Temple"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "aliases": [],
+          "note": "Finish this chapter on its A-Side."
+        },
+        "CH6": {
+          "name": "Reflection",
+          "hidden": true,
+          "source": "https://celestegame.fandom.com/wiki/Achievements",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Reflection"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "aliases": [],
+          "note": "Finish this chapter on its A-Side."
+        },
+        "STRB1": {
+          "name": "Strawberry Badge",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration",
+            "grind"
+          ]
+        },
+        "STRB2": {
+          "name": "Strawberry Medal",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration",
+            "grind"
+          ]
+        },
+        "STRB3": {
+          "name": "Impress Your Friends",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration",
+            "grind"
+          ]
+        },
+        "CASS": {
+          "name": "Gateway",
+          "hidden": true,
+          "source": "https://celestegame.fandom.com/wiki/Cassette_Guide",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Forsaken City"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "The existing route includes the Chasm cassette. Other cassette locations are not mapped here."
+        },
+        "ONEUP": {
+          "name": "1UP!",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "quirky",
+            "challenge"
+          ]
+        },
+        "PICO8": {
+          "name": "Real Gamer",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "quirky",
+            "challenge"
+          ]
+        },
+        "HEART1": {
+          "name": "Pointless Machines",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Forsaken City"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "Find this chapter's Crystal Heart."
+        },
+        "BSIDE1": {
+          "name": "Sever the Skyline",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Forsaken City"
+          ],
+          "mode": [
+            "B-Side"
+          ],
+          "note": "Finish this chapter on its B-Side."
+        },
+        "HEART2": {
+          "name": "Resurrections",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Old Site"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "Find this chapter's Crystal Heart."
+        },
+        "BSIDE2": {
+          "name": "Black Moonrise",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Old Site"
+          ],
+          "mode": [
+            "B-Side"
+          ],
+          "note": "Finish this chapter on its B-Side."
+        },
+        "HEART3": {
+          "name": "Scattered and Lost",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Celestial Resort"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "Find this chapter's Crystal Heart."
+        },
+        "BSIDE3": {
+          "name": "Good Karma",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Celestial Resort"
+          ],
+          "mode": [
+            "B-Side"
+          ],
+          "note": "Finish this chapter on its B-Side."
+        },
+        "HEART4": {
+          "name": "Eye of the Storm",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Golden Ridge"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "Find this chapter's Crystal Heart."
+        },
+        "BSIDE4": {
+          "name": "Golden Feather",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Golden Ridge"
+          ],
+          "mode": [
+            "B-Side"
+          ],
+          "note": "Finish this chapter on its B-Side."
+        },
+        "HEART5": {
+          "name": "Quiet and Falling",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Mirror Temple"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "Find this chapter's Crystal Heart."
+        },
+        "BSIDE5": {
+          "name": "Mirror Magic",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Mirror Temple"
+          ],
+          "mode": [
+            "B-Side"
+          ],
+          "note": "Finish this chapter on its B-Side."
+        },
+        "HEART6": {
+          "name": "Heavy and Frail",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Reflection"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "Find this chapter's Crystal Heart."
+        },
+        "BSIDE6": {
+          "name": "Center of the Earth",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Reflection"
+          ],
+          "mode": [
+            "B-Side"
+          ],
+          "note": "Finish this chapter on its B-Side."
+        },
+        "HEART7": {
+          "name": "Pink Sunrise",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "The Summit"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "Find this chapter's Crystal Heart."
+        },
+        "BSIDE7": {
+          "name": "No More Running",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "The Summit"
+          ],
+          "mode": [
+            "B-Side"
+          ],
+          "note": "Finish this chapter on its B-Side."
+        },
+        "HEART8": {
+          "name": "Heart of the Mountain",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Core"
+          ],
+          "mode": [
+            "A-Side"
+          ],
+          "note": "Find this chapter's Crystal Heart."
+        },
+        "BSIDE8": {
+          "name": "Say Goodbye",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Core"
+          ],
+          "mode": [
+            "B-Side"
+          ],
+          "note": "Finish this chapter on its B-Side."
+        },
+        "CSIDES": {
+          "name": "Thanks For Playing",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "challenge",
+            "completionist"
+          ],
+          "chapters": [
+            "Forsaken City",
+            "Old Site",
+            "Celestial Resort",
+            "Golden Ridge",
+            "Mirror Temple",
+            "Reflection",
+            "The Summit",
+            "Core"
+          ],
+          "mode": [
+            "C-Side"
+          ],
+          "partial": true,
+          "note": "Each C-Side clear contributes toward completing all C-Sides."
+        },
+        "FAREWELL": {
+          "name": "Farewell",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "story",
+            "challenge"
+          ],
+          "chapters": [
+            "Farewell"
+          ],
+          "note": "Complete Chapter 9."
+        },
+        "WOW": {
+          "name": "Wow",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/504230",
+          "categories": [
+            "exploration"
+          ]
+        }
+      },
+      "modes": [
+        "A-Side",
+        "B-Side",
+        "C-Side"
+      ]
+    },
+    "367520": {
+      "name": "Hollow Knight",
+      "chapters": [
+        "Forgotten Crossroads",
+        "Greenpath",
+        "Fungal Wastes",
+        "City of Tears",
+        "Crystal Peak",
+        "Resting Grounds",
+        "Royal Waterways",
+        "Ancient Basin",
+        "The Three Dreamers",
+        "Temple of the Black Egg",
+        "Kingdom's Edge",
+        "Colosseum of Fools"
+      ],
+      "zoneChapters": {
+        "Forgotten Crossroads": "Forgotten Crossroads",
+        "Greenpath": "Greenpath",
+        "Fungal Wastes": "Fungal Wastes",
+        "City of Tears": "City of Tears",
+        "Crystal Peak": "Crystal Peak",
+        "Resting Grounds": "Resting Grounds",
+        "Royal Waterways": "Royal Waterways",
+        "Ancient Basin": "Ancient Basin",
+        "The Three Dreamers": "The Three Dreamers",
+        "Temple of the Black Egg": "Temple of the Black Egg",
+        "Kingdom's Edge": "Kingdom's Edge",
+        "Colosseum of Fools": "Colosseum of Fools"
+      },
+      "achievements": {
+        "CHARMED": {
+          "name": "Charmed",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=936948247",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Forgotten Crossroads"
+          ],
+          "aliases": [
+            "charmed"
+          ],
+          "note": "The existing guide acquires Wayward Compass from Iselda after finding Cornifer."
+        },
+        "ENCHANTED": {
+          "name": "Enchanted",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "BLESSED": {
+          "name": "Blessed",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "PROTECTED": {
+          "name": "Protected",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "MASKED": {
+          "name": "Masked",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "SOULFUL": {
+          "name": "Soulful",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "WORLDSOUL": {
+          "name": "Worldsoul",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "FK_DEFEAT": {
+          "name": "Falsehood",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=936948247",
+          "categories": [
+            "story",
+            "challenge"
+          ],
+          "chapters": [
+            "Forgotten Crossroads"
+          ],
+          "aliases": [
+            "falsehood"
+          ],
+          "note": "Complete the full False Knight encounter; the wall escape does not satisfy this guide."
+        },
+        "DREAM_FK": {
+          "name": "Strength",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "HORNET_1": {
+          "name": "Test of Resolve",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=936948247",
+          "categories": [
+            "story",
+            "challenge"
+          ],
+          "chapters": [
+            "Greenpath"
+          ],
+          "aliases": [
+            "resolve"
+          ],
+          "note": "Follow the Greenpath route and win the first Hornet encounter."
+        },
+        "HORNET_2": {
+          "name": "Proof of Resolve",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story",
+            "challenge"
+          ],
+          "chapters": [
+            "Kingdom's Edge"
+          ]
+        },
+        "SOUL_MASTER_DEFEAT": {
+          "name": "Illumination",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "BROKEN_VESSEL": {
+          "name": "Release",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "DREAM_BROKEN_VESSEL": {
+          "name": "Peace",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "DUNG_DEFENDER": {
+          "name": "Honour",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "MANTIS_LORDS": {
+          "name": "Respect",
+          "hidden": false,
+          "source": "https://steamcommunity.com/sharedfiles/filedetails/?id=936948247",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Fungal Wastes"
+          ],
+          "aliases": [
+            "respect"
+          ],
+          "note": "Accept the Mantis Lords challenge beneath Mantis Village and finish the encounter."
+        },
+        "COLLECTOR": {
+          "name": "Obsession",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "ZOTE": {
+          "name": "Rivalry",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ],
+          "chapters": [
+            "Colosseum of Fools"
+          ],
+          "checks": [
+            "Confirm this Zote encounter is available in your current save."
+          ]
+        },
+        "ATTUNEMENT": {
+          "name": "Attunement",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration",
+            "grind"
+          ]
+        },
+        "AWAKENING": {
+          "name": "Awakening",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration",
+            "grind"
+          ]
+        },
+        "ASCENSION": {
+          "name": "Ascension",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration",
+            "grind"
+          ]
+        },
+        "GRUBFRIEND": {
+          "name": "Grubfriend",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "METAMORPHOSIS": {
+          "name": "Metamorphosis",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "NEGLECT": {
+          "name": "Neglect",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "NAILSMITH_KILL": {
+          "name": "Purity",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "NAILSMITH_SPARE": {
+          "name": "Happy Couple",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "QUIRREL_EPILOGUE": {
+          "name": "Witness",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "MOURNER": {
+          "name": "Solace",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story",
+            "challenge"
+          ]
+        },
+        "TRAITOR_LORD": {
+          "name": "Execution",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "STAG_STATION_HALF": {
+          "name": "Connection",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "STAG_STATION_ALL": {
+          "name": "Hope",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "TEACHER": {
+          "name": "Teacher",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "WATCHER": {
+          "name": "Watcher",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "BEAST": {
+          "name": "Beast",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "MAP": {
+          "name": "Cartographer",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "COLOSSEUM_1": {
+          "name": "Warrior",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "COLOSSEUM_2": {
+          "name": "Conqueror",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "COLOSSEUM_3": {
+          "name": "Fool",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "ENDING_A": {
+          "name": "The Hollow Knight",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "ENDING_B": {
+          "name": "Sealed Siblings",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "ENDING_C": {
+          "name": "Dream No More",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "VOID": {
+          "name": "Void",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "SPEEDRUN_1": {
+          "name": "Speedrun 1",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ]
+        },
+        "SPEEDRUN_2": {
+          "name": "Speedrun 2",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ]
+        },
+        "COMPLETION": {
+          "name": "Completion",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "completionist"
+          ]
+        },
+        "SPEED_COMPLETION": {
+          "name": "Speed Completion",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge",
+            "playstyle",
+            "completionist"
+          ]
+        },
+        "STEELSOUL": {
+          "name": "Steel Soul",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ],
+          "mode": [
+            "Steel Soul"
+          ]
+        },
+        "STEELSOUL_COMPLETION": {
+          "name": "Steel Heart",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge",
+            "playstyle",
+            "completionist"
+          ],
+          "mode": [
+            "Steel Soul"
+          ]
+        },
+        "HUNTER_1": {
+          "name": "Keen Hunter",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "HUNTER_2": {
+          "name": "True Hunter",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "exploration"
+          ]
+        },
+        "MR_MUSHROOM": {
+          "name": "Passing of the Age",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "DREAM_SOUL_MASTER_DEFEAT": {
+          "name": "Mortality",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "WHITE_DEFENDER": {
+          "name": "Memory",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "GREY_PRINCE": {
+          "name": "Dark Romance",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "GRIMM": {
+          "name": "Grand Performance",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "NIGHTMARE_GRIMM": {
+          "name": "Ritual",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "BANISHMENT": {
+          "name": "Banishment",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story",
+            "missable"
+          ]
+        },
+        "PANTHEON1": {
+          "name": "Brotherhood",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "PANTHEON2": {
+          "name": "Inspiration",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "PANTHEON3": {
+          "name": "Focus",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "PANTHEON4": {
+          "name": "Soul & Shade",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "challenge"
+          ]
+        },
+        "ENDINGD": {
+          "name": "Embrace the Void",
+          "hidden": true,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "story"
+          ]
+        },
+        "COMPLETIONGG": {
+          "name": "Pure Completion",
+          "hidden": false,
+          "source": "https://steamcommunity.com/achievements/367520",
+          "categories": [
+            "completionist"
+          ]
+        }
+      },
+      "modes": [
+        "Single player",
+        "Steel Soul"
+      ]
+    },
+    "286690": {
+      "name": "Metro 2033 Redux",
+      "chapters": [
+        "Tower · Prologue",
+        "Hunter",
+        "Exhibition",
+        "Riga",
+        "Lost Tunnel",
+        "Market",
+        "Dead City",
+        "Dry",
+        "Ghosts",
+        "Cursed",
+        "Armory",
+        "Front Line",
+        "Trolley Combat",
+        "Depot",
+        "Defense",
+        "Outpost",
+        "Black Station",
+        "Polis",
+        "Alley",
+        "Depository",
+        "Archives",
+        "Church",
+        "Dark Star",
+        "Cave",
+        "D6",
+        "Tower · Finale"
+      ],
+      "zoneChapters": {
+        "Tower · Prologue": "Tower · Prologue",
+        "Hunter": "Hunter",
+        "Exhibition": "Exhibition",
+        "Riga": "Riga",
+        "Lost Tunnel": "Lost Tunnel",
+        "Market": "Market",
+        "Dead City": "Dead City",
+        "Dry": "Dry",
+        "Ghosts": "Ghosts",
+        "Cursed": "Cursed",
+        "Armory": "Armory",
+        "Front Line": "Front Line",
+        "Trolley Combat": "Trolley Combat",
+        "Depot": "Depot",
+        "Defense": "Defense",
+        "Outpost": "Outpost",
+        "Black Station": "Black Station",
+        "Polis": "Polis",
+        "Alley": "Alley",
+        "Depository": "Depository",
+        "Archives": "Archives",
+        "Church": "Church",
+        "Dark Star": "Dark Star",
+        "Cave": "Cave",
+        "D6": "D6",
+        "Tower · Finale": "Tower · Finale",
+        "FRONTLINE": "Front Line",
+        "CURSED STATION": "Cursed"
+      },
+      "achievements": {
+        "2033_air_bender": {
+          "name": "Air Bender",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_cowboy": {
+          "name": "Cowboy",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_demolitionist": {
+          "name": "Demolitionist",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "story"
+          ],
+          "chapters": [
+            "Cursed"
+          ],
+          "note": "Blow up the tunnel and airlock at Cursed Station."
+        },
+        "2033_dj_artyom": {
+          "name": "DJ Artyom",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "quirky"
+          ],
+          "chapters": [
+            "Outpost"
+          ],
+          "note": "Reach the radio tower and broadcast the commander's message."
+        },
+        "2033_enlightened": {
+          "name": "Enlightened",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "story"
+          ]
+        },
+        "2033_fireinthehole": {
+          "name": "Fire in the hole",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_flame_grenade": {
+          "name": "Fire!",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_generous": {
+          "name": "Generous",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "story"
+          ]
+        },
+        "2033_gunman": {
+          "name": "Gunman",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_heavy_reader": {
+          "name": "Heavy Reader",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_hedge_hopper": {
+          "name": "Hedge-hopper",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ],
+          "chapters": [
+            "Front Line"
+          ],
+          "partial": true,
+          "note": "The goal requires every enemy Red Army and Fascist Soldier in this level."
+        },
+        "2033_hunter": {
+          "name": "Hunter",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_inquisitor": {
+          "name": "Inquisitor",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_invisible_man": {
+          "name": "Invisible man",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "Front Line"
+          ],
+          "checks": [
+            "Confirm nobody has been killed during this Front Line attempt."
+          ]
+        },
+        "2033_ka_boom": {
+          "name": "Ka-Boom!",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_manhattan_project": {
+          "name": "Manhattan Project",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_mashine_gun": {
+          "name": "Trigger Happy",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_max_33": {
+          "name": "Toast!",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "quirky",
+            "missable"
+          ]
+        },
+        "2033_merciful": {
+          "name": "Merciful",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "Black Station"
+          ],
+          "checks": [
+            "Confirm no enemy has been killed or knocked out during this Black Station attempt."
+          ]
+        },
+        "2033_metro_trader": {
+          "name": "Metro Trader",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_snake": {
+          "name": "Snake",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_ninja_33": {
+          "name": "Ninja",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_nosalis_hunter": {
+          "name": "Nosalis hunter",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_pathoanatomist": {
+          "name": "Pathoanatomist",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_published_33": {
+          "name": "Blogger",
+          "source": "https://www.youtube.com/watch?v=3FSuZ68Knko&t=5s",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Tower · Prologue",
+            "Hunter",
+            "Exhibition",
+            "Riga",
+            "Lost Tunnel",
+            "Market",
+            "Dead City",
+            "Dry",
+            "Ghosts",
+            "Cursed",
+            "Armory",
+            "Front Line",
+            "Trolley Combat",
+            "Depot",
+            "Defense",
+            "Outpost",
+            "Black Station",
+            "Polis",
+            "Alley",
+            "Depository",
+            "Archives",
+            "Church",
+            "Dark Star",
+            "Cave",
+            "D6",
+            "Tower · Finale"
+          ],
+          "partial": true,
+          "note": "Collect the diary pages mapped to this chapter; the complete goal requires all 51 pages.",
+          "sources": [
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=5s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=35s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=59s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=87s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=121s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=148s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=168s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=205s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=239s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=270s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=288s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=324s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=363s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=404s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=439s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=468s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=510s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=538s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=569s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=596s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=634s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=666s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=701s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=741s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=770s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=811s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=834s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=891s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=922s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=959s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=996s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1050s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1094s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1145s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1186s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1205s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1231s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1256s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1277s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1305s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1333s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1363s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1385s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1417s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1460s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1490s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1512s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1543s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1580s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1639s",
+            "https://www.youtube.com/watch?v=3FSuZ68Knko&t=1672s"
+          ]
+        },
+        "2033_pyro": {
+          "name": "Pyro",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_quick_draw": {
+          "name": "Quick Draw",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "challenge",
+            "missable"
+          ],
+          "chapters": [
+            "Hunter"
+          ],
+          "checks": [
+            "Confirm the ventilation-grille encounter has not already ended."
+          ],
+          "note": "Kill the nosalises before the grilles break."
+        },
+        "2033_raider": {
+          "name": "Raider",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "playstyle",
+            "missable"
+          ],
+          "chapters": [
+            "Depot"
+          ],
+          "checks": [
+            "Confirm the first guard is still available and this infiltration has not been detected."
+          ]
+        },
+        "2033_ranger": {
+          "name": "Ranger",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "exploration"
+          ],
+          "chapters": [
+            "Dead City"
+          ],
+          "partial": true,
+          "note": "Find every Ranger stash in Dead City."
+        },
+        "2033_rescue_ranger": {
+          "name": "Rescue Ranger",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "story"
+          ]
+        },
+        "2033_safecracker_33": {
+          "name": "Thief",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_scrooge": {
+          "name": "Scrooge",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_shocking": {
+          "name": "Shocking",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_slice_dice": {
+          "name": "Slice & Dice",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_sniper_33": {
+          "name": "Sniper",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_marksman": {
+          "name": "Marksman",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_soft_touch": {
+          "name": "Soft Touch",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_spartan": {
+          "name": "Spartan 2033",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "playstyle"
+          ],
+          "mode": [
+            "Spartan"
+          ]
+        },
+        "2033_spider_hunter": {
+          "name": "Spider hunter",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_stun_melee": {
+          "name": "Stunning",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_survival": {
+          "name": "Survivor 2033",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "playstyle"
+          ],
+          "mode": [
+            "Survival"
+          ]
+        },
+        "2033_tank": {
+          "name": "Tank",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "challenge",
+            "playstyle"
+          ]
+        },
+        "2033_tonic_man": {
+          "name": "Tonic Man",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_true_ranger": {
+          "name": "If it's hostile, you kill it.",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "story"
+          ]
+        },
+        "2033_warior": {
+          "name": "Warrior",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_watchman_hunter": {
+          "name": "Watchman hunter",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_weaponsmith": {
+          "name": "Weaponsmith",
+          "source": "https://steamcommunity.com/achievements/286690",
+          "categories": [
+            "playstyle"
+          ]
+        },
+        "2033_wheeler_dealer": {
+          "name": "Wheeler-Dealer",
+          "source": "https://steamcommunity.com/achievements/286690"
+        },
+        "2033_who_goes_there": {
+          "name": "Who goes there?",
+          "source": "https://steamcommunity.com/achievements/286690"
+        }
+      },
+      "modes": [
+        "Spartan",
+        "Survival"
+      ],
+      "difficulties": [
+        "Normal",
+        "Hard",
+        "Hardcore",
+        "Ranger Hardcore"
+      ]
+    }
+  }
+}

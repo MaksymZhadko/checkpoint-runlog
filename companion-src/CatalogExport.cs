@@ -10,7 +10,7 @@ namespace CheckpointDesktop {
                 checkedUtc=personalCheckedUtc.HasValue?personalCheckedUtc.Value.ToUniversalTime().ToString("o"):null,
                 rows=rows.Select(a=>new {
                     id=String.IsNullOrWhiteSpace(a.ApiName)?a.Name:a.ApiName,name=String.IsNullOrEmpty(a.Name)?a.ApiName:a.Name,description=a.Description??"",
-                    status=a.Unknown?"unknown":a.Unlocked?"unlocked":"locked", percent=a.GlobalPercent, icon=a.Icon
+                    status=a.Unknown?"unknown":a.Unlocked?"unlocked":"locked", percent=a.GlobalPercent, icon=a.Icon, hidden=a.Hidden
                 }).ToArray()
             };
         }

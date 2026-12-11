@@ -1,5 +1,20 @@
 'use strict';
 
+function validTrackerState(value) {
+  const record=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
+  const categories=['all','story','challenge','playstyle','exploration','grind','quirky','multiplayer','missable','completionist'];
+  const text=(x,max=512)=>typeof x==='string'&&x.length<=max;
+  const identifier=x=>/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(x)&&!Object.hasOwn(Object.prototype,x);
+  const dictionary=(x,check)=>record(x)&&Object.keys(x).length<=50000&&Object.entries(x).every(([key,item])=>identifier(key)&&check(item));
+  return record(value)&&value.version===1&&categories.includes(value.category)&&
+    typeof value.alerts==='boolean'&&typeof value.spoilers==='boolean'&&
+    Number.isSafeInteger(value.snoozeUntil)&&value.snoozeUntil>=0&&value.snoozeUntil<=8640000000000000&&
+    dictionary(value.contexts,c=>record(c)&&['chapter','zone','difficulty','mode'].every(key=>text(c[key],256))&&
+      typeof c.followDetected==='boolean'&&(c.updatedAt===''||checkedTime(c.updatedAt)))&&
+    dictionary(value.pins,id=>text(id,256)&&id.trim().length>0)&&
+    Array.isArray(value.notified)&&value.notified.length<=200&&value.notified.every(key=>text(key,1200));
+}
+
 // Accept only the workspace shape consumed by the application. The check never
 // modifies the candidate, so the caller can verify a restore before replacing data.
 function validWorkspace(value) {
@@ -34,7 +49,10 @@ function validWorkspace(value) {
   }
 
   function achievement(item) {
-    return text(item.title) && string(item.description) && string(item.chapter) &&
+    const categories=['story','challenge','playstyle','exploration','grind','quirky','multiplayer','missable','completionist'];
+    return (item.categoryIds===undefined||(list(item.categoryIds,id=>categories.includes(id))&&distinct(item.categoryIds)))&&
+      (item.hidden===undefined||typeof item.hidden==='boolean')&&
+      text(item.title) && string(item.description) && string(item.chapter) &&
       identifier(item.icon) && list(item.steps, text) && externalLink(item.source);
   }
 
@@ -97,6 +115,7 @@ function validWorkspace(value) {
       distinct(item.completed);
   }
 
-  return record(value) && value.version === 1 && (value.routeLibrary === undefined || validRouteLibraryState(value.routeLibrary)) && records(value.games, game) &&
+  return record(value) && value.version === 1 && (value.tracker === undefined || validTrackerState(value.tracker)) &&
+    (value.routeLibrary === undefined || validRouteLibraryState(value.routeLibrary)) && records(value.games, game) &&
     value.games.some(item => item.id === value.active);
 }

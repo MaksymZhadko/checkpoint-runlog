@@ -13,6 +13,38 @@ namespace CheckpointDesktop {
         static int checks;
         static void Test(bool value,string name){if(!value)throw new Exception(name);Console.WriteLine("PASS "+name);checks++;}
         static void Invalid(Action action,string name){try{action();}catch(InvalidDataException){Test(true,name);return;}throw new Exception(name);}
+        static void TestOpportunityPopupLifecycle(ConsoleWindow window){
+            var original=new AchievementSnapshot{Rows=window.steamRows,PersonalCheckedUtc=window.personalCheckedUtc,Message=window.syncStatus.Text};
+            var context=window.playContext;var settings=window.prefs.For(window.selected.Id);
+            string chapter=window.contextChapter.Text,savedChapter=settings.OpportunityChapter,running=window.runningGame,pinned= settings.PinnedFlag;
+            bool spoilers=window.achievementSpoilers.Checked,alerts=window.opportunityAlerts.Checked,fromAdapter=window.opportunityFromAdapter;
+            var announcements=window.announcedOpportunities.ToArray();var snooze=window.opportunitySnooze;
+            var hidden=new SteamAchievement{ApiName="coachman",Name="Hidden popup fixture",Hidden=true,Unknown=false,Unlocked=false};
+            try {
+                window.opportunityAlerts.Checked=true;window.opportunitySnooze=DateTime.MinValue;window.achievementSpoilers.Checked=true;
+                window.runningGame=window.selected.Id;window.announcedOpportunities.Clear();
+                window.ShowSnapshot(new AchievementSnapshot{Rows=new List<SteamAchievement>{hidden}});
+                var popup=window.opportunityPopup;
+                Test(popup!=null&&popup.Visible&&popup.Controls.OfType<Label>().Any(label=>label.Text.Contains(hidden.Name)),"a verified hidden opportunity can appear after spoiler opt-in");
+                window.achievementSpoilers.Checked=false;
+                Test(!popup.Visible&&popup.Controls.OfType<Label>().All(label=>label.Text.Length==0),"disabling spoilers immediately dismisses and clears the visible hidden popup");
+                Test(window.opportunityPopupIds.Length==0&&settings.PinnedFlag==pinned,"spoiler popup dismissal clears its tracked options and preserves the HUD pin");
+                window.achievementSpoilers.Checked=true;window.announcedOpportunities.Clear();window.RefreshOpportunityView(true);
+                Test(popup.Visible,"popup lifecycle fixture is visible before the chapter changes");
+                window.contextChapter.Text="Volga";window.ApplyManualOpportunityContext();
+                Test(!popup.Visible&&popup.Controls.OfType<Label>().All(label=>label.Text.Length==0),"a chapter change clears a previously available popup");
+                window.announcedOpportunities.Clear();window.contextChapter.Text="Moscow";window.ApplyManualOpportunityContext();
+                Test(popup.Visible,"popup lifecycle fixture is visible before the Steam unlock changes");
+                hidden.Unlocked=true;window.ShowSnapshot(new AchievementSnapshot{Rows=new List<SteamAchievement>{hidden}});
+                Test(!popup.Visible&&popup.Controls.OfType<Label>().All(label=>label.Text.Length==0),"a Steam refresh clears the popup when its achievement becomes unlocked");
+            } finally {
+                window.runningGame=running;window.ClearOpportunityPopup();window.opportunitySnooze=snooze;
+                window.playContext=context;window.opportunityFromAdapter=fromAdapter;settings.OpportunityChapter=savedChapter;window.contextChapter.Text=chapter;
+                window.opportunityAlerts.Checked=alerts;window.achievementSpoilers.Checked=spoilers;
+                window.announcedOpportunities.Clear();foreach(string key in announcements)window.announcedOpportunities.Add(key);
+                window.ShowSnapshot(original);window.Persist();
+            }
+        }
         [STAThread] public static void Main(){
             string temp=Path.GetFullPath(Path.GetTempPath()).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar;
             if(!Path.GetFullPath(Disk.Root).StartsWith(temp,StringComparison.OrdinalIgnoreCase)||Directory.Exists(Disk.Root))
@@ -64,9 +96,26 @@ namespace CheckpointDesktop {
                 Test(!LocalTracker.Read("/local-games",false,out data,out mime)&&LocalTracker.Read("/local-games",true,out data,out mime)&&
                      LocalGameLibrary.ParseJson(Encoding.UTF8.GetString(data)).games.Count==2,"local header required, demo catalog excluded from export");
                 window.SelectGame(Builtin("412020","Metro Exodus"));
+                Test(window.achievementCategory.Items.Count==10&&window.tabs.TabPages[OpportunityPageIndex].Text=="Available now","nine achievement categories and a dedicated opportunity page");
                 Test(window.routeView.Text==AreaRoutes,"authored area view remains default for Metro");
                 window.zones.SelectedItem="Moscow clinic";
                 Test(window.visibleFlags.Any(f=>f.Code=="A02")&&window.visibleFlags.Any(f=>f.Code=="P01"),"existing landmark route remains fully available");
+                Test(window.playContext.appId=="412020"&&window.playContext.source=="manual"&&window.playContext.chapter=="Moscow","manual route area publishes the matching achievement chapter");
+                Test(!LocalTracker.Read("/play-context",false,out data,out mime)&&LocalTracker.Read("/play-context",true,out data,out mime)&&mime=="application/json","play context requires the local header");
+                string contextSnapshot=Encoding.UTF8.GetString(data),contextTimestamp=window.playContext.updatedAt;
+                LocalTracker.Read("/play-context",true,out data,out mime);
+                Test(Encoding.UTF8.GetString(data)==contextSnapshot&&window.playContext.updatedAt==contextTimestamp,"polling the context endpoint does not refresh its observation timestamp");
+                var exportedContext=new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<PlayContext>(contextSnapshot);
+                Test(exportedContext.appId=="412020"&&exportedContext.chapter=="Moscow"&&exportedContext.zone=="Moscow clinic"&&exportedContext.source=="manual","browser context snapshot carries only the selected game and observed area");
+                window.ProcessEvent(new RouteEvent{Kind="Position",Value="1,2,3"},false);
+                Test(window.playContext.source=="manual"&&window.playContext.updatedAt==contextTimestamp,"position alone cannot convert a manual area into detected evidence");
+                window.ProcessEvent(new RouteEvent{Kind="Zone",Value="Moscow clinic"},false);
+                Test(window.playContext.source=="detected"&&window.playContext.chapter=="Moscow","a new adapter area event supplies actual context");
+                window.playContext.updatedAt=DateTime.UtcNow.AddMinutes(-5).ToString("o");string staleTimestamp=window.playContext.updatedAt;
+                window.RefreshOpportunityView(true);
+                Test(window.playContext.updatedAt==staleTimestamp&&!window.shownOpportunities.Any(option=>option.Availability=="available"),"view refresh leaves stale context stale");
+                window.ApplyManualOpportunityContext();
+                TestOpportunityPopupLifecycle(window);
                 window.routeView.SelectedItem=SteamGoals;
                 Test(window.visibleFlags.Count==68&&!window.zones.Enabled,"68 independent offline Metro goals");
                 var ex=window.visibleFlags.FindIndex(f=>f.Title=="Exodus");window.flagList.SelectedIndex=ex;pinned=window.CurrentFlag().Code;
@@ -91,6 +140,12 @@ namespace CheckpointDesktop {
                 Test(window.runSplits.Count==1,"completed run retains its split summary");
                 window.SelectGame(Builtin("504230","Celeste"));
                 Test(window.runSplits.Count==0&&window.clock.ElapsedMilliseconds==0&&window.finishedLabel=="Ready","switching games clears the previous run's timer and splits");
+                Test(window.contextMode.Items.Cast<string>().SequenceEqual(new[]{"Not set","A-Side","B-Side","C-Side"}),"known games offer their own mode choices without unrelated generic modes");
+                Test(window.contextDifficulty.Items.Count==1&&window.contextDifficulty.Text=="Not set"&&ContextValue(window.contextDifficulty)=="","Celeste has no unrelated difficulty choices and Not set means unknown");
+                window.prefs.For("504230").OpportunityMode="Custom chapter side";window.prefs.For("504230").OpportunityDifficulty="Custom challenge";window.ConfigureOpportunityContext();
+                Test(window.contextMode.Text=="Custom chapter side"&&window.contextMode.Items.Contains("Custom chapter side")&&window.contextDifficulty.Text=="Custom challenge","saved custom context choices survive game-specific menus");
+                window.SelectGame(Builtin("9999","An uninstalled game"));
+                Test(window.contextMode.Items.Contains("Single player")&&window.contextMode.Items.Contains("Co-op")&&window.contextDifficulty.Items.Contains("Hard"),"unmapped games retain generic context choices");
                 window.SelectGame(Builtin("412020","Metro Exodus"));
                 window.feed.Dispose();
             }

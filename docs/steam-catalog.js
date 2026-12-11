@@ -44,7 +44,8 @@ function readCatalogSnapshot(raw) {
        (a.percent!=null && (!Number.isFinite(a.percent)||a.percent<0||a.percent>100)))
       throw Error('The achievement snapshot has an invalid entry or an unverified personal status.');
     ids.add(a.id);
-    return {id:a.id,name:a.name,description:a.description||'',status:a.status,percent:a.percent??null,icon:safeSteamIcon(a.icon)};
+    if(a.hidden!=null && typeof a.hidden!=='boolean')throw Error('The achievement snapshot has an invalid hidden flag.');
+    return {id:a.id,name:a.name,description:a.description||'',status:a.status,percent:a.percent??null,icon:safeSteamIcon(a.icon),hidden:a.hidden===true};
   });
   return {format:raw.format,appId:raw.appId,game:raw.game.trim(),checkedUtc:raw.checkedUtc||null,rows};
 }
@@ -92,7 +93,7 @@ function collectionFor(game) {
   const known=new Map((cache?.seed||[]).map(r=>[r.id,r]));
   const rows=(snapshot?.rows||cache?.seed||[]).map(r=>{
     const base=known.get(r.id);
-    return {...r,icon:base?.icon || safeSteamIcon(r.icon)};
+    return {...r,icon:base?.icon || safeSteamIcon(r.icon),hidden:base?.hidden===true||r.hidden===true};
   });
   if(obs){
     const yes=new Set(obs.unlocked.map(s=>String(s).toLowerCase())), no=new Set(obs.locked.map(s=>String(s).toLowerCase()));
@@ -113,10 +114,11 @@ async function loadGameCatalog(g,force=false) {
       const body=await r.json();
       entry.seed=body.response.achievements.filter(a=>!a.archived).map(a=>{
         const iconName=String(a.icon||''),p=parseFloat(a.player_percent_unlocked);
-        return {id:a.internal_name,name:a.localized_name||a.internal_name,description:a.localized_desc||'',status:'unknown',percent:Number.isFinite(p)?p:null,
+        return {id:a.internal_name,name:a.localized_name||a.internal_name,description:a.localized_desc||'',hidden:a.hidden===true,status:'unknown',percent:Number.isFinite(p)?p:null,
           icon:/^[a-f\d]{40}\.jpg$/i.test(iconName)?'steam-catalog/icons/'+iconName:''};
       });
     }
+    if(!entry.seed && !bundledCatalogs.has(id) && typeof loadSupplementalCatalog==='function')entry.seed=await loadSupplementalCatalog(id);
     if(window.checkpointLocalCatalog){
       const r=await fetch('/achievement-catalog/'+id,{cache:'no-store',headers:{'X-Checkpoint-Local':'1'}});
       if(r.ok){const raw=await r.json();entry.live=readCatalogSnapshot(raw);}
@@ -124,9 +126,10 @@ async function loadGameCatalog(g,force=false) {
       else throw Error('The companion could not read its achievement cache.');
     }
   } catch(e){entry.error=e.message;}
-  finally{entry.at=Date.now();catalogLoads.delete(id);settled();if(page==='achievements' && appIdFor(current())===id && catalogView==='steam')paintCatalog();}
+  finally{entry.at=Date.now();catalogLoads.delete(id);settled();if(page==='achievements' && appIdFor(current())===id && catalogView==='steam')paintCatalog();if(typeof paintOpportunities==='function' && appIdFor(current())===id)paintOpportunities();}
 }
 function catalogPage(g){
+  if(typeof categorizedCatalogPage==='function')return categorizedCatalogPage(g);
   queueMicrotask(()=>{if(page==='achievements' && catalogView==='steam' && current().id===g.id){paintCatalog();loadGameCatalog(g);}});
   return heading('Achievements',selector(g))+catalogTabs(g)+
     '<section class="panel"><div class="manager-head"><div><h2>Steam achievement database</h2><p id="catalog-summary"></p></div></div>'+
@@ -134,6 +137,7 @@ function catalogPage(g){
     '</div><label class="search">'+icon('search',16)+'<input id="catalog-search" type="search" aria-label="Search Steam database" placeholder="Search Steam database" value="'+esc(catalogQuery)+'"></label></div><div id="catalog-list"></div></section>';
 }
 function paintCatalog(){
+  if(typeof paintCategorizedCatalog==='function'){paintCategorizedCatalog();return;}
   const list=el('catalog-list'),summary=el('catalog-summary');if(!list||!summary)return;
   const g=current(),id=appIdFor(g),{rows,checkedUtc}=collectionFor(g);
   const earned=rows.filter(r=>r.status==='unlocked').length,unknown=rows.filter(r=>r.status==='unknown').length;

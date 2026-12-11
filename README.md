@@ -7,14 +7,87 @@ A Windows game companion and a browser dashboard for tracking Steam achievements
 **Source** · [Visual Studio solution](CheckpointCompanion.sln) · [Build instructions](companion-build/BUILD.md)  
 **Routes** · [Route library and data sources](ROUTES.md) · [Game route files](companion-src/routes) · [Achievement goal index](companion-src/assets/goal-catalog/index.json)
 
-The downloadable installer is the **1.2.0 release**. Source changes on development branches need a new Windows build before they are included in that installer.
+The downloadable installer remains the **1.2.0 release**. The organized menu and context-based achievement options described below are on the **review branch**. They have **no new installer or live website deployment** yet; use a local source build or locally served dashboard to review them.
 
-## Getting started
+## Getting started with the released installer
 
 1. Extract the installer ZIP on Windows, close any running copy of Checkpoint, and run `CheckpointCompanion-Setup.exe`. This is an unsigned per-user installer requiring .NET Framework 4.8 or later.
 2. Use **Dashboard** to import your Steam library and **Index library achievements** to build offline flags for games in it. A Steam Store library JSON works for uninstalled titles. The optional Steam Web API key for authenticated library lookup is held in memory for that session.
 3. Open **Route flags** to select a step for your overlay. Under **Recording** use **Preview desktop HUD** to check its position. For OBS, copy the displayed URL into a 480 × 180 Browser source above Game Capture.
 4. Open the web dashboard's **Route library** to browse the same flag codes. Import individual or bundled personal snapshots to see Steam-verified states. Web and native HUD pins are stored separately.
+
+## Organized tracker on the review branch
+
+The menu groups pages by what you are doing. The browser dashboard and Windows companion use the same three groups, while keeping their existing tools and destinations.
+
+| Group | Browser dashboard | Windows companion |
+| --- | --- | --- |
+| **Play** | Overview · Available now · Achievements | Dashboard · Available now · Achievements |
+| **Plan** | Game library · Routes & exploration · Personal challenges | Route flags |
+| **Tools** | Speedrun timer · Desktop & overlay · Backup & restore | Steam & timing · Recording · Reports |
+
+The companion's **Local dashboard** button opens its browser dashboard. Existing browser routes remain valid, including `#dashboard`, `#achievements`, `#routes`, `#speedrun` and `#backup`; the new options page uses `#now`.
+
+### Browse achievements by category
+
+In the browser, open **Achievements**, choose **Steam database** or **My guides**, and use the category controls with the status filter and search. The companion provides a category dropdown in **Achievements** and **Available now**. A goal can belong to more than one category, so category counts can overlap. Personal guides can be tagged explicitly; other catalog entries use curated tags when available. The browser displays **Suggested category** when the classification comes from achievement text.
+
+| Category | What it groups |
+| --- | --- |
+| **Story & Progression** | Chapters, quests, levels and other progression milestones |
+| **Challenge & Difficulty** | Difficulty modes, demanding skill tests and combat feats |
+| **Playstyle & Self-Imposed Rules** | Pacifist runs, speedruns, restricted equipment and other run rules |
+| **Collectibles & Exploration** | Hidden items, secrets, lore and map exploration |
+| **Grind** | Repeated actions, accumulated totals and farming goals |
+| **Misc & Quirky** | Unusual, experimental or surprising actions |
+| **Multiplayer / Online** | Co-op objectives, online matches and other shared play |
+| **Missable & Timed** | Goals with a limited opportunity or a point of no return |
+| **Completionist** | Finishing a collection of goals or the wider achievement set |
+
+Category tags help you browse. Chapter availability is evaluated separately from those tags.
+
+### Find something to pursue now
+
+1. Select your game, then open **Available now**. The browser **Overview** also shows a short list under **What can I get now?**
+2. Set your current chapter or level. In the browser, you can also select an area; changing either field switches to manual context. In the companion, enter a chapter or area and press **Use this context**. Turn off **Follow a supported game adapter or save file** when you want the companion to keep your manual selection.
+3. Set difficulty and game mode or chapter side when a goal requires them. An unconfirmed requirement stays visible as a condition to check.
+4. To use detected context, enable **Use game signals when available** in the browser or **Follow a supported game adapter or save file** in the companion. A supported adapter or save reader must supply the location for the selected game. Detected signals expire after two minutes; a running process alone does not identify your chapter. The companion's local dashboard can receive its context feed. The hosted website uses your manual selection.
+5. Open **View conditions** in the browser or **View selected details** in the companion to read the reason, remaining requirements, missable warning and source guide where provided. Choose **Pin target** in the browser, or **Pin selected goal to HUD** in the companion, when you want to focus on one goal.
+
+Manual selections are saved per game. Selecting a chapter does not check off achievements or infer your location from previously completed goals. Browser targets and native HUD pins are saved separately.
+
+| Browser status | Meaning |
+| --- | --- |
+| **Available now** | A known locked Steam achievement matches the selected or fresh detected context and its modeled conditions |
+| **Progress here** | This area can contribute to a cumulative goal; finishing the full achievement may require more work elsewhere |
+| **Check conditions** | A relevant goal needs a Steam progress check, prerequisite confirmation or a run condition the tracker cannot observe |
+| **Choose context** | The current location or a usable chapter/area rule is missing |
+| **Later chapter** | The current context does not match the goal; this label does not establish whether replay is possible |
+
+**Unknown Steam progress never becomes “Available now.”** A matching goal with unknown progress stays **Check conditions** (`needs-check`) until a Steam snapshot or supported check supplies its status. Personal checklist entries also remain separate from Steam verification. Unlocked goals leave the upcoming options list.
+
+### Popups, spoilers and targets
+
+Suggestions appear as quiet, dismissible popups when a known locked achievement becomes actionable. They show options and leave your pinned target under your control. Use **Suggestion popups** in the browser or **Show quiet achievement popups while playing** in the companion to turn them off.
+
+The browser remembers announced options by game, chapter and area in the workspace and offers a **15-minute snooze**. The companion announces an option once per area during its session and offers a **10-minute snooze**; its popup closes after 12 seconds. Native suggestions appear while the selected game is running or a run is active. Browser suggestions appear in the open, visible dashboard.
+
+Hidden achievement titles and descriptions are suppressed by default. Enable **Show hidden achievements** in the browser, or **Show hidden achievement details (spoilers)** in the companion, to include them. The browser still lets you inspect hidden achievements you have already unlocked. A pin selects a target; it does not change Steam progress.
+
+### Current game coverage
+
+The [curated opportunity rules](companion-src/assets/opportunity-rules.json) contain **280 achievement entries across five Steam AppIDs**. **113 entries have chapter or area mappings** that can support context-based suggestions. The remaining entries provide category or requirement information without a verified location match.
+
+| Game | Steam AppID | Curated entries | With chapter/area mappings |
+| --- | --- | ---: | ---: |
+| Metro Exodus | `412020` | 68 | 36 |
+| Metro Exodus Enhanced Edition | `1449560` | 68 | 36 |
+| Celeste | `504230` | 32 | 26 |
+| Hollow Knight | `367520` | 63 | 6 |
+| Metro 2033 Redux | `286690` | 49 | 9 |
+| **Total** | **5 AppIDs** | **280** | **113** |
+
+Other games can still use catalog browsing, suggested categories and personal guides. Contextual coverage is limited to the authored rules and available signals: the tracker does not determine exact proximity, verify every past run action or guarantee an unlock from a chapter match. Some goals require you to confirm the remaining conditions yourself.
 
 ## Repository layout
 
@@ -24,6 +97,7 @@ The downloadable installer is the **1.2.0 release**. Source changes on developme
 | `companion-src/routes/` | Source-of-truth game route packs, prerequisites, and adapter event format |
 | `companion-src/assets/steam-catalog/` | Valve achievement definitions and per-achievement art |
 | `companion-src/assets/goal-catalog/` | Additional offline goals by AppID |
+| `companion-src/assets/opportunity-rules.json` | Curated categories, chapter/area mappings and conditions shared by the browser and native engines |
 | `companion-build/` | Windows installer and packaging inputs |
 | `docs/` | GitHub Pages dashboard, screenshots and Windows downloads |
 | `tools/` | Rebuild scripts for the public app-name, goal, timing and route indexes |
@@ -47,7 +121,7 @@ For the local website, open `http://localhost:8000/#routes`. GitHub Pages serves
 
 ### Keep generated data in sync
 
-Edit authored routes under `companion-src/routes/` and public catalogs under `companion-src/assets/`. Rebuild both dashboards after changing these inputs:
+Edit authored routes under `companion-src/routes/`, public catalogs under `companion-src/assets/`, and curated opportunity metadata in `companion-src/assets/opportunity-rules.json`. Rebuild both dashboards after changing these inputs:
 
 ```sh
 python tools/build-web-routes.py --source companion-src --output docs
@@ -56,6 +130,8 @@ node qa/run.cjs
 ```
 
 Shared browser scripts in `docs/` and `companion-src/assets/tracker/` must stay identical; the asset regression suite checks them. The hosted download page, installed local-sync script, entry-point HTML and platform-specific styling are intentionally different.
+
+The browser runner executes **seven suites against two bundles: 14 suite runs**. The new navigation suite has **10 integration groups**, and the opportunity engine suite has **eight regression groups** per bundle. The isolated native suite contains **50 checks**, including the new opportunity cases; CI compiles and executes it on Windows. See [QA coverage and commands](qa/README.md) for the distinction between automated logic checks and browser or Windows interaction testing, and the pull request checks for the result on a specific revision.
 
 The source-only ZIP includes both editable dashboards, the Visual Studio solution, build tools and QA. It excludes `docs/downloads/` so release archives are not nested inside later source archives. Use the repository's release downloads when you need the published installer.
 

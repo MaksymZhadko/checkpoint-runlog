@@ -25,7 +25,7 @@ function guide(g,id){
 }
 function achievementForm(g,id){
   const a=g.achievements.find(x=>x.id===id);
-  formDialog('achievement',a?'Edit achievement':'Add achievement',field('Achievement name','title',a?.title,{required:true})+field('Unlock condition','description',a?.description,{required:true})+field('Chapter or location','chapter',a?.chapter)+field('Guide steps · one per line','steps',a?.steps?.join('\n'),{long:true,placeholder:'Write the steps you want to follow.'}),a?'Save changes':'Add achievement',id);
+  formDialog('achievement',a?'Edit achievement':'Add achievement',field('Achievement name','title',a?.title,{required:true})+field('Unlock condition','description',a?.description,{required:true})+field('Chapter or location','chapter',a?.chapter)+field('Guide steps · one per line','steps',a?.steps?.join('\n'),{long:true,placeholder:'Write the steps you want to follow.'})+(typeof trackerCategoryFields==='function'?trackerCategoryFields(a?.categoryIds||[],a?.hidden===true):''),a?'Save changes':'Add achievement',id);
 }
 function challengeForm(g,id){
   const c=g.challenges.find(x=>x.id===id);
@@ -100,6 +100,7 @@ document.addEventListener('submit',event=>{
     case 'achievement':{
       const a=g.achievements.find(x=>x.id===form.dataset.id);
       const content={title:v('title'),description:v('description'),chapter:v('chapter'),steps:lines('steps')};
+      if(typeof OpportunityEngine!=='undefined'){content.categoryIds=data.getAll('categoryIds').filter(id=>OpportunityEngine.categories.some(category=>category.id===id));content.hidden=data.has('hidden');}
       if(a)Object.assign(a,content);else g.achievements.push({id:uid(),...content,source:'',icon:'trophy'});
       query='';filter='All';message='Achievement saved.';break}
     case 'challenge':{

@@ -1,6 +1,6 @@
 'use strict';
 const STORE_KEY = 'checkpoint.workspace.v1';
-const nav = [['dashboard','Dashboard','grid'],['library','Game library','library'],['achievements','Achievements','trophy'],['routes','Route library','route'],['challenges','Challenges','flag'],['speedrun','Speedrun timer','timer'],['desktop','Desktop companion','device']];
+const nav = [['dashboard','Overview','grid'],['now','Available now','star'],['library','Game library','library'],['achievements','Achievements','trophy'],['routes','Route library','route'],['challenges','Challenges','flag'],['speedrun','Speedrun timer','timer'],['desktop','Desktop companion','device']];
 const colors = ['ember','violet','mint','gold','sky'];
 const el = key => document.getElementById(key);
 const esc = value => String(value ?? '').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -36,7 +36,7 @@ function navLink(id,text,glyph){const active=page===id || (id==='library'&&page=
 function displayPage(name){return nav.find(x=>x[0]===name)?.[1] || (name==='game'?current().name:'Backup')}
 function syncRoute(){
   const route=location.hash.slice(1).split('/');
-  page=['dashboard','library','achievements','challenges','speedrun','game','backup','desktop','routes'].includes(route[0])?route[0]:'dashboard';
+  page=['dashboard','now','library','achievements','challenges','speedrun','game','backup','desktop','routes'].includes(route[0])?route[0]:'dashboard';
   if(page!=='routes' && route[1] && gameBy(route[1])){state.active=route[1];save()}
   if(page==='routes' && validAppNumber(route[1]))routeUi.appId=route[1];
   query='';filter='All';menuOpen=false;render();window.scrollTo(0,0);
@@ -48,18 +48,20 @@ function render(){
   document.title=displayPage(page)+' · Checkpoint';
   el('app').innerHTML=`<div class="layout ${menuOpen?'menu-open':''}"><button class="backdrop" data-action="menu" aria-label="Close navigation"></button>
   <aside class="sidebar"><a class="brand" href="#dashboard" aria-label="Checkpoint dashboard"><img src="assets/checkpoint.svg" alt=""><span>CHECKPOINT</span></a>
-  <div class="sidebar-body"><div class="nav-label">Workspace</div><nav aria-label="Main navigation">${nav.map(n=>navLink(...n)).join('')}</nav>
-  <div class="side-bottom">${navLink('backup','Backup','save')}<div class="profile"><span class="avatar">P</span><div><strong>Player</strong><small>Local profile</small></div></div></div></div></aside>
+  <div class="sidebar-body">${typeof renderTrackerNavigation==='function'?renderTrackerNavigation():`<div class="nav-label">Workspace</div><nav aria-label="Main navigation">${nav.map(n=>navLink(...n)).join('')}</nav>`}
+  <div class="side-bottom">${typeof renderTrackerNavigation==='function'?'':navLink('backup','Backup','save')}<div class="profile"><span class="avatar">P</span><div><strong>Player</strong><small>Local profile</small></div></div></div></div></aside>
   <div class="work"><header class="topbar"><div class="crumb">${iconButton('menu','Open navigation','menu')}<span class="crumb-root">Workspace</span><span class="slash">/</span><b>${esc(displayPage(page))}</b></div>
   <div class="tools"><span class="save-state"><i class="status-dot ${storeError?'warn':''}"></i>${storeError?'Session only':'Local storage'}</span>${btn('new-game','Add game','primary top-add','plus')}</div></header>
   <main id="main" tabindex="-1">${storeError?`<div class="storage-warning">${esc(storeError)}</div>`:''}${bodyPage(g)}</main>
   </div></div>`;
   if(menuOpen) document.querySelector('.sidebar .active')?.focus();
+  if(typeof refreshTrackerView==='function')refreshTrackerView();
 }
 function heading(title,side='',meta=''){return `<div class="page-heading"><div><h1>${esc(title)}</h1>${meta?`<p>${esc(meta)}</p>`:''}</div>${side}</div>`}
 function selector(g){return `<div class="select-wrap">${icon('game',16)}<select aria-label="Selected game" id="game-select">${state.games.map(a=>`<option value="${esc(a.id)}" ${g.id===a.id?'selected':''}>${esc(a.name)}</option>`).join('')}</select>${icon('down',15)}</div>`}
 function bodyPage(g){
   switch(page){
+    case 'now':return typeof opportunitiesPage==='function'?opportunitiesPage(g):dashboard(g);
     case 'library':return heading('Game library',btn('new-game','Add game','secondary','plus'),state.games.length+' games')+cards(state.games);
     case 'game':return gamePage(g);
     case 'achievements':return achievementPage(g);
@@ -80,6 +82,7 @@ function hero(g){
 }
 function sectionTitle(glyph,title,side=''){return `<div class="panel-head"><h2>${icon(glyph,20)}${esc(title)}</h2>${side}</div>`}
 function dashboard(g){
+  if(typeof trackerDashboard==='function')return trackerDashboard(g);
   const queue=g.achievements.filter(a=>!g.unlocked.includes(a.id)).slice(0,3);
   const now=new Date(), date=now.toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
   return heading('Dashboard',`<span class="today">${esc(date)}</span>`)+hero(g)+
@@ -128,6 +131,7 @@ function gamePage(g){
   <div class="stack"><section class="panel">${sectionTitle('trophy','Tracked achievements')}<div class="block"><strong class="large">${g.unlocked.length}<small> / ${g.achievements.length}</small></strong><p>Achievements unlocked in your checklist</p><a href="#achievements" data-open-guides class="btn secondary">Open achievement guides</a></div></section><section class="panel">${sectionTitle('flag','Challenges')}<div class="block"><p>${g.challenges.filter(c=>c.status==='Active').length} active · ${g.challenges.filter(c=>c.status==='Completed').length} completed</p><a href="#challenges" class="btn secondary">Manage challenges</a></div></section></div></div>`;
 }
 function achievementPage(g){
+  if(typeof trackerAchievementPage==='function')return trackerAchievementPage(g);
   if(catalogView==='steam'&&appIdFor(g))return catalogPage(g);
   return heading('Achievements',selector(g))+catalogTabs(g)+`<section class="panel"><div class="manager-head"><div><h2>Achievement guides</h2><p>${g.unlocked.length} of ${g.achievements.length} tracked achievements unlocked</p></div>${btn('new-achievement','Add achievement','secondary','plus')}</div>
   <div class="filter-bar"><div class="tabs" aria-label="Filter achievements">${['All','Locked','Unlocked'].map(f=>`<button data-action="filter" data-value="${f}" class="${filter===f?'selected':''}" aria-pressed="${filter===f}">${f}</button>`).join('')}</div>
@@ -135,6 +139,7 @@ function achievementPage(g){
   <div id="matches">${achievementMatches(g)}</div>${g.listing?`<div class="panel-foot"><a class="text-link" target="_blank" rel="noopener noreferrer" href="${esc(g.listing)}">Full Steam achievement list ${icon('external',13)}</a></div>`:''}</section>`;
 }
 function achievementMatches(g){
+  if(typeof categorizedGuideMatches==='function')return categorizedGuideMatches(g);
   const matches=g.achievements.filter(a=> (filter==='All'||(filter==='Unlocked')===g.unlocked.includes(a.id)) && [a.title,a.chapter,a.description].join(' ').toLowerCase().includes(query.trim().toLowerCase()));
   return matches.length?matches.map(a=>achievementRow(g,a,true)).join(''):empty('No achievements match this view.');
 }

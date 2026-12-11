@@ -8,6 +8,7 @@ namespace CheckpointDesktop {
     public class Preferences {
         public string SteamId = "", SteamRoot = "", Selected = "412020", Corner = "Top right";
         public bool Detect = true, Overlay = true, OverlayWhileIdle = false;
+        public bool OpportunityAlerts = true, ShowAchievementSpoilers = false;
         public int Monitor = 0;
         public bool? DetectSteamAccount;
         public Dictionary<string, GamePrefs> Games = new Dictionary<string, GamePrefs>();
@@ -20,6 +21,8 @@ namespace CheckpointDesktop {
         public string StartMode = "Game launch", Category = "Any%", EventFile = "", SaveFolder = "", Zone = "", Endings = "", CelesteFile = "";
         public bool AutoEnd = false, CustomEndings = false;
         public string RouteView="", PinnedFlag="", RouteFocus="";
+        public string OpportunityChapter="", OpportunityDifficulty="", OpportunityMode="";
+        public bool FollowOpportunitySignals=true;
         public List<string> Done = new List<string>();
         public List<string> Checkpoints = new List<string>();
     }

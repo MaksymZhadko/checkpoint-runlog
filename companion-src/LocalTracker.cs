@@ -13,6 +13,10 @@ namespace CheckpointDesktop {
         static volatile string selectedAccount="";
         static volatile Dictionary<string,string> gameNames=new Dictionary<string,string>();
         static volatile byte[] libraryJson=Encoding.UTF8.GetBytes("{\"format\":\"checkpoint.library/1\",\"games\":[]}");
+        static volatile byte[] playContextJson=Encoding.UTF8.GetBytes("{\"appId\":\"\",\"chapter\":\"\",\"zone\":\"\",\"source\":\"\",\"updatedAt\":\"\"}");
+        public static void SetPlayContext(PlayContext context){
+            playContextJson=Encoding.UTF8.GetBytes(new JavaScriptSerializer().Serialize(context??new PlayContext()));
+        }
         public static void SetLibrary(object library) {
             libraryJson=Encoding.UTF8.GetBytes(new JavaScriptSerializer{MaxJsonLength=16*1024*1024}.Serialize(library));
         }
@@ -28,6 +32,7 @@ namespace CheckpointDesktop {
             bytes=null;mime="text/plain";
             try{
                 if(target=="/local-games" && localHeader){bytes=libraryJson;mime="application/json";return true;}
+                if(target=="/play-context" && localHeader){bytes=playContextJson;mime="application/json";return true;}
                 if(target.StartsWith("/achievement-catalog/",StringComparison.Ordinal) && localHeader){
                     string id=target.Substring("/achievement-catalog/".Length);
                     if(!Regex.IsMatch(id,@"^[1-9][0-9]{0,9}$"))return false;

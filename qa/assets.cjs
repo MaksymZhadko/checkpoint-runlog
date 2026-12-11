@@ -14,7 +14,7 @@ const hosted = path.join(repository, 'docs');
 const root = path.resolve(process.argv[2] || tracker);
 const sharedScripts = [
   'actions.js', 'app.js', 'icons.js', 'route-library.js', 'seed.js',
-  'steam-catalog.js', 'timer.js', 'validation.js'
+  'steam-catalog.js', 'timer.js', 'validation.js', 'opportunities.js', 'tracker-ui.js', 'tracker.css'
 ];
 
 function sameFile(expected, actual) {
@@ -52,6 +52,7 @@ const canonicalPacks = fs.readdirSync(path.join(source, 'routes')).filter(name =
 assert.deepEqual(manifest.packs.map(pack => pack.file).sort(), canonicalPacks, 'Rebuild the browser route index after changing route packs');
 for (const file of canonicalPacks) sameFile(path.join(source, 'routes', file), path.join(root, 'route-packs', file));
 sameFile(path.join(assets, 'route-directory.json'), path.join(root, 'route-directory.json'));
+sameFile(path.join(assets, 'opportunity-rules.json'), path.join(root, 'opportunity-rules.json'));
 
 // The installed loopback server maps catalogs and app names to assets/. Hosted copies are physical files.
 if (root !== tracker) {

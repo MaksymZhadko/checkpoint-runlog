@@ -124,7 +124,8 @@ namespace CheckpointDesktop {
             shuttingDown=true;beat.Stop();if(active)FinishRun("Companion closed","Interrupted");FlushReports();
             if(pendingReports.Count>0 && e.CloseReason==CloseReason.UserClosing && MessageBox.Show(this,"A report could not be saved. Close anyway?","Report pending",MessageBoxButtons.YesNo)!=DialogResult.Yes){e.Cancel=true;shuttingDown=false;beat.Start();return;}
             if(indexCancellation!=null)indexCancellation.Cancel();
-            foreach(int key in registered)UnregisterHotKey(Handle,key);overlay.Close();overlay.Dispose();feed.Dispose();
+            foreach(int key in registered)UnregisterHotKey(Handle,key);overlay.Close();overlay.Dispose();
+            if(opportunityPopup!=null)opportunityPopup.Dispose();feed.Dispose();
         }
     }
 }

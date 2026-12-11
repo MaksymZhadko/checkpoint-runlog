@@ -1,5 +1,6 @@
 // No WinForms, live Steam requests, user profile, or writes are needed.
-// Compile Data.cs, SteamGames.cs, RouteSignals.cs and LibraryRoutes.cs alongside
+// Compile Data.cs, SteamGames.cs, RouteSignals.cs, LibraryRoutes.cs,
+// OpportunityEngine.cs and NativeOpportunityTests.cs alongside
 // this file with /main:CheckpointDesktop.NativeCoreTests and references to
 // System.Core, System.Xml and System.Web.Extensions.
 using System;
@@ -39,6 +40,7 @@ namespace CheckpointDesktop {
                 Test(Disk.Time(3661123)=="01:01:01.12","elapsed hours minutes seconds and hundredths are retained");
                 Test(Disk.Time(360000000)=="100:00:00.00","hours do not wrap at 24 or 99");
                 Test(Disk.Time(Int64.MaxValue)=="2562047788015:12:55.80","oversized report durations cannot overflow the formatter");
+                checks+=NativeOpportunityTests.Run();
                 Console.WriteLine(checks+" native core checks passed.");return 0;
             }catch(Exception error){Console.Error.WriteLine(error);return 1;}
         }
