@@ -1,4 +1,5 @@
-// No WinForms, live Steam requests, user profile, or writes are needed.
+// No WinForms, live network requests, or user profile are needed.
+// Updater tests use fake HTTP and isolated temporary folders.
 // Compile Data.cs, SteamGames.cs, RouteSignals.cs, LibraryRoutes.cs,
 // OpportunityEngine.cs and NativeOpportunityTests.cs alongside
 // this file with /main:CheckpointDesktop.NativeCoreTests and references to
@@ -41,6 +42,8 @@ namespace CheckpointDesktop {
                 Test(Disk.Time(360000000)=="100:00:00.00","hours do not wrap at 24 or 99");
                 Test(Disk.Time(Int64.MaxValue)=="2562047788015:12:55.80","oversized report durations cannot overflow the formatter");
                 checks+=NativeOpportunityTests.Run();
+                checks+=NativeUpdateTests.Run();
+                checks+=NativeUpdateInstallTests.Run();
                 Console.WriteLine(checks+" native core checks passed.");return 0;
             }catch(Exception error){Console.Error.WriteLine(error);return 1;}
         }

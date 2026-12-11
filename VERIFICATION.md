@@ -1,14 +1,22 @@
 # Checkpoint Companion verification
 
+## Automatic updates — 1.3 review
+
+The Windows companion adds unauthenticated public GitHub release checks, verified staged downloads, an Updates page, installation after an idle normal close, and a separate updater worker with backups and recovery. Existing 1.2.0 users need one full installation of an updater-enabled release. Portable copies do not replace themselves.
+
+The native test runner now includes deterministic release/download tests and temporary-file installation-policy tests. Windows CI compiles Debug and Release, builds the NSIS installer, and runs 13 actual worker/installer smoke checks, including waiting for a running parent, upgrading a prior-version fixture, preserving progress and preferences, and recovering from an installer launch failure. Separate core tests cover partial-file restoration, newly introduced file cleanup, and invalid rollback requests before mutation.
+
+Check the pull request's workflow results for the observed outcome on its current commit. The smoke test uses disposable fixture processes and does not exercise the full WinForms UI or a live game/OBS session. SHA-256 validation is implemented; Authenticode signing is not. The tag workflow prepares a draft release and does not publish it automatically.
+
 ## Development regression coverage — December 10, 2026
 
 The organized tracker adds Play / Plan / Tools navigation, nine achievement categories, an Available now view, per-game chapter/mode/difficulty context, pinned targets, and optional suggestion popups. Rules cover 280 bundled achievement IDs across five AppIDs; 113 entries have chapter or area mappings. This is limited authored guidance, not universal live-game detection. Unknown Steam status and unobserved run restrictions remain checks for the player.
 
-The current local verification passes all 14 browser suite runs (seven suites against each dashboard), including ten navigation integration groups and eight contextual-opportunity groups per bundle. The checks cover category and status filtering, hidden achievements, game-specific choices, manual override, stale or mismatched game signals, popup deduplication and removal after context changes or unlocks, failed-write recovery, legacy backups, and asset/data parity. The four source-packaging tests also pass.
+The organized-menu revision passed all 14 browser suite runs (seven suites against each dashboard), including ten navigation integration groups and eight contextual-opportunity groups per bundle. The checks cover category and status filtering, hidden achievements, game-specific choices, manual override, stale or mismatched game signals, popup deduplication and removal after context changes or unlocks, failed-write recovery, legacy backups, and asset/data parity. Its four source-packaging tests passed; the updater revision expands packaging coverage to eight tests.
 
 A live browser pass exercised grouped navigation, chapter selection, Celeste side selection, category filtering, condition details, target pinning, and persistence after reload. The desktop viewport was visually checked. A narrow viewport and live Windows/game behavior have not been exercised for this revision.
 
-The native core suite adds 31 opportunity checks to the existing 19 checks. Windows compilation and execution of those 50 checks must pass in CI before this revision is considered validated. The separate native UI suite includes popup privacy/lifecycle and context controls, but has not been run for this revision.
+The menu revision's 19 core and 31 opportunity checks passed Windows CI in [run 48680152792](https://github.com/MaksymZhadko/checkpoint-runlog/actions/runs/48680152792). The updater revision adds its own checks and requires a new passing Windows run. The separate native UI suite includes popup privacy/lifecycle and context controls, but has not been run for this revision.
 
 The current source adds targeted fixes for failed backup restores, imports that lose resolved names, edits overwritten during local report synchronization, impossible snapshot dates, incomplete saved Steam libraries, extreme-duration formatting and stale split counts after changing games. New tests reproduce those behaviors. `node qa/run.cjs` runs the hosted and installed browser bundles; see [QA commands](qa/README.md) for the full test matrix.
 

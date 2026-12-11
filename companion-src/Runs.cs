@@ -120,9 +120,11 @@ namespace CheckpointDesktop {
             if(m.Msg==0x0312){switch(m.WParam.ToInt32()){case 501:showHud.Checked=!showHud.Checked;break;case 502:AddSplit();break;case 503:CompleteFlag(true);break;case 504:PauseRun();break;}}base.WndProc(ref m);
         }
         void OnClosingWindow(object sender,FormClosingEventArgs e){
+            bool hadActiveRun=active;
             if(active && e.CloseReason==CloseReason.UserClosing && MessageBox.Show(this,"Close Checkpoint and save this attempt as interrupted?","Active run",MessageBoxButtons.YesNo)!=DialogResult.Yes){e.Cancel=true;return;}
             shuttingDown=true;beat.Stop();if(active)FinishRun("Companion closed","Interrupted");FlushReports();
             if(pendingReports.Count>0 && e.CloseReason==CloseReason.UserClosing && MessageBox.Show(this,"A report could not be saved. Close anyway?","Report pending",MessageBoxButtons.YesNo)!=DialogResult.Yes){e.Cancel=true;shuttingDown=false;beat.Start();return;}
+            CloseUpdates(e,hadActiveRun);
             if(indexCancellation!=null)indexCancellation.Cancel();
             foreach(int key in registered)UnregisterHotKey(Handle,key);overlay.Close();overlay.Dispose();
             if(opportunityPopup!=null)opportunityPopup.Dispose();feed.Dispose();

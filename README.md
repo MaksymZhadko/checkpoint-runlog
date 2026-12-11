@@ -7,7 +7,7 @@ A Windows game companion and a browser dashboard for tracking Steam achievements
 **Source** · [Visual Studio solution](CheckpointCompanion.sln) · [Build instructions](companion-build/BUILD.md)  
 **Routes** · [Route library and data sources](ROUTES.md) · [Game route files](companion-src/routes) · [Achievement goal index](companion-src/assets/goal-catalog/index.json)
 
-The downloadable installer remains the **1.2.0 release**. The organized menu and context-based achievement options described below are on the **review branch**. They have **no new installer or live website deployment** yet; use a local source build or locally served dashboard to review them.
+The published installer remains the **1.2.0 release**. The **1.3.0 review branch** adds the organized tracker and automatic Windows updates described below. Its Windows CI builds an installer for review; it has not published a new stable release or deployed the website.
 
 ## Getting started with the released installer
 
@@ -24,9 +24,19 @@ The menu groups pages by what you are doing. The browser dashboard and Windows c
 | --- | --- | --- |
 | **Play** | Overview · Available now · Achievements | Dashboard · Available now · Achievements |
 | **Plan** | Game library · Routes & exploration · Personal challenges | Route flags |
-| **Tools** | Speedrun timer · Desktop & overlay · Backup & restore | Steam & timing · Recording · Reports |
+| **Tools** | Speedrun timer · Desktop & overlay · Backup & restore | Steam & timing · Recording · Reports · Updates |
 
 The companion's **Local dashboard** button opens its browser dashboard. Existing browser routes remain valid, including `#dashboard`, `#achievements`, `#routes`, `#speedrun` and `#backup`; the new options page uses `#now`.
+
+## Automatic Windows updates in 1.3
+
+Open **Tools → Updates** in the installed Windows companion. Update checks, background downloads, and installation on normal app close are enabled by default and can be switched off independently. The app checks on startup when due and about every six hours while open. **Check now** performs a manual check; **Restart to update** applies a prepared update when no run or tracked game is active.
+
+Updates come from [published stable GitHub Releases](https://github.com/MaksymZhadko/checkpoint-runlog/releases). **No GitHub account, login, or access token is required** for these public downloads. Commits, draft releases and prereleases do not trigger an automatic update. The first updater-enabled version needs one manual installation: the existing 1.2.0 app cannot update itself. Portable and development copies can check versions and open downloads; use the full installer once to enable automatic installation.
+
+The updater verifies the installer size and SHA-256 against the release checksum file and, when supplied, GitHub's asset digest. It waits for a normal close with no active run or tracked game, backs up the installation, applies the update, and verifies the installed version. A failed installation attempts to restore the previous application files. Settings and reports live in the user's application-data folder and are not replaced by the installer. A canceled close, an active run, Windows shutdown, or logoff does not start automatic installation.
+
+The installer is still unsigned. Checksum verification detects a mismatch against the published release; it is not an Authenticode signature. See [build and release instructions](companion-build/BUILD.md) for the required `CheckpointCompanion-Setup.exe` and `SHA256SUMS.txt` assets. A version-matched tag builds and tests a **draft** release for review before a maintainer publishes it.
 
 ### Browse achievements by category
 
@@ -102,7 +112,7 @@ Other games can still use catalog browsing, suggested categories and personal gu
 | `docs/` | GitHub Pages dashboard, screenshots and Windows downloads |
 | `tools/` | Rebuild scripts for the public app-name, goal, timing and route indexes |
 | `qa/` | [Test commands and coverage](qa/README.md), native checks and browser regression suites |
-| `.github/workflows/` | Browser, source-package and Windows build validation |
+| `.github/workflows/` | Browser, source-package, Windows build and installer validation; draft release preparation |
 
 ## Development commands
 
@@ -116,6 +126,8 @@ Run these commands from the repository root. Browser tests use only Node.js buil
 | Check source packaging | `python companion-build/test_build.py` |
 | Build a source ZIP without Windows tools | `python companion-build/build.py --source-only` |
 | Run isolated native checks on Windows | `powershell -File companion-build/test-native.ps1` |
+| Validate updater release assets | `python companion-build/build.py --verify-release` |
+| Exercise the actual updater and installer on disposable Windows | `pwsh -File companion-build/test-update-install.ps1` |
 
 For the local website, open `http://localhost:8000/#routes`. GitHub Pages serves `docs/` from `main`.
 
@@ -131,7 +143,7 @@ node qa/run.cjs
 
 Shared browser scripts in `docs/` and `companion-src/assets/tracker/` must stay identical; the asset regression suite checks them. The hosted download page, installed local-sync script, entry-point HTML and platform-specific styling are intentionally different.
 
-The browser runner executes **seven suites against two bundles: 14 suite runs**. The new navigation suite has **10 integration groups**, and the opportunity engine suite has **eight regression groups** per bundle. The isolated native suite contains **50 checks**, including the new opportunity cases; CI compiles and executes it on Windows. See [QA coverage and commands](qa/README.md) for the distinction between automated logic checks and browser or Windows interaction testing, and the pull request checks for the result on a specific revision.
+The browser runner executes **seven suites against two bundles: 14 suite runs**. The navigation suite has **10 integration groups**, and the opportunity engine suite has **eight regression groups** per bundle. The native runner covers library and opportunity logic, release parsing and downloads, Windows staging paths, backups, and recovery. Windows CI also builds the real installer and runs **13 installer/worker smoke checks** in a disposable profile. See [QA coverage and commands](qa/README.md) and the pull request checks for the observed results on a specific revision.
 
 The source-only ZIP includes both editable dashboards, the Visual Studio solution, build tools and QA. It excludes `docs/downloads/` so release archives are not nested inside later source archives. Use the repository's release downloads when you need the published installer.
 

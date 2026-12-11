@@ -24,7 +24,8 @@ try {
     }
     foreach ($sourceFile in @('companion-src/Data.cs', 'companion-src/SteamGames.cs',
                               'companion-src/RouteSignals.cs', 'companion-src/LibraryRoutes.cs', 'companion-src/OpportunityEngine.cs',
-                              'qa/NativeCoreTests.cs', 'qa/NativeOpportunityTests.cs')) {
+                              'companion-src/Updates.cs', 'companion-src/UpdateInstall.cs',
+                              'qa/NativeCoreTests.cs', 'qa/NativeOpportunityTests.cs', 'qa/NativeUpdateTests.cs', 'qa/NativeUpdateInstallTests.cs')) {
         $compilerArguments += Join-Path $repositoryRoot $sourceFile
     }
     & $CompilerPath @compilerArguments

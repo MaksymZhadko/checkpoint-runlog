@@ -175,6 +175,7 @@ namespace CheckpointDesktop {
             if(now>=nextDetect && !detectBusy){nextDetect=now.AddSeconds(1.5);_=DetectGame();}
             if(now>=nextSync && !steamBusy){nextSync=now.AddSeconds(60);_=SyncSteam();}
             if(now>=nextOpportunityRefresh){nextOpportunityRefresh=now.AddSeconds(2);RefreshOpportunityView();}
+            RefreshUpdatePlayState();
             UpdateHUD();
         }
         async Task DetectGame(){

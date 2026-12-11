@@ -1,5 +1,6 @@
 """Portable packaging checks; no Windows compiler or installer tools are needed."""
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -84,6 +85,74 @@ class SourcePackageTests(unittest.TestCase):
                         uninstall.index('RMDir "$INSTDIR\\assets\\nested"'))
         self.assertLess(uninstall.index('RMDir "$INSTDIR\\assets\\nested"'),
                         uninstall.index('RMDir "$INSTDIR\\assets"'))
+
+    def version_file(self, version='1.3.0', assembly=None, file_version=None):
+        self.write('companion-src/AssemblyInfo.cs',
+                   '[assembly: AssemblyVersion("' + (assembly or version + '.0') + '")]\n' +
+                   '[assembly: AssemblyFileVersion("' + (file_version or version + '.0') + '")]\n' +
+                   '[assembly: AssemblyInformationalVersion("' + version + '")]\n')
+
+    def test_installer_version_and_release_tag_share_the_assembly_version(self):
+        self.version_file()
+        version = build.read_version(self.source, 'v1.3.0')
+        self.assertEqual(version, '1.3.0')
+        build.write_installer_version(self.build_directory, version)
+        self.assertEqual((self.build_directory / 'version.nsh').read_text(encoding='ascii'),
+                         '!define APP_VERSION "1.3.0"\n!define APP_FILE_VERSION "1.3.0.0"\n')
+        for tag in ('v1.2.0', '1.3.0', 'v1.3.0-beta', 'v1.3.0/asset'):
+            with self.subTest(tag=tag), self.assertRaises(ValueError):
+                build.read_version(self.source, tag)
+        self.version_file(assembly='1.2.0.0')
+        with self.assertRaisesRegex(ValueError, 'versions must match'):
+            build.read_version(self.source)
+        for version in ('01.3.0', '1.3', '1.3.0-beta', '65535.0.0'):
+            with self.subTest(version=version), self.assertRaises(ValueError):
+                self.version_file(version)
+                build.read_version(self.source)
+
+    def test_release_checksums_require_updater_assets_and_detect_modified_bytes(self):
+        release = self.root / 'release'
+        release.mkdir()
+        for name in build.RELEASE_ASSETS:
+            (release / name).write_bytes(('artifact:' + name).encode('ascii'))
+        manifest = build.write_release_checksums(release)
+        self.assertIn('  CheckpointCompanion-Setup.exe\n', manifest)
+        self.assertEqual(build.verify_release_assets(release), 4)
+        (release / 'CheckpointCompanion-Setup.exe').write_bytes(b'tampered')
+        with self.assertRaisesRegex(ValueError, 'changed release artifact'):
+            build.verify_release_assets(release)
+
+    def test_release_checksums_reject_duplicates_missing_files_and_unexpected_names(self):
+        release = self.root / 'release'
+        release.mkdir()
+        for name in build.RELEASE_ASSETS:
+            (release / name).write_bytes(b'payload')
+        manifest = build.write_release_checksums(release)
+        checksum = release / 'SHA256SUMS.txt'
+        checksum.write_text(manifest + manifest.splitlines()[0] + '\n', encoding='ascii')
+        with self.assertRaisesRegex(ValueError, 'duplicate'):
+            build.verify_release_assets(release)
+        checksum.write_text(manifest.replace('CheckpointCompanion-Setup.exe', '../Setup.exe'), encoding='ascii')
+        with self.assertRaises(ValueError):
+            build.verify_release_assets(release)
+        checksum.write_text(manifest, encoding='ascii')
+        (release / 'CheckpointCompanion-Setup.exe').unlink()
+        with self.assertRaises(ValueError):
+            build.verify_release_assets(release)
+        with self.assertRaises(FileNotFoundError):
+            build.write_release_checksums(release)
+
+    def test_installation_manifest_describes_only_owned_payload_for_update_rollback(self):
+        self.write('payload/CheckpointCompanion.exe', 'app')
+        self.write('payload/assets/tracker/index.html', 'dashboard')
+        self.write('payload/routes/example.json', '{}')
+        payload = self.root / 'payload'
+        manifest = build.write_installation_manifest(payload, '1.3.0')
+        expected = ['CheckpointCompanion.exe', 'assets/tracker/index.html', 'routes/example.json']
+        self.assertEqual(manifest, {'format': 'checkpoint.installation/1', 'version': '1.3.0', 'files': expected})
+        self.assertEqual(json.loads((payload / 'installation.json').read_text(encoding='utf-8')), manifest)
+        self.assertEqual(build.write_installation_manifest(payload, '1.3.0'), manifest,
+                         'Rebuilding the manifest must not include its previous copy')
 
 
 if __name__ == "__main__":

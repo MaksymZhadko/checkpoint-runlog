@@ -9,6 +9,8 @@ namespace CheckpointDesktop {
         public string SteamId = "", SteamRoot = "", Selected = "412020", Corner = "Top right";
         public bool Detect = true, Overlay = true, OverlayWhileIdle = false;
         public bool OpportunityAlerts = true, ShowAchievementSpoilers = false;
+        public bool CheckForUpdates = true, DownloadUpdates = true, InstallUpdatesOnExit = true;
+        public string UpdateCheckedUtc = "", UpdateRetryUtc = "";
         public int Monitor = 0;
         public bool? DetectSteamAccount;
         public Dictionary<string, GamePrefs> Games = new Dictionary<string, GamePrefs>();

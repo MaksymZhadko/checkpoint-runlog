@@ -1,8 +1,10 @@
 """Compile Checkpoint Companion against Microsoft .NET Framework 4.8, then package it."""
 import argparse
 import hashlib
+import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import zipfile
@@ -13,11 +15,77 @@ ASSEMBLIES = [
     "System.Web.Extensions", "System.Xml", "System.Security", "System.Net.Http",
     "System.IO.Compression", "System.IO.Compression.FileSystem", "System.Management",
 ]
-BUILD_INPUTS = ["build.py", "test_build.py", "test-native.ps1", "installer.nsi", "checkpoint.ico",
+BUILD_INPUTS = ["build.py", "test_build.py", "test-native.ps1", "test-update-install.ps1", "installer.nsi", "checkpoint.ico",
                 "Checkpoint.manifest", "CheckpointCompanion.exe.config", "BUILD.md"]
 ROOT_INPUTS = ["README.md", "ROUTES.md", "VERIFICATION.md", "CheckpointCompanion.sln",
                "Publish-GitHub.ps1", ".gitignore", "package.json"]
 IGNORED_DIRECTORIES = {".git", "node_modules", "__pycache__", "bin", "obj"}
+RELEASE_ASSETS = ("CheckpointCompanion-Setup.exe", "Checkpoint-Companion-Setup.zip",
+                  "CheckpointCompanion-Portable.zip", "CheckpointCompanion-Source.zip")
+
+
+def read_version(source, tag=None):
+    """Use one canonical numeric version for assemblies, installer and release tag."""
+    contents = (source / "AssemblyInfo.cs").read_text(encoding="utf-8")
+    values = {}
+    for name in ("AssemblyVersion", "AssemblyFileVersion", "AssemblyInformationalVersion"):
+        matches = re.findall(r'\[assembly:\s*' + name + r'\("([^"\r\n]+)"\)\s*\]', contents)
+        if len(matches) != 1:
+            raise ValueError("AssemblyInfo.cs must declare exactly one " + name)
+        values[name] = matches[0]
+    version = values["AssemblyInformationalVersion"]
+    if not re.fullmatch(r'(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)', version):
+        raise ValueError("The release version must be a canonical numeric major.minor.patch")
+    if any(int(component) > 65534 for component in version.split('.')):
+        raise ValueError("Version components must fit the .NET assembly version")
+    if any(values[name] != version + '.0' for name in ("AssemblyVersion", "AssemblyFileVersion")):
+        raise ValueError("Assembly, file and informational versions must match")
+    if tag is not None and tag != 'v' + version:
+        raise ValueError("Release tag must equal v" + version + "; received " + tag)
+    return version
+
+
+def write_installer_version(stage, version):
+    (stage / "version.nsh").write_text(
+        '!define APP_VERSION "' + version + '"\n!define APP_FILE_VERSION "' + version + '.0"\n',
+        encoding="ascii")
+
+
+def write_installation_manifest(payload, version):
+    """Record owned payload files so the update worker can back up only app files."""
+    files = sorted(path.relative_to(payload).as_posix() for path in payload.rglob('*')
+                   if path.is_file() and path.relative_to(payload).as_posix() != 'installation.json')
+    manifest = {"format": "checkpoint.installation/1", "version": version, "files": files}
+    (payload / 'installation.json').write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8')
+    return manifest
+
+
+def write_release_checksums(release):
+    for name in RELEASE_ASSETS:
+        path = release / name
+        if not path.is_file() or not path.stat().st_size:
+            raise FileNotFoundError("Missing or empty release artifact: " + name)
+    manifest = ''.join(sha(release / name) + '  ' + name + '\n' for name in RELEASE_ASSETS)
+    (release / "SHA256SUMS.txt").write_text(manifest, encoding="ascii")
+    return manifest
+
+
+def verify_release_assets(release):
+    """Fail before upload if required updater assets are missing, stale or modified."""
+    rows = (release / "SHA256SUMS.txt").read_text(encoding="ascii").splitlines()
+    expected = {}
+    for row in rows:
+        match = re.fullmatch(r'([a-fA-F0-9]{64})  ([a-zA-Z0-9._-]+)', row)
+        if not match or match[2] in expected:
+            raise ValueError("Invalid or duplicate release checksum entry")
+        expected[match[2]] = match[1].lower()
+    if set(expected) != set(RELEASE_ASSETS):
+        raise ValueError("Release checksum manifest does not match the required artifacts")
+    for name in RELEASE_ASSETS:
+        path = release / name
+        if not path.is_file() or not path.stat().st_size or sha(path) != expected[name]:
+            raise ValueError("Missing, empty or changed release artifact: " + name)
+    return len(expected)
 
 
 def zipped(destination, entries):
@@ -106,12 +174,22 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--source", type=Path, default=HERE.parent / "companion-src")
     parser.add_argument("--source-only", action="store_true", help="Package the editable source without compiling Windows binaries")
+    parser.add_argument("--check-version", action="store_true", help="Validate and print the version without building")
+    parser.add_argument("--verify-release", action="store_true", help="Verify all release assets against SHA256SUMS.txt without building")
+    parser.add_argument("--tag", help="Require an exact vmajor.minor.patch release tag")
     parser.add_argument("--csc", type=Path, help="Path to Roslyn csc.exe")
     parser.add_argument("--references", type=Path, help="Path to .NET Framework v4.8 reference assemblies")
     parser.add_argument("--mono", type=Path, help="Path to mono when building outside Windows")
     parser.add_argument("--makensis", type=Path)
     args = parser.parse_args()
     source = args.source.resolve()
+    version = read_version(source, args.tag)
+    if args.check_version:
+        print(version)
+        return
+    if args.verify_release:
+        print(str(verify_release_assets(HERE / "release")) + " release assets verified for " + version)
+        return
     sources = sorted(source.glob("*.cs"))
     if not sources:
         raise SystemExit("No C# source files found.")
@@ -129,6 +207,7 @@ def main():
         shutil.rmtree(payload)
     payload.mkdir(parents=True)
     release.mkdir(exist_ok=True)
+    write_installer_version(stage, version)
     exe = payload / "CheckpointCompanion.exe"
     compiler = ([str(args.mono.resolve())] if args.mono else []) + [str(args.csc.resolve())]
     compiler += ["/nologo", "/noconfig", "/nostdlib+", "/langversion:7.3", "/target:winexe",
@@ -144,6 +223,7 @@ def main():
         path = payload / item.relative_to(source)
         path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(item, path)
+    write_installation_manifest(payload, version)
     nsis_file_actions(payload, stage)
     subprocess.run([str(args.makensis.resolve()), "-V2" if os.name != "nt" else "/V2", "installer.nsi"], cwd=HERE, check=True)
     portable = release / "CheckpointCompanion-Portable.zip"
@@ -152,9 +232,8 @@ def main():
     setup = release / "CheckpointCompanion-Setup.exe"
     setup_zip = release / "Checkpoint-Companion-Setup.zip"
     zipped(setup_zip, [(setup.name, setup), ("START-HERE.txt", payload / "START-HERE.txt")])
-    files = [setup, setup_zip, portable, code]
-    hashes = "\n".join(sha(p) + "  " + p.name for p in files) + "\n"
-    (release / "SHA256SUMS.txt").write_text(hashes, encoding="ascii")
+    hashes = write_release_checksums(release)
+    verify_release_assets(release)
     print(hashes, end="")
 
 

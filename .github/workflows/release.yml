@@ -1,0 +1,93 @@
+name: Draft Windows release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checkpoint-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Build and draft updater release
+    runs-on: windows-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Check out tagged source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
+      - name: Require tag and assembly versions to agree
+        shell: pwsh
+        run: python companion-build/build.py --check-version --tag "$env:GITHUB_REF_NAME"
+      - name: Verify browser behavior and packaging
+        shell: pwsh
+        run: |
+          node qa/run.cjs
+          if ($LASTEXITCODE -ne 0) { throw 'Browser verification failed.' }
+          python -m unittest discover -s companion-build -p 'test_*.py' -v
+          if ($LASTEXITCODE -ne 0) { throw 'Packaging verification failed.' }
+      - name: Verify Windows build and updater logic
+        shell: pwsh
+        run: |
+          msbuild CheckpointCompanion.sln /m /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal
+          if ($LASTEXITCODE -ne 0) { throw 'Windows compilation failed.' }
+          ./companion-build/test-native.ps1
+      - name: Install NSIS packaging tool
+        shell: pwsh
+        run: |
+          choco upgrade nsis --version=3.11 --allow-downgrade --yes --no-progress
+          if ($LASTEXITCODE -notin @(0, 1641, 3010)) { throw 'NSIS installation failed.' }
+      - name: Build installer and updater assets
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $compiler = & $vswhere -latest -products * -find 'MSBuild\Current\Bin\Roslyn\csc.exe' | Select-Object -First 1
+          $references = "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8"
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          python companion-build/build.py --tag "$env:GITHUB_REF_NAME" --csc "$compiler" --references "$references" --makensis "$nsis"
+          if ($LASTEXITCODE -ne 0) { throw 'Windows packaging failed.' }
+          python companion-build/build.py --verify-release --tag "$env:GITHUB_REF_NAME"
+          if ($LASTEXITCODE -ne 0) { throw 'Release integrity verification failed.' }
+      - name: Verify actual installer upgrade and rollback
+        shell: pwsh
+        run: ./companion-build/test-update-install.ps1
+      - name: Upload a draft release for review
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $assets = @(
+            'companion-build/release/CheckpointCompanion-Setup.exe',
+            'companion-build/release/Checkpoint-Companion-Setup.zip',
+            'companion-build/release/CheckpointCompanion-Portable.zip',
+            'companion-build/release/CheckpointCompanion-Source.zip',
+            'companion-build/release/SHA256SUMS.txt'
+          )
+          $notes = Join-Path $env:RUNNER_TEMP 'checkpoint-release-notes.md'
+          @'
+          Windows installer, portable application, and complete editable source.
+
+          The installer and SHA256SUMS.txt are the required automatic-update assets. Review installation, upgrade, saved progress, and a live game session before publishing this draft. Published stable releases are available to the app without a GitHub login.
+          '@ | Set-Content -LiteralPath $notes -Encoding utf8
+          # Create only: fail if this tag already has a release, preserving existing assets.
+          gh release create "$env:GITHUB_REF_NAME" @assets --repo "$env:GITHUB_REPOSITORY" --verify-tag --draft --title "Checkpoint Companion $env:GITHUB_REF_NAME" --notes-file "$notes"
+          if ($LASTEXITCODE -ne 0) { throw 'Draft release upload failed. Existing releases were not replaced.' }

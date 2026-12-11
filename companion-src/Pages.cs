@@ -50,7 +50,7 @@ namespace CheckpointDesktop {
                 b.Click+=(s,e)=>Go(index);nav.Add(b);navBox.Controls.Add(b);
             }
             int navY=4;
-            string[] groups={"PLAY","PLAN","TOOLS"};int[][] items={new[]{0,6,2},new[]{1},new[]{3,4,5}};
+            string[] groups={"PLAY","PLAN","TOOLS"};int[][] items={new[]{0,6,2},new[]{1},new[]{3,4,5,7}};
             for(int group=0;group<groups.Length;group++){
                 var label=Note();label.Text=groups[group];label.Font=Palette.Body(8,FontStyle.Bold);label.SetBounds(13,navY,155,25);navBox.Controls.Add(label);navY+=29;
                 foreach(int index in items[group]){nav[index].Top=navY;navY+=45;}navY+=8;
@@ -145,6 +145,7 @@ namespace CheckpointDesktop {
             Action(hr,"Open report",(s,e)=>ShowReport());Action(hr,"Open reports folder",(s,e)=>OpenFolder(Disk.Reports));Action(hr,"Refresh",(s,e)=>ReloadHistory());hpage.Place(reports);
             history.DoubleClick+=(s,e)=>ShowReport();
             BuildOpportunityPage();
+            BuildUpdatePage();
             syncStatus.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);achSummary.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);hotkeys.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);
             foreach(TabPage page in tabs.TabPages)LayoutPage(page);
         }

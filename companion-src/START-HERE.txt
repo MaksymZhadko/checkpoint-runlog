@@ -7,6 +7,12 @@ Getting started
 2. Open the companion before launching a Steam game. The dashboard shows the selected game. To choose a different game yourself, clear Detect the running Steam game. Use Rescan Steam after installing a game. An extra library folder can be set under Steam & timing.
 3. Use the Dashboard for Start, Pause, Split and Finish. Select Local dashboard in the sidebar to open your games, campaign progress, achievement guides, challenge rules and history in a browser on this PC. The companion needs to stay open while it serves this dashboard.
 
+Automatic updates (version 1.3 and later)
+
+Tools > Updates checks published stable Checkpoint Runlog releases on GitHub. No GitHub login or token is needed. The installed app checks when due at startup and about every six hours while open, downloads and verifies a newer installer, then installs when you close Checkpoint after your run and tracked game have stopped. Check now and Restart to update are available on that page. Automatic checks, downloads, and installation on close can each be switched off.
+
+The updater backs up application files before replacement and attempts to restore them if installation fails. Preferences and run reports remain in your local application-data profile. Windows shutdown, logoff, a canceled close, and an active run do not start installation. Draft releases, prereleases, and ordinary repository commits are not app updates. Existing 1.2 users need to install an updater-enabled release once; portable copies need the full installer to enable automatic installation.
+
 Steam achievements
 
 Checkpoint can follow the Steam account signed in on this PC, including when Steam opens after Checkpoint. Use signed-in Steam account is in Steam & timing. Turn it off and apply settings to use an explicit account. Under Steam & timing you can enter a 17-digit SteamID64 and press Apply settings. Check the Achievements tab to see the result and last available lock states. The Steam catalog loads independently of the personal account. Metro Exodus, Metro Exodus Enhanced Edition, Hollow Knight and Celeste include complete bundled achievement catalogs and artwork. A supported online Steam title can load its catalog when selected. The Achievements page lets you search names and descriptions and filter by Unlocked, Locked or Unknown. Unknown means no confirmed personal result for that entry. With a visible Steam profile the companion can refresh personal unlocks. The optional Web API key stays in memory. Export catalog saves a JSON snapshot for the hosted web dashboard.

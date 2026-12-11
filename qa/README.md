@@ -39,22 +39,28 @@ On Windows with Visual Studio Build Tools and the .NET Framework 4.8 developer p
 powershell -File companion-build/test-native.ps1
 ```
 
-The script compiles `NativeCoreTests.cs` and `NativeOpportunityTests.cs` with the production core code, then runs their shared entry point. The isolated suite contains **19 library/parsing and duration checks plus 31 opportunity checks: 50 expected checks**. The opportunity cases cover category classification, known versus unknown Steam state, chapter/area matching, signals from another game, stale and future signals, manual context, prerequisites, mode/difficulty restrictions, unobserved run history, cumulative goals, spoilers and API aliases. It creates no window and does not access a user's progress profile. See `companion-build/BUILD.md` for the compiler and reference-assembly requirements.
+The script compiles `NativeCoreTests.cs`, `NativeOpportunityTests.cs`, `NativeUpdateTests.cs`, and `NativeUpdateInstallTests.cs` with the production core code, then runs their shared entry point. It creates no window and does not access a user's progress profile. Updater network tests use a fake HTTP transport; filesystem tests write only under unique temporary directories. See `companion-build/BUILD.md` for compiler and reference-assembly requirements.
 
-The 50-check native total describes the configured suite. Check the pull request's Windows job for the observed execution result and commit; a configured test count alone does not establish a passing result.
+The existing 19 library/parsing and duration checks and 31 opportunity checks cover Steam state, chapter/area matching, stale and mismatched signals, manual context, prerequisites, run conditions, cumulative goals and spoilers. The updater suites cover stable versions, legacy releases, missing or ambiguous assets, official download URLs and redirects, server retry timing, bounded downloads, cancellation, SHA-256 failures, staging paths, manifests, pending-release reconciliation, backups and selective rollback. A symlink check explicitly reports a skip if the runner cannot create unprivileged links. The runner prints its actual assertion total; check the pull request's Windows job for the result and commit.
+
+### Actual installer and worker smoke test
+
+After building the full Windows release, run `pwsh -File companion-build/test-update-install.ps1` **only on disposable Windows with PowerShell 7**. The script refuses existing Checkpoint data, registration, shortcuts, or running app/update mutexes. It uses the actual updater worker and NSIS installer with a compiled prior-version fixture, then checks 13 behaviors: waiting for the parent, installing into a path with spaces, exact new executable/version, backup, preserved reports/preferences/unowned files, pending cleanup, and recovery after a verified invalid installer fails to launch. It removes only its own fixture state.
+
+This exercises real installation and the worker's launch-failure recovery. The temporary-file core cases exercise restoration after partial replacement and cleanup of newly introduced files. These tests do not establish that the complete WinForms UI, a live game, or OBS capture was exercised.
 
 `NativeLibraryTests.cs` is the broader WinForms integration suite. It must run with a fresh temporary local application-data profile and a graphical environment. Its safety guard rejects an existing or normal user profile. It covers installed/owned library separation, local feeds, progress persistence, account behavior and clearing a previous game's splits when switching games. The automated core suite does not claim to execute this UI suite.
 
 ## Packaging checks
 
-Run `python companion-build/test_build.py` to check source-package contents, exclusions, archive integrity and installer file-list generation. Run `python companion-build/build.py --source-only` to generate `companion-build/release/CheckpointCompanion-Source.zip` and its `.sha256` file without a Windows compiler.
+Run `python companion-build/test_build.py` for eight checks covering source-package contents and exclusions, archive integrity, installer manifests, version/tag consistency, and complete release checksums. Run `python companion-build/build.py --source-only` to generate `companion-build/release/CheckpointCompanion-Source.zip` and its `.sha256` file without a Windows compiler.
 
 The source archive deliberately omits `docs/downloads/`; use a tagged release for prebuilt binaries. Extracted source should still pass the browser suites and contain the native build/test entry points.
 
 ## CI and release validation
 
-The repository workflow runs browser and packaging tests, builds the Windows solution in Debug and Release, and executes the native core suite. It does not publish the website, create a release or replace installer downloads.
+The verification workflow runs browser and packaging tests, builds Windows Debug and Release, executes the native core suite, builds and verifies the NSIS installer, and exercises the actual installer/worker smoke test. It uploads the reviewed build as an Actions artifact with 14-day retention. It does not publish the website or a stable release.
 
-The organized menu and context-based achievement changes remain on the **review branch**. The downloadable installer is still **1.2.0**; no new installer or live website deployment accompanies these source changes. A workflow's configuration is not evidence that the current revision has passed it.
+The separate tag workflow validates the version, tests and builds the installer, performs the smoke test, then prepares a **draft GitHub release**. The updater sees it only after a maintainer publishes it as a stable release. The review branch targets **1.3.0**; the published installer is still **1.2.0**. A workflow's configuration is not evidence that the current revision has passed it.
 
 Before distributing a rebuilt installer, follow the build instructions, verify the generated checksums, and exercise installation, a game run, the overlay and an actual OBS capture on Windows. Record observed results separately from the historical release notes.
