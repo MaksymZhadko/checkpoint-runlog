@@ -1,0 +1,1379 @@
+{
+  "version": 1,
+  "notice": "Editable personal challenge templates. These are not official speedrun.com categories or proof of leaderboard eligibility. Each game preset defines its completion scope and preserves a final manual review. Achievement IDs refer to the bundled Steam catalogs; old unlocks do not prove a repeated task.",
+  "presets": [
+    {
+      "id": "hardest-100",
+      "title": "Highest difficulty + 100% checklist",
+      "appIds": [
+        "*"
+      ],
+      "description": "Personal challenge. Before starting, write the exact difficulty, start/finish conditions, and 100% checklist here. State whether DLC, optional bosses, collectibles, and achievements count. Completing the timer does not prove game completion. Confirm full-run restrictions after finishing.",
+      "definition": {
+        "id": "hardest-100",
+        "title": "Highest difficulty + 100% checklist",
+        "rules": "Personal challenge. Before starting, write the exact difficulty, start/finish conditions, and 100% checklist here. State whether DLC, optional bosses, collectibles, and achievements count. Completing the timer does not prove game completion. Confirm full-run restrictions after finishing.",
+        "level": "High difficulty",
+        "presetId": "hardest-100",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer run using the agreed finish condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "difficulty",
+            "label": "Confirm the chosen highest difficulty or hardest content was used for the entire attempt.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "completion",
+            "label": "Confirm every item in the chosen 100% checklist is complete; review DLC and optional-content scope.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "no-death",
+      "title": "No-death completion",
+      "appIds": [
+        "*"
+      ],
+      "description": "Personal challenge. Choose your start/finish point and define whether resets, checkpoints, and revives count as deaths. Log each death while playing. A quiet event log does not prove zero deaths; confirm the full attempt after finishing.",
+      "definition": {
+        "id": "no-death",
+        "title": "No-death completion",
+        "rules": "Personal challenge. Choose your start/finish point and define whether resets, checkpoints, and revives count as deaths. Log each death while playing. A quiet event log does not prove zero deaths; confirm the full attempt after finishing.",
+        "level": "Survival",
+        "presetId": "no-death",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer run using the agreed finish condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "deaths",
+            "label": "Finish with no deaths; confirm the full attempt after finishing.",
+            "kind": "deaths",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "timed-practice",
+      "title": "Timed practice challenge",
+      "appIds": [
+        "*"
+      ],
+      "description": "Personal practice template. The default limit is 60 minutes: change it to your goal before starting. Set your start, finish, and any required checkpoints. Continuous real time includes manual timer pauses.",
+      "definition": {
+        "id": "timed-practice",
+        "title": "Timed practice challenge",
+        "rules": "Personal practice template. The default limit is 60 minutes: change it to your goal before starting. Set your start, finish, and any required checkpoints. Continuous real time includes manual timer pauses.",
+        "level": "Timed practice",
+        "presetId": "timed-practice",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer run using the agreed finish condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "time",
+            "label": "Finish within the selected real-time limit.",
+            "kind": "time",
+            "target": "",
+            "limit": 3600000,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exodus-hard-completion",
+      "title": "Metro Exodus — Ranger Hardcore + campaign collectibles",
+      "appIds": [
+        "412020",
+        "1449560"
+      ],
+      "description": "Complete the base campaign on Ranger Hardcore with all 70 diaries, 21 postcards, and suit upgrades. DLC and New Game+ goals have separate scope.",
+      "sources": [
+        {
+          "appId": "412020",
+          "url": "https://steamcommunity.com/stats/412020/achievements",
+          "achievementIds": [
+            "hardcore",
+            "librarian",
+            "old_world_pictures",
+            "full_armor_set"
+          ]
+        },
+        {
+          "appId": "1449560",
+          "url": "https://steamcommunity.com/stats/1449560/achievements",
+          "achievementIds": [
+            "hardcore",
+            "librarian",
+            "old_world_pictures",
+            "full_armor_set"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "exodus-hard-completion",
+        "title": "Metro Exodus — Ranger Hardcore + campaign collectibles",
+        "rules": "Personal base-campaign challenge: start a new campaign on Ranger Hardcore and start the timer when you first take control. Keep Ranger Hardcore for the whole attempt. Collect all 70 diary pages, all 21 postcards, and every suit upgrade on the run save. Finish the timer after reaching either campaign ending and confirming the collection checklist. This is 100% of the listed campaign collectibles, not all Steam achievements: alternative endings, New Game+, Iron Mode, grind goals, The Two Colonels, and Sam's Story are excluded. Use the preset for your selected original or Enhanced edition. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "Ranger Hardcore",
+        "presetId": "exodus-hard-completion",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "hardcore",
+            "label": "Hardcore: finish the campaign on Ranger Hardcore.",
+            "kind": "achievement",
+            "target": "hardcore",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diaries",
+            "label": "Librarian: collect all 70 campaign diary pages.",
+            "kind": "achievement",
+            "target": "librarian",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "postcards",
+            "label": "Old world pictures: collect all 21 campaign postcards.",
+            "kind": "achievement",
+            "target": "old_world_pictures",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "suit",
+            "label": "Dressed for Success: find every suit upgrade.",
+            "kind": "achievement",
+            "target": "full_armor_set",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "difficulty-review",
+            "label": "Confirm Ranger Hardcore stayed enabled throughout the attempt.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "collectible-review",
+            "label": "Confirm all listed collectibles were obtained on this run save, with either campaign ending reached.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exodus-two-colonels",
+      "title": "The Two Colonels — no medkits + all 9 diaries",
+      "appIds": [
+        "412020",
+        "1449560"
+      ],
+      "description": "Finish The Two Colonels on Normal or higher without medkits and collect all 9 diaries. Requires the DLC; base-campaign collections are excluded.",
+      "sources": [
+        {
+          "appId": "412020",
+          "url": "https://steamcommunity.com/stats/412020/achievements",
+          "achievementIds": [
+            "dlc_01_real_colonel",
+            "dlc_01_the_whole_picture",
+            "dlc_01_just_scratch"
+          ]
+        },
+        {
+          "appId": "1449560",
+          "url": "https://steamcommunity.com/stats/1449560/achievements",
+          "achievementIds": [
+            "dlc_01_real_colonel",
+            "dlc_01_the_whole_picture",
+            "dlc_01_just_scratch"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "exodus-two-colonels",
+        "title": "The Two Colonels — no medkits + all 9 diaries",
+        "rules": "Personal DLC challenge: select The Two Colonels and Normal or a higher difficulty before starting. Start the timer at first player control in the chapter. Collect all 9 diary pages, use no medkits at any point, and finish after completing the chapter. Difficulty must remain Normal or higher throughout. This is the chapter's complete diary collection plus a no-medkit restriction, not every combat achievement and not the base campaign. DLC access is required; use manual finish for this chapter. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "Normal or higher · no medkits",
+        "presetId": "exodus-two-colonels",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "chapter",
+            "label": "Real Colonel: complete The Two Colonels.",
+            "kind": "achievement",
+            "target": "dlc_01_real_colonel",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diaries",
+            "label": "The whole picture: collect all 9 chapter diary pages.",
+            "kind": "achievement",
+            "target": "dlc_01_the_whole_picture",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "medkits",
+            "label": "It's just a scratch: finish on Normal or higher without medkits.",
+            "kind": "achievement",
+            "target": "dlc_01_just_scratch",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "full-run-review",
+            "label": "Confirm the full DLC attempt used Normal or higher and no medkits; all 9 diaries belong to this run.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "exodus-sams-story",
+      "title": "Sam's Story — complete chapter checklist",
+      "appIds": [
+        "412020",
+        "1449560"
+      ],
+      "description": "Finish the DLC, survive Batwing encounters, complete the Captain tasks, and collect all stashes, melodies, and weapon upgrades.",
+      "sources": [
+        {
+          "appId": "412020",
+          "url": "https://steamcommunity.com/stats/412020/achievements",
+          "achievementIds": [
+            "dlc_02_the_last_hero",
+            "dlc_02_a_man_of_principle",
+            "dlc_02_trapper",
+            "dlc_02_cinephile",
+            "dlc_02_great_owl",
+            "dlc_02_music_lover",
+            "dlc_02_lord_of_war",
+            "dlc_02_untouchable"
+          ]
+        },
+        {
+          "appId": "1449560",
+          "url": "https://steamcommunity.com/stats/1449560/achievements",
+          "achievementIds": [
+            "dlc_02_the_last_hero",
+            "dlc_02_a_man_of_principle",
+            "dlc_02_trapper",
+            "dlc_02_cinephile",
+            "dlc_02_great_owl",
+            "dlc_02_music_lover",
+            "dlc_02_lord_of_war",
+            "dlc_02_untouchable"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "exodus-sams-story",
+        "title": "Sam's Story — complete chapter checklist",
+        "rules": "Personal DLC completion challenge: begin Sam's Story on Normal or higher and start at first player control. Complete all eight chapter achievement tasks listed below in this one attempt: chapter completion, full Captain trust, five traps, documentary screening, every Night Hunter stash, every harmonica melody, all Sammy/Stallion upgrades, and no deaths during Batwing encounters. Finish after the chapter ending and final checklist review. The death restriction covers Batwing encounters only, so do not add a global zero-death rule unless you want that extra restriction. Base-campaign and Two Colonels objectives are excluded. DLC access is required; finish this chapter manually. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "Normal or higher · Batwing survival",
+        "presetId": "exodus-sams-story",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "chapter",
+            "label": "The Last Hero: complete Sam's Story.",
+            "kind": "achievement",
+            "target": "dlc_02_the_last_hero",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "trust",
+            "label": "A Man of Principle: finish with the Captain's full trust.",
+            "kind": "achievement",
+            "target": "dlc_02_a_man_of_principle",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "traps",
+            "label": "Trapper: place all 5 traps requested by the Captain.",
+            "kind": "achievement",
+            "target": "dlc_02_trapper",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "screening",
+            "label": "Cinephile: arrange the documentary screening.",
+            "kind": "achievement",
+            "target": "dlc_02_cinephile",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "stashes",
+            "label": "Great Owl: find every Night Hunter secret stash.",
+            "kind": "achievement",
+            "target": "dlc_02_great_owl",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "melodies",
+            "label": "Music Lover: collect every harmonica melody.",
+            "kind": "achievement",
+            "target": "dlc_02_music_lover",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "upgrades",
+            "label": "Lord of War: collect all Sammy rifle and Stallion pistol upgrades.",
+            "kind": "achievement",
+            "target": "dlc_02_lord_of_war",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "batwing",
+            "label": "Untouchable: finish on Normal or higher with no Batwing-encounter deaths.",
+            "kind": "achievement",
+            "target": "dlc_02_untouchable",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "full-run-review",
+            "label": "Confirm Normal or higher throughout, all listed tasks on this run, and no deaths in any Batwing encounter.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "metro2033-hard-completion",
+      "title": "Metro 2033 Redux — Survival + all 51 diaries",
+      "appIds": [
+        "286690"
+      ],
+      "description": "Play a Survival campaign at your build's highest Ranger difficulty. Check D01–D51 in order and finish with the complete Blogger diary collection.",
+      "sources": [
+        {
+          "appId": "286690",
+          "url": "https://steamcommunity.com/stats/286690/achievements",
+          "achievementIds": [
+            "2033_survival",
+            "2033_published_33"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "metro2033-hard-completion",
+        "title": "Metro 2033 Redux — Survival + all 51 diaries",
+        "rules": "Personal diary-completion challenge: choose Survival and the highest Ranger difficulty available in your build. Start a new campaign and start timing at first player control. Follow the bundled diary checklist D01–D51, recording each code when collected, then finish after either campaign ending. In the browser, these codes become the named split route; on desktop, route-flag confirmations provide challenge evidence. Confirm the complete diary list and difficulty for this run. This is 100% of the 51 diary pages, not every achievement: the separate Spartan playthrough, opposite ending, and conflicting kill/no-kill tasks are excluded. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "Survival · highest Ranger difficulty",
+        "presetId": "metro2033-hard-completion",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "survival",
+            "label": "Survivor 2033: complete the campaign in Survival mode.",
+            "kind": "achievement",
+            "target": "2033_survival",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "blogger",
+            "label": "Blogger: complete the full collection of 51 diary pages.",
+            "kind": "achievement",
+            "target": "2033_published_33",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D01",
+            "label": "D01 · Diary 1 · Tower · Prologue",
+            "kind": "checkpoint",
+            "target": "D01",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D02",
+            "label": "D02 · Diary 1 · Hunter",
+            "kind": "checkpoint",
+            "target": "D02",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D03",
+            "label": "D03 · Diary 1 · Exhibition",
+            "kind": "checkpoint",
+            "target": "D03",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D04",
+            "label": "D04 · Diary 2 · Exhibition",
+            "kind": "checkpoint",
+            "target": "D04",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D05",
+            "label": "D05 · Diary 1 · Riga",
+            "kind": "checkpoint",
+            "target": "D05",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D06",
+            "label": "D06 · Diary 2 · Riga",
+            "kind": "checkpoint",
+            "target": "D06",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D07",
+            "label": "D07 · Diary 3 · Riga",
+            "kind": "checkpoint",
+            "target": "D07",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D08",
+            "label": "D08 · Diary 1 · Lost Tunnel",
+            "kind": "checkpoint",
+            "target": "D08",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D09",
+            "label": "D09 · Diary 2 · Lost Tunnel",
+            "kind": "checkpoint",
+            "target": "D09",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D10",
+            "label": "D10 · Diary 1 · Market",
+            "kind": "checkpoint",
+            "target": "D10",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D11",
+            "label": "D11 · Diary 2 · Market",
+            "kind": "checkpoint",
+            "target": "D11",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D12",
+            "label": "D12 · Diary 1 · Dead City",
+            "kind": "checkpoint",
+            "target": "D12",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D13",
+            "label": "D13 · Diary 2 · Dead City",
+            "kind": "checkpoint",
+            "target": "D13",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D14",
+            "label": "D14 · Diary 3 · Dead City",
+            "kind": "checkpoint",
+            "target": "D14",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D15",
+            "label": "D15 · Diary 1 · Dry",
+            "kind": "checkpoint",
+            "target": "D15",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D16",
+            "label": "D16 · Diary 2 · Dry",
+            "kind": "checkpoint",
+            "target": "D16",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D17",
+            "label": "D17 · Diary 1 · Ghosts",
+            "kind": "checkpoint",
+            "target": "D17",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D18",
+            "label": "D18 · Diary 2 · Ghosts",
+            "kind": "checkpoint",
+            "target": "D18",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D19",
+            "label": "D19 · Diary 3 · Ghosts",
+            "kind": "checkpoint",
+            "target": "D19",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D20",
+            "label": "D20 · Diary 1 · Cursed",
+            "kind": "checkpoint",
+            "target": "D20",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D21",
+            "label": "D21 · Diary 1 · Armory",
+            "kind": "checkpoint",
+            "target": "D21",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D22",
+            "label": "D22 · Diary 2 · Armory",
+            "kind": "checkpoint",
+            "target": "D22",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D23",
+            "label": "D23 · Diary 1 · Front Line",
+            "kind": "checkpoint",
+            "target": "D23",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D24",
+            "label": "D24 · Diary 1 · Trolley Combat",
+            "kind": "checkpoint",
+            "target": "D24",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D25",
+            "label": "D25 · Diary 1 · Depot",
+            "kind": "checkpoint",
+            "target": "D25",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D26",
+            "label": "D26 · Diary 1 · Defense",
+            "kind": "checkpoint",
+            "target": "D26",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D27",
+            "label": "D27 · Diary 2 · Defense",
+            "kind": "checkpoint",
+            "target": "D27",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D28",
+            "label": "D28 · Diary 3 · Defense",
+            "kind": "checkpoint",
+            "target": "D28",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D29",
+            "label": "D29 · Diary 4 · Defense",
+            "kind": "checkpoint",
+            "target": "D29",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D30",
+            "label": "D30 · Diary 1 · Outpost",
+            "kind": "checkpoint",
+            "target": "D30",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D31",
+            "label": "D31 · Diary 2 · Outpost",
+            "kind": "checkpoint",
+            "target": "D31",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D32",
+            "label": "D32 · Diary 1 · Black Station",
+            "kind": "checkpoint",
+            "target": "D32",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D33",
+            "label": "D33 · Diary 2 · Black Station",
+            "kind": "checkpoint",
+            "target": "D33",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D34",
+            "label": "D34 · Diary 1 · Polis",
+            "kind": "checkpoint",
+            "target": "D34",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D35",
+            "label": "D35 · Diary 2 · Polis",
+            "kind": "checkpoint",
+            "target": "D35",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D36",
+            "label": "D36 · Diary 1 · Alley",
+            "kind": "checkpoint",
+            "target": "D36",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D37",
+            "label": "D37 · Diary 2 · Alley",
+            "kind": "checkpoint",
+            "target": "D37",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D38",
+            "label": "D38 · Diary 1 · Depository",
+            "kind": "checkpoint",
+            "target": "D38",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D39",
+            "label": "D39 · Diary 1 · Archives",
+            "kind": "checkpoint",
+            "target": "D39",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D40",
+            "label": "D40 · Diary 1 · Church",
+            "kind": "checkpoint",
+            "target": "D40",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D41",
+            "label": "D41 · Diary 2 · Church",
+            "kind": "checkpoint",
+            "target": "D41",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D42",
+            "label": "D42 · Diary 1 · Dark Star",
+            "kind": "checkpoint",
+            "target": "D42",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D43",
+            "label": "D43 · Diary 1 · Cave",
+            "kind": "checkpoint",
+            "target": "D43",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D44",
+            "label": "D44 · Diary 2 · Cave",
+            "kind": "checkpoint",
+            "target": "D44",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D45",
+            "label": "D45 · Diary 3 · Cave",
+            "kind": "checkpoint",
+            "target": "D45",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D46",
+            "label": "D46 · Diary 1 · D6",
+            "kind": "checkpoint",
+            "target": "D46",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D47",
+            "label": "D47 · Diary 2 · D6",
+            "kind": "checkpoint",
+            "target": "D47",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D48",
+            "label": "D48 · Diary 3 · D6",
+            "kind": "checkpoint",
+            "target": "D48",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D49",
+            "label": "D49 · Diary 4 · D6",
+            "kind": "checkpoint",
+            "target": "D49",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D50",
+            "label": "D50 · Diary 1 · Tower · Finale",
+            "kind": "checkpoint",
+            "target": "D50",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "diary-D51",
+            "label": "D51 · Diary 2 · Tower · Finale",
+            "kind": "checkpoint",
+            "target": "D51",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "difficulty-review",
+            "label": "Confirm Survival mode and the highest Ranger difficulty offered by your build stayed selected throughout.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "scope-review",
+            "label": "Confirm all 51 diaries were checked on this campaign attempt, then complete either ending.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "celeste-completion",
+      "title": "Celeste — A-Sides + 175 berries",
+      "appIds": [
+        "504230"
+      ],
+      "description": "Clear A-Sides 1–8, collect 175 strawberries, all 8 A-Side hearts, and all 8 cassettes. B/C-Sides, Farewell and golden berries are outside this scope.",
+      "sources": [
+        {
+          "appId": "504230",
+          "url": "https://steamcommunity.com/stats/504230/achievements",
+          "achievementIds": [
+            "CH7",
+            "STRB3",
+            "HEART1",
+            "HEART2",
+            "HEART3",
+            "HEART4",
+            "HEART5",
+            "HEART6",
+            "HEART7",
+            "HEART8"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "celeste-completion",
+        "title": "Celeste — A-Sides + 175 berries",
+        "rules": "Personal A-Side completion challenge: start from a new save with Assist Mode off. Start timing at first player control in the Prologue. Clear A-Sides 1–8, gather all 175 base strawberries, the eight A-Side Crystal Hearts, and all eight chapter cassettes. Stop manually only when the entire list is complete; reaching the Summit alone is not the final condition. This scoped 100% checklist excludes B-Sides, C-Sides, Farewell, the moon berry, golden berries, PICO-8, and the 1UP task. The Core must be completed too. The separate advanced-clear and Farewell presets cover the additional hard content. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "A-Side collection completion",
+        "presetId": "celeste-completion",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "summit",
+            "label": "Celeste: clear the Summit A-Side.",
+            "kind": "achievement",
+            "target": "CH7",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "berries",
+            "label": "Impress Your Friends: collect the 175-strawberry set.",
+            "kind": "achievement",
+            "target": "STRB3",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "heart-1",
+            "label": "Collect the Chapter 1 A-Side Crystal Heart.",
+            "kind": "achievement",
+            "target": "HEART1",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "heart-2",
+            "label": "Collect the Chapter 2 A-Side Crystal Heart.",
+            "kind": "achievement",
+            "target": "HEART2",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "heart-3",
+            "label": "Collect the Chapter 3 A-Side Crystal Heart.",
+            "kind": "achievement",
+            "target": "HEART3",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "heart-4",
+            "label": "Collect the Chapter 4 A-Side Crystal Heart.",
+            "kind": "achievement",
+            "target": "HEART4",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "heart-5",
+            "label": "Collect the Chapter 5 A-Side Crystal Heart.",
+            "kind": "achievement",
+            "target": "HEART5",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "heart-6",
+            "label": "Collect the Chapter 6 A-Side Crystal Heart.",
+            "kind": "achievement",
+            "target": "HEART6",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "heart-7",
+            "label": "Collect the Chapter 7 A-Side Crystal Heart.",
+            "kind": "achievement",
+            "target": "HEART7",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "heart-8",
+            "label": "Collect the Chapter 8 A-Side Crystal Heart.",
+            "kind": "achievement",
+            "target": "HEART8",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "cassettes",
+            "label": "Confirm all 8 chapter cassettes are collected on the run save.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "chapters",
+            "label": "Confirm A-Sides 1–8, including the Core, are complete on the run save.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "settings",
+            "label": "Confirm Assist Mode was off and gameplay Variant settings were unchanged for the entire attempt.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "celeste-bc-sides",
+      "title": "Celeste — all B-Sides + C-Sides",
+      "appIds": [
+        "504230"
+      ],
+      "description": "Clear every B-Side and C-Side in one attempt. Use a prepared save with the required access; old Steam unlocks require fresh manual clear evidence.",
+      "sources": [
+        {
+          "appId": "504230",
+          "url": "https://steamcommunity.com/stats/504230/achievements",
+          "achievementIds": [
+            "BSIDE1",
+            "BSIDE2",
+            "BSIDE3",
+            "BSIDE4",
+            "BSIDE5",
+            "BSIDE6",
+            "BSIDE7",
+            "BSIDE8",
+            "CSIDES"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "celeste-bc-sides",
+        "title": "Celeste — all B-Sides + C-Sides",
+        "rules": "Personal advanced-clear challenge: prepare a save with the chapter access needed before timing. With Assist Mode off, start timing on first control in the first selected B-Side. Clear all eight B-Sides and every C-Side during the attempt, then finish manually at the final clear. Chapter selection between completed sides is allowed; do not skip rooms within a side. Previous save clears do not count for this attempt. A-Side collectible cleanup, Farewell, and golden berries are excluded; this preset covers the complete B/C clear list. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "Advanced clears",
+        "presetId": "celeste-bc-sides",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "bside-1",
+            "label": "Clear Chapter 1 B-Side.",
+            "kind": "achievement",
+            "target": "BSIDE1",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "bside-2",
+            "label": "Clear Chapter 2 B-Side.",
+            "kind": "achievement",
+            "target": "BSIDE2",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "bside-3",
+            "label": "Clear Chapter 3 B-Side.",
+            "kind": "achievement",
+            "target": "BSIDE3",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "bside-4",
+            "label": "Clear Chapter 4 B-Side.",
+            "kind": "achievement",
+            "target": "BSIDE4",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "bside-5",
+            "label": "Clear Chapter 5 B-Side.",
+            "kind": "achievement",
+            "target": "BSIDE5",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "bside-6",
+            "label": "Clear Chapter 6 B-Side.",
+            "kind": "achievement",
+            "target": "BSIDE6",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "bside-7",
+            "label": "Clear Chapter 7 B-Side.",
+            "kind": "achievement",
+            "target": "BSIDE7",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "bside-8",
+            "label": "Clear Chapter 8 B-Side.",
+            "kind": "achievement",
+            "target": "BSIDE8",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "c-sides",
+            "label": "Thanks For Playing: clear all C-Sides.",
+            "kind": "achievement",
+            "target": "CSIDES",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "all-clears",
+            "label": "Confirm all 8 B-Sides and all C-Sides were cleared during this attempt, not merely unlocked earlier.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "settings",
+            "label": "Confirm Assist Mode was off and gameplay Variant settings were unchanged throughout.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "celeste-farewell",
+      "title": "Celeste — Farewell + moon berry",
+      "appIds": [
+        "504230"
+      ],
+      "description": "Complete Chapter 9 and obtain the moon berry with Assist Mode off. Prepare chapter access first; the Farewell golden berry is excluded.",
+      "sources": [
+        {
+          "appId": "504230",
+          "url": "https://steamcommunity.com/stats/504230/achievements",
+          "achievementIds": [
+            "FAREWELL",
+            "WOW"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "celeste-farewell",
+        "title": "Celeste — Farewell + moon berry",
+        "rules": "Personal Farewell challenge: prepare a save with Chapter 9 access and its required progression before starting. Start timing at first control at the beginning of Farewell, with Assist Mode off. Play through the chapter, obtain the moon berry, and finish manually after Chapter 9 completion with that berry collected. Do not start from a later chapter checkpoint. This two-goal completion scope excludes the Farewell golden berry and all earlier chapter collections. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "Advanced chapter clear",
+        "presetId": "celeste-farewell",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "farewell",
+            "label": "Farewell: complete Chapter 9.",
+            "kind": "achievement",
+            "target": "FAREWELL",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "moon-berry",
+            "label": "Wow: obtain the moon berry.",
+            "kind": "achievement",
+            "target": "WOW",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "full-run-review",
+            "label": "Confirm the full chapter began at its first checkpoint, the moon berry was collected in this attempt, and Assist Mode stayed off.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hollow-knight-completion",
+      "title": "Hollow Knight — Steel Soul 100%",
+      "appIds": [
+        "367520"
+      ],
+      "description": "Finish a Steel Soul file with at least 100% game completion. Steel Heart is the matching Steam goal; 112% and all-achievement cleanup are separate.",
+      "sources": [
+        {
+          "appId": "367520",
+          "url": "https://steamcommunity.com/stats/367520/achievements",
+          "achievementIds": [
+            "STEELSOUL",
+            "STEELSOUL_COMPLETION"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "hollow-knight-completion",
+        "title": "Hollow Knight — Steel Soul 100%",
+        "rules": "Personal Steel Heart challenge: unlock Steel Soul access before timing, then begin a new Steel Soul file and start at first player control. Reach at least 100% on that same file and finish the game; stop timing at the ending. Keep the same Steel Soul file for the whole attempt and review its completion screen. This follows the Steel Heart achievement scope, not every Steam achievement. 112%, a particular ending, mutually exclusive quest choices, and the Pantheon of Hallownest are not required. Do not equate every dream defeat with a lost Steel Soul file; the requirement is successful completion of the agreed Steel Soul run. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "Steel Soul · 100%",
+        "presetId": "hollow-knight-completion",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "steel-soul",
+            "label": "Steel Soul: finish the game in Steel Soul mode.",
+            "kind": "achievement",
+            "target": "STEELSOUL",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "steel-heart",
+            "label": "Steel Heart: reach 100% game completion and finish in Steel Soul mode.",
+            "kind": "achievement",
+            "target": "STEELSOUL_COMPLETION",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "mode-review",
+            "label": "Confirm the full attempt used the same new Steel Soul file.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "completion-review",
+            "label": "Confirm the run file showed at least 100% completion when the ending was reached.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    },
+    {
+      "id": "hollow-knight-112",
+      "title": "Hollow Knight — 112% + four Pantheons",
+      "appIds": [
+        "367520"
+      ],
+      "description": "Reach 112%, finish the game, and clear the Pantheons of the Master, Painter, Sage and Knight. The fifth Pantheon is outside this checklist.",
+      "sources": [
+        {
+          "appId": "367520",
+          "url": "https://steamcommunity.com/stats/367520/achievements",
+          "achievementIds": [
+            "COMPLETIONGG",
+            "PANTHEON1",
+            "PANTHEON2",
+            "PANTHEON3",
+            "PANTHEON4"
+          ]
+        }
+      ],
+      "definition": {
+        "id": "hollow-knight-112",
+        "title": "Hollow Knight — 112% + four Pantheons",
+        "rules": "Personal expanded-completion challenge: begin a new normal-mode file and start timing at first player control. Reach the game-reported 112% completion, clear the four listed Pantheons, and finish the game after reaching that percentage. Stop manually at the final ending; an earlier ending before 112% does not finish this challenge. Check the same save for all listed milestones. The Pantheon of Hallownest, all-bindings challenges, all-achievement cleanup, and mutually exclusive quest outcomes are not included. Steel Soul is not required; use the separate Steel Soul preset for that restriction. Achievement goals require a new unlock during this attempt. If already unlocked, confirm the matching task manually only after doing it again; a previous unlock is not proof of this run. Review the final manual rules even when Steam goals pass.",
+        "level": "112% · Godhome progression",
+        "presetId": "hollow-knight-112",
+        "goals": [
+          {
+            "id": "finish",
+            "label": "Finish the linked timer at the stated final condition.",
+            "kind": "finish",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "pure-completion",
+            "label": "Pure Completion: reach 112% and finish the game.",
+            "kind": "achievement",
+            "target": "COMPLETIONGG",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "pantheon-1",
+            "label": "Brotherhood: clear the Pantheon of the Master.",
+            "kind": "achievement",
+            "target": "PANTHEON1",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "pantheon-2",
+            "label": "Inspiration: clear the Pantheon of the Painter.",
+            "kind": "achievement",
+            "target": "PANTHEON2",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "pantheon-3",
+            "label": "Focus: clear the Pantheon of the Sage.",
+            "kind": "achievement",
+            "target": "PANTHEON3",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "pantheon-4",
+            "label": "Soul & Shade: clear the Pantheon of the Knight.",
+            "kind": "achievement",
+            "target": "PANTHEON4",
+            "limit": 0,
+            "scope": "during-attempt"
+          },
+          {
+            "id": "completion-review",
+            "label": "Confirm 112% and all four listed Pantheons on this run file, then finish the game.",
+            "kind": "manual",
+            "target": "",
+            "limit": 0,
+            "scope": "during-attempt"
+          }
+        ]
+      }
+    }
+  ]
+}

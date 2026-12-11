@@ -7,7 +7,7 @@ A Windows game companion and a browser dashboard for tracking Steam achievements
 **Source** · [Visual Studio solution](CheckpointCompanion.sln) · [Build instructions](companion-build/BUILD.md)  
 **Routes** · [Route library and data sources](ROUTES.md) · [Game route files](companion-src/routes) · [Achievement goal index](companion-src/assets/goal-catalog/index.json)
 
-**Version 1.3.0** adds organized tracker menus, chapter-based achievement options and automatic Windows updates. Download the installer from the public release above. Users of 1.2.0 need to install this version once to enable future automatic updates.
+**Version 1.4.0** adds the speedrun workbench, public speedrun.com categories and leaderboards, structured personal challenges, and game-specific hard/completionist templates. Organized achievement menus and automatic Windows updates remain available. Download the installer from the public release above. Users of 1.2.0 need to install this version once to enable future automatic updates.
 
 ## Getting started with the released installer
 
@@ -16,17 +16,25 @@ A Windows game companion and a browser dashboard for tracking Steam achievements
 3. Open **Route flags** to select a step for your overlay. Under **Recording** use **Preview desktop HUD** to check its position. For OBS, copy the displayed URL into a 480 × 180 Browser source above Game Capture.
 4. Open the web dashboard's **Route library** to browse the same flag codes. Import individual or bundled personal snapshots to see Steam-verified states. Web and native HUD pins are stored separately.
 
+## Speedruns and personal challenges
+
+Open **Speedrun workbench** on Windows or **Speedrun timer** in the browser for named splits, undo/skip/reset, compatible PB comparisons, sum of best, and JSON/LiveSplit exports. The Windows timer supports real time, active practice time, adapter game time, and load removal with fresh load-state telemetry. The browser provides manual practice timing.
+
+Use **speedrun.com** to search and explicitly select your game, category, level and required variables; read current rules and a filtered leaderboard, then choose **Use category for timer**. Public browsing needs no account login. Exports are prepared locally; submissions and community verification remain on the official site.
+
+**Challenges** offers editable presets, a structured goal editor, linked timer attempts, recorded evidence, death/time limits, retries and history. Unknown difficulty, full-run restrictions and completion criteria require review rather than an automatic award. Read the [speedrun and challenge guide](docs/SPEEDRUN-GUIDE.md) for setup, shortcuts, automatic-event requirements and coverage limits.
+
 ## Organized tracker
 
 The menu groups pages by what you are doing. The browser dashboard and Windows companion use the same three groups, while keeping their existing tools and destinations.
 
 | Group | Browser dashboard | Windows companion |
 | --- | --- | --- |
-| **Play** | Overview · Available now · Achievements | Dashboard · Available now · Achievements |
-| **Plan** | Game library · Routes & exploration · Personal challenges | Route flags |
+| **Play** | Overview · Available now · Achievements | Dashboard · Speedrun workbench · Available now · Achievements |
+| **Plan** | Game library · Routes & exploration · Personal challenges · speedrun.com | Route flags · Challenges · speedrun.com |
 | **Tools** | Speedrun timer · Desktop & overlay · Backup & restore | Steam & timing · Recording · Reports · Updates |
 
-The companion's **Local dashboard** button opens its browser dashboard. Existing browser routes remain valid, including `#dashboard`, `#achievements`, `#routes`, `#speedrun` and `#backup`; the new options page uses `#now`.
+The companion's **Local dashboard** button opens its browser dashboard. Existing browser routes remain valid, including `#dashboard`, `#achievements`, `#routes`, `#speedrun` and `#backup`; the options page uses `#now` and the community connection uses `#community`.
 
 ## Automatic Windows updates in 1.3
 

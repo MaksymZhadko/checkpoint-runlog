@@ -34,7 +34,8 @@ function safeSteamIcon(value) {
 function readCatalogSnapshot(raw) {
   if (!raw || raw.format!=='checkpoint.achievements/1' || !validAppNumber(raw.appId) ||
       typeof raw.game!=='string' || !raw.game.trim() || raw.game.length>256 ||
-      (raw.checkedUtc!=null && !checkedTime(raw.checkedUtc)) || !Array.isArray(raw.rows) || !raw.rows.length || raw.rows.length>20000)
+      (raw.checkedUtc!=null && !checkedTime(raw.checkedUtc)) ||
+      (raw.accountId!=null && (typeof raw.accountId!=='string'||!/^[0-9]{17}$/.test(raw.accountId))) || !Array.isArray(raw.rows) || !raw.rows.length || raw.rows.length>20000)
     throw Error('Choose a valid Checkpoint achievement snapshot.');
   const ids=new Set(), rows=raw.rows.map(a=>{
     if(!a || typeof a.id!=='string' || !a.id.trim() || a.id.length>256 || ids.has(a.id) ||
@@ -47,7 +48,7 @@ function readCatalogSnapshot(raw) {
     if(a.hidden!=null && typeof a.hidden!=='boolean')throw Error('The achievement snapshot has an invalid hidden flag.');
     return {id:a.id,name:a.name,description:a.description||'',status:a.status,percent:a.percent??null,icon:safeSteamIcon(a.icon),hidden:a.hidden===true};
   });
-  return {format:raw.format,appId:raw.appId,game:raw.game.trim(),checkedUtc:raw.checkedUtc||null,rows};
+  return {format:raw.format,appId:raw.appId,game:raw.game.trim(),checkedUtc:raw.checkedUtc||null,rows,...(raw.accountId?{accountId:raw.accountId}:{})};
 }
 function applyCatalogSnapshot(next,snapshot) {
   const gameId=catalogGameId(snapshot.appId);

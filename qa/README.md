@@ -4,7 +4,7 @@
 
 From the repository root, run `node qa/run.cjs` or `npm test`. The runner executes every standalone `qa/*.cjs` suite, except itself, against both `docs/` and `companion-src/assets/tracker/`. Each suite has its own Node.js process. No npm packages, Steam account, API key or network access are required.
 
-There are currently **seven suites**, so the default run produces **14 suite runs** across the two browser bundles. A suite run contains multiple checks; this total is not a count of individual assertions.
+There are currently **ten suites**, so the default run produces **20 suite runs** across the two browser bundles. A suite run contains multiple checks; this total is not a count of individual assertions.
 
 Pass a browser root to limit the run, for example `node qa/run.cjs docs`. A failed suite produces a nonzero exit code, and the runner continues to report other failures.
 
@@ -16,6 +16,9 @@ Pass a browser root to limit the run, for example `node qa/run.cjs docs`. A fail
 | `navigation.cjs` | **10 integration groups** using each entry point's real production script order: grouped navigation and existing routes, all nine categories, category/status filtering, hidden achievement details, per-game manual context, detected context freshness and overrides, old backups and malformed preferences, popup deduplication, snooze, failed-write recovery and spoiler changes |
 | `opportunities.cjs` | **8 regression groups** for the pure engine: multi-category tags, chapter/area matches, unknown Steam status, completed and hidden goals, cumulative progress, game-signal freshness, prerequisites and run conditions, Celeste sides, personal guides, rule purity and canonical metadata copies |
 | `route-library.cjs` | Owned-game formats, stable flag codes, prerequisite chains, pinning, undo and batch imports |
+| `speedrun-com.cjs` | Public API selection, scopes, selected timing, caching, offline fallback, cooldowns and mismatched responses |
+| `challenges.cjs` | Structured goals, baselines, attempt identity, time/death limits, evidence, undo and immutable history |
+| `workbench.cjs` | Timer and challenge UI integration, rollback, practice isolation, final split timestamps, explicit community choices and lookup races |
 | `workspace.cjs` | Failed backup writes, concurrent import edits, resolved game names, valid UTC dates, exact Steam library counts and installed local-sync races |
 
 These are logic and data regression checks. They do not replace a real browser interaction test or a Windows game/OBS session.
@@ -39,7 +42,7 @@ On Windows with Visual Studio Build Tools and the .NET Framework 4.8 developer p
 powershell -File companion-build/test-native.ps1
 ```
 
-The script compiles `NativeCoreTests.cs`, `NativeOpportunityTests.cs`, `NativeUpdateTests.cs`, and `NativeUpdateInstallTests.cs` with the production core code, then runs their shared entry point. It creates no window and does not access a user's progress profile. Updater network tests use a fake HTTP transport; filesystem tests write only under unique temporary directories. See `companion-build/BUILD.md` for compiler and reference-assembly requirements.
+The script compiles the core, opportunity, updater, timing, speedrun.com and challenge test suites with the production core code, then runs their shared entry point. It creates no window and does not access a user's progress profile. Updater network tests use a fake HTTP transport; filesystem tests write only under unique temporary directories. See `companion-build/BUILD.md` for compiler and reference-assembly requirements.
 
 The existing 19 library/parsing and duration checks and 31 opportunity checks cover Steam state, chapter/area matching, stale and mismatched signals, manual context, prerequisites, run conditions, cumulative goals and spoilers. The updater suites cover stable versions, legacy releases, missing or ambiguous assets, official download URLs and redirects, server retry timing, bounded downloads, cancellation, SHA-256 failures, staging paths, manifests, pending-release reconciliation, backups and selective rollback. A symlink check explicitly reports a skip if the runner cannot create unprivileged links. The runner prints its actual assertion total; check the pull request's Windows job for the result and commit.
 
@@ -64,3 +67,9 @@ The verification workflow runs browser and packaging tests, builds Windows Debug
 The release workflow validates the version, tests and builds the installer, performs the smoke test, then prepares a **draft GitHub release**. It can run from a version tag or manually from `main`; see [release instructions](../companion-build/BUILD.md). The updater sees a release only after a maintainer publishes it as stable. For the 1.3 updater, [verification run 48685484269](https://github.com/MaksymZhadko/checkpoint-runlog/actions/runs/48685484269) passed 196 native checks, 13 installer/worker checks, 14 browser suite runs and eight packaging tests. Release builds repeat these gates for their own source commit.
 
 Before distributing a rebuilt installer, follow the build instructions, verify the generated checksums, and exercise installation, a game run, the overlay and an actual OBS capture on Windows. Record observed results separately from the historical release notes.
+
+## Speedrun and challenge coverage in 1.4
+
+`qa/workbench.cjs` exercises production script order, real-time/practice pause semantics, clock rollback, final checkpoint timestamps, split undo/skip, comparison isolation, LiveSplit escaping and measured RTA, challenge/timer binding, unknown Steam baselines, legacy challenge migration and async community lookup races. `qa/speedrun-com.cjs` covers public request validation, selected timing and variable scope, mismatched responses, caching, offline fallback and cooldowns. `qa/challenges.cjs` covers definition snapshots, attempt identity/freshness, death deduplication, time limits, review, retries and evidence validation.
+
+Windows core tests compile the production timing, public-API and challenge engines with fixture-driven regression suites. Native UI wiring and real gameplay still need Windows/manual game testing; passing core and installer tests does not certify a community-valid run.

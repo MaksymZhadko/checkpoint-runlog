@@ -60,6 +60,7 @@ namespace CheckpointDesktop {
             endings.Text=(p.Endings??"").Replace("\r","").Replace("\n",Environment.NewLine);
             RefreshPaths();rendering=false;
             ConfigureReaders();DrawFlags();clock.Reset();runSplits.Clear();finishedLabel="Ready";LoadSteamCache();ConfigureOpportunityContext();
+            RefreshSpeedrunPage();RefreshChallengeView();ConfigureSpeedrunCom();
             nextSync=DateTime.MinValue;Persist();UpdateHUD();
         }
         void RefreshPaths(){
@@ -72,6 +73,7 @@ namespace CheckpointDesktop {
             slotFile.Enabled=selected.Id=="504230";
         }
         void ConfigureReaders(){
+            ClearPendingLoadState();
             reader=new SignalReader(eventFile.Text.Trim(),pack);
             celeste=selected.Id=="504230" && slotFile.Text.Trim()!=""?new CelesteSaveReader(slotFile.Text.Trim()):null;
             signalStatus.Text=GetSignalStatus();
@@ -130,11 +132,11 @@ namespace CheckpointDesktop {
             if(fromKey&&BerryLive()){Message("Celeste records this berry automatically when collected.");return;}
             var f=CurrentFlag();if(f==null){Message("No available flag in this area.");return;}
             if(UsingCatalog){
-                if(route.Done.Add(f.Code)){RememberRoute();DrawFlags();UpdateHUD();Message("Goal checked locally · "+f.Title);}
+                if(route.Done.Add(f.Code)){ChallengeCheckpointRecorded(f.Code,false);RememberRoute();DrawFlags();UpdateHUD();Message("Goal checked locally · "+f.Title);}
                 else Message("This goal is already checked locally.");
                 return;
             }
-            if(route.Complete(f.Code)){Log("Collected "+f.Code+" · "+f.Title);RememberRoute();DrawFlags();}
+            if(route.Complete(f.Code)){ChallengeCheckpointRecorded(f.Code,false);Log("Collected "+f.Code+" · "+f.Title);RememberRoute();DrawFlags();}
         }
         void ResetRoute(){
             if(MessageBox.Show(this,"Clear the route flags for "+selected.Name+"?","Reset checklist",MessageBoxButtons.YesNo)!=DialogResult.Yes)return;
@@ -145,6 +147,8 @@ namespace CheckpointDesktop {
         void ProcessEvent(RouteEvent ev,bool native){
             if(!native && selected.Id=="504230" && (ev.Kind=="Position"||ev.Kind=="Nearby"||ev.Kind=="RunStart"))lastCelesteLive=DateTime.UtcNow;
             if(native && (ev.Kind=="Zone"||ev.Kind=="RunFinish") && DateTime.UtcNow-lastCelesteLive<TimeSpan.FromSeconds(10))return;
+            if(ProcessTimingEvent(ev))return;
+            ChallengeSignal(ev,native);
             if(ev.Kind=="NearbyClear"){berryCode="";return;}
             if(ev.Kind=="Nearby"){var parts=ev.Value.Split('|');berryCode=parts[0];berryPixels=parts[2];berryAt=DateTime.UtcNow;return;}
             if(ev.Kind=="Pickup"){string id=ev.Value.Split('|')[0];if(berryCode==id)berryCode="";if(route.Done.Add(id)){RememberRoute();Log("Strawberry recorded: "+id);}return;}
@@ -156,7 +160,7 @@ namespace CheckpointDesktop {
                 ObserveOpportunityContext(native,ev.Value);return;
             }
             if(ev.Kind=="RunStart"){if(!active&&prefs.For(selected.Id).StartMode=="Start event")BeginRun("Adapter start");}
-            else if(ev.Kind=="RunFinish"){if(active)FinishRun(native?"Celeste Summit save":"Adapter finish","Completed");}
+            else if(ev.Kind=="RunFinish"){if(active&&!IsChallengeTimingRun)FinishRun(native?"Celeste Summit save":"Adapter finish","Completed");else if(IsChallengeTimingRun)Message("Campaign finish signal observed. Finish this personal challenge when its full scope is complete.");}
             else if(ev.Kind=="FlagComplete"&&route.Complete(ev.Value)){Log("Flag recorded: "+ev.Value);RememberRoute();DrawFlags();}
         }
         DateTime nextSignals=DateTime.MinValue;
@@ -251,7 +255,7 @@ namespace CheckpointDesktop {
             using(var save=new SaveFileDialog{Filter="Checkpoint snapshot (*.json)|*.json",FileName="Checkpoint-"+selected.Id+"-achievements.json"}){
                 if(save.ShowDialog(this)!=DialogResult.OK)return;
                 try{
-                    Disk.Write(save.FileName,CatalogExport.Create(selected.Id,selected.Name,steamRows,personalCheckedUtc));
+                    Disk.Write(save.FileName,CatalogExport.Create(selected.Id,selected.Name,steamRows,personalCheckedUtc,prefs.SteamId));
                     Message("Steam catalog exported. Import the JSON on the dashboard's Desktop companion page.");
                 }catch(Exception e){Message("Could not export the Steam catalog: "+e.Message);}
             }
@@ -265,13 +269,14 @@ namespace CheckpointDesktop {
                 var result=await Task.Run(()=>AchievementStore.Refresh(id,user,key,forceCatalog));
                 if(shuttingDown||selected.Id!=id||prefs.SteamId!=user)return;
                 ShowSnapshot(result);
+                ChallengeAchievementSnapshot(steamRows,result.PersonalFresh,capture);
                 if(!result.PersonalFresh)return;
                 var currentUnlocks=new HashSet<string>(steamRows.Where(x=>!x.Unknown&&x.Unlocked).SelectMany(a=>new[]{a.Name,a.ApiName}).Where(x=>!String.IsNullOrWhiteSpace(x)),StringComparer.OrdinalIgnoreCase);
                 if(active&&capture==attemptId){
                     var p=prefs.For(id);var watched=(p.Endings??"").Split(new[]{'\r','\n'},StringSplitOptions.RemoveEmptyEntries).Select(x=>x.Trim());
                     string hit=unlockedBaseline==null?null:watched.FirstOrDefault(x=>currentUnlocks.Contains(x)&&!unlockedBaseline.Contains(x));
                     unlockedBaseline=currentUnlocks;
-                    if(p.AutoEnd&&hit!=null)FinishRun("Steam unlock observed · "+hit,"Completed");
+                    if(p.AutoEnd&&hit!=null&&!IsChallengeTimingRun)FinishRun("Steam unlock observed · "+hit,"Completed");
                 }
             }catch(Exception e){syncStatus.Text="Steam could not be checked. "+e.Message;}
             finally{steamBusy=false;if(active&&capture!=attemptId)nextSync=DateTime.MinValue;}

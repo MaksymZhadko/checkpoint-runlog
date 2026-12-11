@@ -105,6 +105,7 @@ namespace CheckpointDesktop
         internal bool ValidEvent(string kind, string value)
         {
             if (kind == "RunStart" || kind == "RunFinish") return String.IsNullOrEmpty(value);
+            if (TimingEvents.Valid(kind, value)) return true;
             if (kind == "Zone") return Zones.Contains(value, IgnoreCase);
             if (kind == "Position") return Coordinates.Parse(value) != null;
             return kind == "FlagComplete" && Flags.Any(f => IgnoreCase.Equals(f.Code, value));
@@ -326,9 +327,9 @@ namespace CheckpointDesktop
                 }
                 if (fields.Length < 2 || fields.Length > 3) return null;
                 string kind = fields[1];
-                bool signal = kind == "RunStart" || kind == "RunFinish";
+                bool signal = kind == "RunStart" || kind == "RunFinish" || kind == "LoadStart" || kind == "LoadEnd";
                 if (signal && fields.Length == 2) return new RouteEvent { Kind = kind, Value = "" };
-                if (signal || fields.Length != 3 || pack == null || !pack.ValidEvent(kind, fields[2])) return null;
+                if (signal || fields.Length != 3 || !(TimingEvents.Valid(kind, fields[2]) || pack != null && pack.ValidEvent(kind, fields[2]))) return null;
                 return new RouteEvent { Kind = kind, Value = fields[2] };
             }
             if (pack != null && pack.Rules != null)

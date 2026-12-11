@@ -12,6 +12,41 @@ CP|RunFinish
 
 RunStart and RunFinish have no value. Use them exactly once, at the start and finish conditions for the category you are timing. The sample transitions illustrate the format rather than a full Metro campaign speedrun. Zone values match the route pack's Zones entries; FlagComplete values reference its flag codes. Append the event as the action happens. Loading a log that already contains events starts the reader at the end.
 
+Speedrun timing events
+Configure the ordered checkpoint names in Speedrun workbench, save the setup, and enable compatible adapter splits. These commands work with any selected game; no route pack is needed for the timing commands themselves.
+
+CP|LoadState|0
+CP|RunStart
+CP|GameTime|0
+CP|Split|First checkpoint
+CP|LoadState|1
+CP|LoadState|1
+CP|LoadState|0
+CP|GameTime|12500
+CP|Split|Finish
+CP|RunFinish
+
+Split names are unique, trimmed, 1–120 characters and contain no pipes/control characters. With a configured route, only the exact next checkpoint is accepted (case-insensitive). Repeated or out-of-order adapter splits are ignored. Undo removes the split but does not rearm that adapter label for this attempt; press Split manually to correct it. Manual skips remain explicit incomplete/practice evidence. A configured final split marks the finish timestamp; if automatic finish is off, Finish saves that timestamp. When one checkpoint remains, Finish records it. A reset or process interruption saves the actual interruption time.
+
+GameTime is elapsed game time since this attempt's category start, in integer milliseconds. The game adapter must reset its own origin for every RunStart. Values must be nonnegative and nondecreasing, with a maximum of 366 days. Emit a heartbeat at least once every three seconds, including while game time is frozen in menus/loading; a stale sample is shown as unavailable. Sample game time immediately before each Split/RunFinish. Checkpoint does not infer game time from launching a game or from manually pausing the timer. If game time is missing at any split or finish, the compatible report's duration/splits use RTA together and the detailed evidence explains that fallback.
+
+Real time without loads
+Choose Real time without loads when the selected community category uses RTA with documented loading intervals removed. The adapter must identify those intervals according to that game's rules; merely detecting a running process does not supply loading information. CP|LoadState|0 means not loading, and CP|LoadState|1 means loading. Emit a state immediately on each transition and a heartbeat no more than three seconds apart, including during long loads, menus and manual practice pauses. Faster heartbeats reduce timing uncertainty. Only 0 or 1 is accepted.
+
+Emit a fresh LoadState just before RunStart to establish the initial state. Checkpoint buffers a pre-start state for the currently selected game for at most three seconds and preserves the original sample's age, so buffering does not extend its freshness. A first post-start sample may arrive within a three-second startup grace. All milliseconds before that sample remain in RTA, even if the initial sample says loading; Checkpoint never subtracts an unobserved startup interval. InitialLoadSampleDelayMs records that delay. For the closest category timing, provide the initial sample before RunStart.
+
+An initial sample later than three seconds, or any later heartbeat gap longer than three seconds, invalidates load-removed timing for the entire attempt. Later heartbeats cannot repair missing coverage. The HUD shows an explicit RTA fallback and the report excludes the attempt from load-removed PB/sum-of-best comparisons. Restart after fixing the adapter. A valid final configured split retains its measured time and coverage when the runner clicks Finish later. If any recorded split or finish lacks coverage, all legacy duration/split fields use RTA together; detailed LoadRemovedMs values remain separate and unavailable values are null.
+
+LoadStart/LoadEnd remain optional observed loading transitions. They do not establish the heartbeat coverage needed for Real time without loads. Repeated transitions are harmless. Loading never changes RTA or fills GameTime: CP|GameTime remains the only game-time source. LiveSplit exports preserve RTA and observed game time in their normal fields, with a load-removed total in named metadata; the full JSON report preserves every load-removed split and its coverage. The saved speedrun.com timing selection remains separate from the timer configuration.
+
+CP|Death|unique-event-id
+
+An optional death event uses a unique ID of 1–64 ASCII letters, digits, underscores or hyphens. Challenges deduplicate IDs per attempt. Absence of death events never proves a no-death run: unsupported rules still require the user's confirmation. Existing FlagComplete events and recorded named splits can supply challenge checkpoint evidence. Events do not unlock Steam achievements or submit runs to speedrun.com.
+
+Global Windows timing shortcuts use Ctrl+Alt: F5 Start, F6 overlay, F7 Split, F8 collect flag, F9 practice pause/resume, F10 Undo split, F11 Skip checkpoint, F12 Finish, R Reset. The UI lists only shortcuts successfully registered; other software can reserve a key. Reset keeps an interruption report. RTA includes manual pauses; Active time excludes them and is labelled practice. Game-time values come only from the adapter. The bundled adapters do not guarantee official category timing, so review the game's speedrun.com rules and your recording before submitting.
+
+The Show the next split and PB delta in the in-game HUD option is on by default. During an active run with configured checkpoints, the HUD shows the next checkpoint, recorded split count, and last split's signed delta against a matching PB. Turn it off at any time to restore the pinned achievement/route focus. Free timers and finished runs retain achievement focus. When a selected adapter clock is unavailable, the HUD labels the displayed fallback as RTA rather than showing a false zero time.
+
 The Rules list in a route JSON file can map existing single-line messages from a game or adapter to an event. Use the exact documented line emitted by your source. Example:
   {"Match":"Example: level entered","Kind":"Zone","Value":"Moscow clinic"}
 This example only matches a line containing exactly the text Example: level entered. Lines with timestamps, prefixes or dynamic values need an adapter that normalizes them first. There is no pattern matching or code execution. Zone names and flag codes are case-insensitive. Event names are case-sensitive.

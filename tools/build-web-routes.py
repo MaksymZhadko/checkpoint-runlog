@@ -65,6 +65,8 @@ def main():
     shutil.copyfile(assets/'route-directory.json', output/'route-directory.json')
     if (assets/'opportunity-rules.json').is_file():
         shutil.copyfile(assets/'opportunity-rules.json', output/'opportunity-rules.json')
+    if (assets/'challenge-presets.json').is_file():
+        shutil.copyfile(assets/'challenge-presets.json', output/'challenge-presets.json')
     (output/'route-index.json').write_text(json.dumps(manifest, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
 
 

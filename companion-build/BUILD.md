@@ -20,11 +20,11 @@ py -3 build.py --csc "$csc" --references "$refs" --makensis "$nsis"
 
 The setup program, zipped installer, portable ZIP, source ZIP and SHA-256 file appear in `release`. The setup program installs under the current user's local application directory and creates a Start menu entry. Uninstall it through Windows Settings → Apps. Uninstalling preserves the companion's separate user-data directory. To use the portable version, extract the whole ZIP to a folder and run the executable.
 
-`AssemblyInfo.cs` is the version source. Its assembly and file versions must equal the numeric informational version plus `.0`; for example, `1.3.0.0` and `1.3.0`. The build validates these before producing an installer and generates `staging/version.nsh` for NSIS. Do not edit installer version strings separately. To validate a version or a future release tag without a Windows compiler:
+`AssemblyInfo.cs` is the version source. Its assembly and file versions must equal the numeric informational version plus `.0`; for example, `1.4.0.0` and `1.4.0`. The build validates these before producing an installer and generates `staging/version.nsh` for NSIS. Do not edit installer version strings separately. To validate a version or a future release tag without a Windows compiler:
 
 ```sh
 python companion-build/build.py --check-version
-python companion-build/build.py --check-version --tag v1.3.0
+python companion-build/build.py --check-version --tag v1.4.0
 ```
 
 On Linux, the same build script also accepts `--mono /path/to/mono` to run the Roslyn compiler. Point `--references` at Microsoft's .NET Framework 4.8 reference assemblies and `--makensis` at the NSIS executable.
@@ -46,7 +46,7 @@ Each future stable release must attach these exact files from the same completed
 The installer `.exe` must be attached directly; placing it only inside a ZIP does not satisfy the updater contract. Rebuild and upload the entire set together. Validate the bytes immediately before upload:
 
 ```sh
-python companion-build/build.py --verify-release --tag v1.3.0
+python companion-build/build.py --verify-release --tag v1.4.0
 ```
 
 This rejects missing, empty, modified, duplicate or unexpected artifact entries. SHA-256 checks detect damaged or changed downloads; they do not replace publisher code signing.
@@ -59,7 +59,7 @@ The installer accepts the standard NSIS command line `CheckpointCompanion-Setup.
 
 After merging the reviewed source and choosing the next version, update all three version attributes together. Start `.github/workflows/release.yml` using either route:
 
-- **GitHub Actions:** open **Draft Windows release → Run workflow**, select the **main** branch, and enter the exact `vmajor.minor.patch` tag (for this version, `v1.3.0`). Manual runs refuse any other branch. After the build and tests pass, the workflow creates any missing tag at that run's exact commit, then creates a draft release using the verified tag.
+- **GitHub Actions:** open **Draft Windows release → Run workflow**, select the **main** branch, and enter the exact `vmajor.minor.patch` tag (for this version, `v1.4.0`). Manual runs refuse any other branch. After the build and tests pass, the workflow creates any missing tag at that run's exact commit, then creates a draft release using the verified tag.
 - **Existing tag:** push the matching `vmajor.minor.patch` tag. The tag trigger builds that commit and requires the tag still to exist when creating the draft.
 
 Both routes then:

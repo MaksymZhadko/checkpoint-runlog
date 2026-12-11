@@ -41,6 +41,8 @@ function exportJSON(raw){
 function doAction(action,id='',value=''){
   const g=current(),c=g.clock;
   if(dialog.open && dialog.dataset.game!==g.id && action!=='dismiss'){closeDialog();return}
+  if(typeof handleSpeedrunAction==='function'&&handleSpeedrunAction(action,id,value))return;
+  if(typeof handleChallengeAction==='function'&&handleChallengeAction(action,id,value))return;
   switch(action){
     case 'dismiss':closeDialog();break;
     case 'menu':menuOpen=!menuOpen;render();break;
@@ -63,14 +65,14 @@ function doAction(action,id='',value=''){
       const entry=g.challenges.find(x=>x.id===id);if(!entry)break;
       entry.status=action==='challenge-reset'?'Ready':entry.status==='Active'?'Completed':'Active';
       save();render();toast('Challenge '+entry.status.toLowerCase()+'.');break}
-    case 'start-run':RunClock.start(c);save();render();break;
+    case 'start-run':if(typeof beforeBrowserRun==='function')beforeBrowserRun(g);RunClock.start(c);if(typeof afterBrowserRunStart==='function')afterBrowserRunStart(g);save();render();break;
     case 'pause-run':RunClock.pause(c);save();render();break;
-    case 'split-run':if(RunClock.split(c)){save();render();toast('Split recorded.')}break;
-    case 'finish-run':{const record=RunClock.finish(c);if(record){record.category=g.category;save();render();toast('Finished run saved.')}break}
+    case 'split-run':{const split=RunClock.split(c);if(split){if(typeof recordBrowserCheckpoint==='function')recordBrowserCheckpoint(g,split);save();render();toast('Split recorded.')}break;}
+    case 'finish-run':{const before=c.splits.length,record=RunClock.finish(c);if(record){if(c.splits.length>before&&typeof recordBrowserCheckpoint==='function')recordBrowserCheckpoint(g,c.splits.at(-1));record.category=g.category;if(typeof afterBrowserFinish==='function')afterBrowserFinish(g,record);save();render();toast('Finished run saved.')}break}
     case 'reset-run':requestConfirm('confirm-reset','Reset this attempt?','Reset the current timer and its splits. Previous completed runs stay in your history.','Reset attempt');break;
-    case 'confirm-reset':RunClock.reset(c);save();closeDialog();render();break;
+    case 'confirm-reset':if(typeof ChallengeEngine!=='undefined'&&g.challengeWorkspace){const attempt=ChallengeEngine.current(g.challengeWorkspace);if(attempt?.runId===c.attemptId&&ChallengeEngine.isOpen(attempt))ChallengeEngine.cancel(g.challengeWorkspace);}RunClock.reset(c);save();closeDialog();render();break;
     case 'timer-setup':if(!['idle','finished'].includes(c.status))break;
-      formDialog('route','Run setup',field('Run category','category',g.category,{required:true,placeholder:'Any%, 100%, or a custom category'})+field('Split names · one per line','route',c.route.join('\n'),{long:true,placeholder:'Leave blank to record splits freely.'}),'Save setup');break;
+      formDialog('route','Run setup',field('Run category','category',g.category,{required:true,placeholder:'Any%, 100%, or a custom category'})+field('Timing method','timingMethod',RunClock.method(c),{choices:RunClock.methods})+field('Split names · one per line','route',c.route.join('\n'),{long:true,placeholder:'Leave blank to record splits freely.'})+'<p>Real time continues through practice pauses. Active time excludes those pauses. Game time requires a compatible desktop adapter.</p>','Save setup');break;
     case 'export':exportJSON(JSON.stringify(state,null,2));break;
     case 'export-original':try{const raw=localStorage.getItem(STORE_KEY);if(raw)exportJSON(raw);else toast('No previous backup found.')}catch{toast('Stored data is unavailable.')}break;
     case 'import':el('restore-file')?.click();break;
@@ -92,6 +94,7 @@ document.addEventListener('submit',event=>{
   const g=current();if(dialog.dataset.game!==g.id){closeDialog();return}
   const data=new FormData(form),v=key=>String(data.get(key)||'').trim(),lines=key=>v(key).split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
   for(const control of form.querySelectorAll('[required]'))if(!control.value.trim()){control.focus();form.querySelector('.form-error').textContent='Enter a value for '+control.closest('label').firstChild.textContent.toLowerCase()+'.';return}
+  if(typeof submitStructuredChallenge==='function'&&submitStructuredChallenge(form,g))return;
   let next='',message='';
   switch(form.dataset.form){
     case 'game':{const item=prepare({id:uid(),name:v('name'),platform:v('platform'),genre:v('genre'),art:'',routeLabel:'Campaign milestones',listing:'',chapters:lines('chapters'),achievements:[],challenges:[]});
@@ -107,7 +110,7 @@ document.addEventListener('submit',event=>{
       const entry=g.challenges.find(x=>x.id===form.dataset.id),content={title:v('title'),rules:v('rules'),level:v('level')};
       if(entry)Object.assign(entry,content);else g.challenges.push({id:uid(),...content,status:'Ready'});
       message='Challenge saved.';break}
-    case 'route':if(['idle','finished'].includes(g.clock.status)){RunClock.reset(g.clock);g.category=v('category');g.clock.route=lines('route');message='Run setup saved.'}break;
+    case 'route':if(['idle','finished'].includes(g.clock.status)){RunClock.reset(g.clock);g.category=v('category');g.clock.route=lines('route').slice(0,200);g.clock.timingMethod=RunClock.methods.includes(v('timingMethod'))?v('timingMethod'):'Real time';if(typeof runContext==='function')g.clock.contextKey=runContext(g);message='Run setup saved.'}break;
   }
   save();closeDialog();if(next)go(next);else render();if(message)toast(message);
 });
@@ -151,7 +154,7 @@ window.addEventListener('keydown',event=>{
     else doAction('start-run');
   }else if(event.code==='KeyP'&&['running','paused'].includes(c.status)){
     event.preventDefault();doAction(c.status==='running'?'pause-run':'start-run');
-  }
+  }else if(['running','paused'].includes(c.status)&&['KeyZ','KeyS','KeyR'].includes(event.code)){event.preventDefault();doAction(({KeyZ:'run-undo',KeyS:'run-skip',KeyR:'reset-run'})[event.code]);}
 });
-setInterval(()=>{const g=current(),clock=document.querySelector('[data-clock]');if(clock&&g.clock.status==='running')clock.innerHTML=clockText(g)},47);
+setInterval(()=>{const g=current(),clock=document.querySelector('[data-clock]');if(clock&&(g.clock.status==='running'||g.clock.status==='paused'&&RunClock.method(g.clock)==='Real time'))clock.innerHTML=clockText(g)},47);
 syncRoute();

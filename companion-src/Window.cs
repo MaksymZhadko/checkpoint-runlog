@@ -47,8 +47,8 @@ namespace CheckpointDesktop {
         readonly Label crumb=Note();
         readonly GameHero hero=new GameHero();
         readonly AchievementList achPreview=new AchievementList();
-        readonly string[] navNames={"Dashboard","Route flags","Achievements","Steam & timing","Recording","Reports","Available now","Updates"};
-        readonly string[] navIcons={"run","flag","trophy","settings","display","report","trophy","settings"};
+        readonly string[] navNames={"Dashboard","Route flags","Achievements","Steam & timing","Recording","Reports","Available now","Updates","Speedrun workbench","Challenges","speedrun.com"};
+        readonly string[] navIcons={"run","flag","trophy","settings","display","report","trophy","settings","clock","flag","web"};
         readonly RecorderFeed feed=new RecorderFeed();
         readonly MiniOverlay overlay=new MiniOverlay();
         readonly List<RoutePack> packs=new List<RoutePack>();

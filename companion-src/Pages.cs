@@ -50,7 +50,7 @@ namespace CheckpointDesktop {
                 b.Click+=(s,e)=>Go(index);nav.Add(b);navBox.Controls.Add(b);
             }
             int navY=4;
-            string[] groups={"PLAY","PLAN","TOOLS"};int[][] items={new[]{0,6,2},new[]{1},new[]{3,4,5,7}};
+            string[] groups={"PLAY","PLAN","TOOLS"};int[][] items={new[]{0,8,6,2},new[]{1,9,10},new[]{3,4,5,7}};
             for(int group=0;group<groups.Length;group++){
                 var label=Note();label.Text=groups[group];label.Font=Palette.Body(8,FontStyle.Bold);label.SetBounds(13,navY,155,25);navBox.Controls.Add(label);navY+=29;
                 foreach(int index in items[group]){nav[index].Top=navY;navY+=45;}navY+=8;
@@ -100,6 +100,7 @@ namespace CheckpointDesktop {
             var timer=Section("Speedrun timer","clock");timeLabel.Font=new Font("Consolas",28,FontStyle.Bold);
             timeLabel.ForeColor=Ink;timeLabel.Text="00:00:00.00";timer.Place(timeLabel,48);
             timer.Place(runState,27);Primary(startButton);Actions(timer,startButton,pauseButton,splitButton,endButton);
+            Action(Actions(timer),"Splits, comparisons & export",(s,e)=>Go(8));
             startButton.Click+=(s,e)=>BeginRun("Manual");pauseButton.Click+=(s,e)=>PauseRun();splitButton.Click+=(s,e)=>AddSplit();endButton.Click+=(s,e)=>FinishRun("Manual","Completed");
             var focus=Section("Current focus","flag");focus.Place(focusFlag,79);Action(Actions(focus),"Choose route flag",(s,e)=>Go(1));run.Place(new Pair(timer,focus));
             var preview=Section("Available now","trophy");preview.Place(opportunityPreviewNote);preview.Place(achPreview,108);achPreview.AccessibleName="Current achievement opportunities";achPreview.DoubleClick+=(s,e)=>Go(OpportunityPageIndex);
@@ -146,6 +147,9 @@ namespace CheckpointDesktop {
             history.DoubleClick+=(s,e)=>ShowReport();
             BuildOpportunityPage();
             BuildUpdatePage();
+            BuildSpeedrunPage();
+            BuildChallengePage();
+            BuildSpeedrunComPage();
             syncStatus.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);achSummary.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);hotkeys.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);
             foreach(TabPage page in tabs.TabPages)LayoutPage(page);
         }
