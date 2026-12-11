@@ -55,18 +55,24 @@ The payload also includes `installation.json`, with format `checkpoint.installat
 
 The installer accepts the standard NSIS command line `CheckpointCompanion-Setup.exe /S /D=<install directory>`. `/D=` must be last and must not be quoted, including paths with spaces. The update worker supplies the validated installed directory and waits for the application to exit. The installer holds the application's named mutex during replacement, refuses to install over a running copy, and never terminates a game or app process. The `Directory` and `Version` values under `HKCU\Software\CheckpointCompanion\Installer` identify the installed copy. Custom exit codes are 2 (app or installer running), 3 (mutex check failed), 4 (required .NET runtime missing), 5 (file extraction failed), and 6 (installation registration failed).
 
-### Draft a tagged release
+### Draft a release
 
-After merging the reviewed source and choosing the next version, update all three version attributes together and push the matching `vmajor.minor.patch` tag. `.github/workflows/release.yml` then:
+After merging the reviewed source and choosing the next version, update all three version attributes together. Start `.github/workflows/release.yml` using either route:
+
+- **GitHub Actions:** open **Draft Windows release → Run workflow**, select the **main** branch, and enter the exact `vmajor.minor.patch` tag (for this version, `v1.3.0`). Manual runs refuse any other branch. After the build and tests pass, the workflow creates any missing tag at that run's exact commit, then creates a draft release using the verified tag.
+- **Existing tag:** push the matching `vmajor.minor.patch` tag. The tag trigger builds that commit and requires the tag still to exist when creating the draft.
+
+Both routes then:
 
 1. Requires the tag to exactly match `AssemblyInfo.cs`.
 2. Runs both browser bundles, packaging checks, the Windows build and native core tests.
 3. Builds the installer with NSIS 3.11, verifies all release checksums, and runs the real installer/worker upgrade and rollback smoke test.
-4. Uploads the five listed files to a **draft release** using the job's GitHub token. The workflow never publishes it or replaces an existing release.
+4. Verifies that any existing tag, including an annotated tag, resolves to the exact commit that passed the build. A tag pointing elsewhere stops the release; the workflow never moves it.
+5. Uploads the five listed files to a **draft release** using the job's GitHub token. The workflow never publishes it or replaces an existing release.
 
 Review the draft assets and exercise installation, upgrade, saved progress and a live game session before publishing the stable release. Clients ignore draft and prerelease builds. If an upload fails after creating a draft, inspect that draft and complete or remove it deliberately; rerunning the create step will not overwrite it. The release workflow does not deploy the website or replace `docs/downloads/`.
 
-References: [GitHub release creation](https://cli.github.com/manual/gh_release_create), [draft release workflow](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository), and [NSIS installer command-line options](https://nsis.sourceforge.io/Docs/Chapter3.html).
+References: [GitHub release creation](https://cli.github.com/manual/gh_release_create), [manual workflow inputs](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax#onworkflow_dispatchinputs), [creating a Git reference](https://docs.github.com/en/rest/git/refs#create-a-reference), [draft release workflow](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository), and [NSIS installer command-line options](https://nsis.sourceforge.io/Docs/Chapter3.html).
 
 ## Package source without a Windows toolchain
 
@@ -105,7 +111,7 @@ After building the full release, run the installer/worker smoke test in **PowerS
 
 It refuses to run when a Checkpoint profile, install registration, shortcut, or app/update mutex already exists. It creates an isolated 1.2.9 fixture, then runs the actual built update worker and NSIS installer to check parent-exit waiting, installation into a path with spaces, file backups, and preservation of reports, preferences, and an unowned install-folder file. A local invalid installer exercises launch-failure rollback. It removes its own test processes, files, shortcut, and registry keys afterward. It does not download a release or launch the application UI.
 
-The verification workflow runs browser suites, packaging checks, Debug and Release solution builds, native core tests, and the actual installer/worker smoke test on pushes and pull requests. It does not publish installers or deploy a site. The separate tag workflow creates the draft Windows release described above.
+The verification workflow runs browser suites, packaging checks, Debug and Release solution builds, native core tests, and the actual installer/worker smoke test on pushes and pull requests. It does not publish installers or deploy a site. The separate manually dispatched or tag-triggered workflow creates the draft Windows release described above.
 
 ## Create a new GitHub repository
 

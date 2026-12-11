@@ -1,15 +1,23 @@
 name: Draft Windows release
+run-name: Draft Windows ${{ github.event.inputs.tag || github.ref_name }}
 
 on:
   push:
     tags:
       - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Stable tag matching the version in AssemblyInfo.cs'
+        required: true
+        default: 'v1.3.0'
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: checkpoint-release-${{ github.ref }}
+  group: checkpoint-release-${{ github.event.inputs.tag || github.ref_name }}
   cancel-in-progress: false
 
 jobs:
@@ -19,8 +27,10 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
+    env:
+      RELEASE_TAG: ${{ github.event.inputs.tag || github.ref_name }}
     steps:
-      - name: Check out tagged source
+      - name: Check out requested source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -37,7 +47,14 @@ jobs:
         uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
       - name: Require tag and assembly versions to agree
         shell: pwsh
-        run: python companion-build/build.py --check-version --tag "$env:GITHUB_REF_NAME"
+        run: |
+          if ($env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -and $env:GITHUB_REF -ne 'refs/heads/main') {
+            throw 'Manual releases must run from main after the reviewed changes are merged.'
+          }
+          $checkedCommit = git rev-parse HEAD
+          if ($LASTEXITCODE -ne 0 -or $checkedCommit -ne $env:GITHUB_SHA) { throw 'The checked-out source does not match the requested commit.' }
+          python companion-build/build.py --check-version --tag "$env:RELEASE_TAG"
+          if ($LASTEXITCODE -ne 0) { throw 'The release tag must exactly match AssemblyInfo.cs.' }
       - name: Verify browser behavior and packaging
         shell: pwsh
         run: |
@@ -63,9 +80,9 @@ jobs:
           $compiler = & $vswhere -latest -products * -find 'MSBuild\Current\Bin\Roslyn\csc.exe' | Select-Object -First 1
           $references = "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8"
           $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
-          python companion-build/build.py --tag "$env:GITHUB_REF_NAME" --csc "$compiler" --references "$references" --makensis "$nsis"
+          python companion-build/build.py --tag "$env:RELEASE_TAG" --csc "$compiler" --references "$references" --makensis "$nsis"
           if ($LASTEXITCODE -ne 0) { throw 'Windows packaging failed.' }
-          python companion-build/build.py --verify-release --tag "$env:GITHUB_REF_NAME"
+          python companion-build/build.py --verify-release --tag "$env:RELEASE_TAG"
           if ($LASTEXITCODE -ne 0) { throw 'Release integrity verification failed.' }
       - name: Verify actual installer upgrade and rollback
         shell: pwsh
@@ -75,6 +92,31 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Resolve annotated tags to their commit. A prior tag may never silently
+          # select different source from the exact commit that passed this job.
+          $tagRef = 'refs/tags/' + $env:RELEASE_TAG
+          $peeledRef = $tagRef + '^{}'
+          $remoteRefs = @(git ls-remote --tags origin "$tagRef" "$peeledRef")
+          if ($LASTEXITCODE -ne 0) { throw 'Could not verify the remote release tag.' }
+          $tagObject = $null
+          $tagCommit = $null
+          foreach ($line in $remoteRefs) {
+            $parts = $line -split '\s+', 2
+            if ($parts.Count -ne 2 -or $parts[0] -notmatch '\A[0-9a-f]{40}\z') { throw 'The remote returned an invalid tag record.' }
+            if ($parts[1] -eq $tagRef) { $tagObject = $parts[0] }
+            elseif ($parts[1] -eq $peeledRef) { $tagCommit = $parts[0] }
+            else { throw 'The remote returned an unexpected release tag.' }
+          }
+          if (!$tagCommit) { $tagCommit = $tagObject }
+          if ($tagCommit) {
+            if ($tagCommit -ne $env:GITHUB_SHA) { throw 'The release tag points to a different commit. Existing tags are never moved.' }
+          } else {
+            if ($env:GITHUB_EVENT_NAME -ne 'workflow_dispatch') { throw 'The pushed release tag no longer exists.' }
+            # Create only: if someone created the tag after the read, this fails
+            # instead of changing their ref or releasing a different commit.
+            gh api --method POST "repos/$env:GITHUB_REPOSITORY/git/refs" -H 'Accept: application/vnd.github+json' -H 'X-GitHub-Api-Version: 2026-03-10' --raw-field "ref=$tagRef" --raw-field "sha=$env:GITHUB_SHA" --silent
+            if ($LASTEXITCODE -ne 0) { throw 'The release tag could not be created at the verified commit. No existing tag was changed.' }
+          }
           $assets = @(
             'companion-build/release/CheckpointCompanion-Setup.exe',
             'companion-build/release/Checkpoint-Companion-Setup.zip',
@@ -88,6 +130,7 @@ jobs:
 
           The installer and SHA256SUMS.txt are the required automatic-update assets. Review installation, upgrade, saved progress, and a live game session before publishing this draft. Published stable releases are available to the app without a GitHub login.
           '@ | Set-Content -LiteralPath $notes -Encoding utf8
-          # Create only: fail if this tag already has a release, preserving existing assets.
-          gh release create "$env:GITHUB_REF_NAME" @assets --repo "$env:GITHUB_REPOSITORY" --verify-tag --draft --title "Checkpoint Companion $env:GITHUB_REF_NAME" --notes-file "$notes"
+          # Create only after every check passes. Existing releases and assets
+          # are never replaced, and publication remains a separate action.
+          gh release create "$env:RELEASE_TAG" @assets --repo "$env:GITHUB_REPOSITORY" --verify-tag --target "$env:GITHUB_SHA" --draft --title "Checkpoint Companion $env:RELEASE_TAG" --notes-file "$notes"
           if ($LASTEXITCODE -ne 0) { throw 'Draft release upload failed. Existing releases were not replaced.' }

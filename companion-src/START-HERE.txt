@@ -54,7 +54,7 @@ Each included route flag has its source in routes/metro-exodus.json or routes/ce
 
 
 
-Route library in version 1.2
+Route library
 
 Open Route library in the browser dashboard. Import a Steam GetOwnedGames JSON, the Steam Store's signed-in userdata JSON, a Steam Community games XML, or an AppID/name list. Owned apps may include free games, DLC and software. Imported titles and checklist progress stay with your local workspace. The public game-name index resolves recognized IDs from the Steam Store export.
 

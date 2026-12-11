@@ -19,7 +19,7 @@ Open **Route library** in the dashboard to search by game. The game panel contai
 | Public name lookup for game, software and DLC IDs | `companion-src/assets/app-names.json` | ID-only library imports |
 | Community LiveSplit timing project links | `companion-src/assets/route-directory.json` | Exact title matching and independent directory search |
 | Web manifest generated from canonical routes/catalogs | `docs/route-index.json` in the GitHub package | Web Route library |
-| Compiled Windows installer | `docs/downloads/Checkpoint-Companion-Setup.zip` in the GitHub package | Windows users |
+| Compiled Windows installer | [Latest public release installer](https://github.com/MaksymZhadko/checkpoint-runlog/releases/latest/download/Checkpoint-Companion-Setup.zip) | Windows users |
 
 Each Steam goal receives the letter **A** followed by the first 12 hexadecimal characters of SHA-256 over UTF-8 `AppID|SteamAPIName`. The schema identifier is case-sensitive. This produces a stable code across newly installed copies, sorting, and offline imports. An achievement goal describes the target; a curated route describes where or how to act. Live distance or an automatic split needs data from the relevant game or adapter. The LiveSplit directory links to existing third-party timing projects. Checkpoint does not execute those projects.
 

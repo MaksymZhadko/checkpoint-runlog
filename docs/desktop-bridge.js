@@ -33,18 +33,19 @@ function desktopPage() {
     <a class="text-link" href="#speedrun/${esc(game.id)}">Open game run history</a></div></details>`).join('');
   return heading('Desktop companion') + `<section class="desktop-release panel" aria-labelledby="desktop-release-title">
     <div class="desktop-intro">
-      <p class="desktop-version">${icon('device',17)} Windows · Version 1.2</p>
+      <p class="desktop-version">${icon('device',17)} Windows · Version 1.3.0</p>
       <h2 id="desktop-release-title">Checkpoint for Windows</h2>
       <p>Start the timer when your Steam game launches. Keep the next route flag in view while you play, and capture it with your timer in OBS.</p>
-      <div class="desktop-downloads"><a class="btn primary" href="downloads/Checkpoint-Companion-Setup.zip" download>${icon('download',17)} Download installer</a>
-      <a class="text-link" href="downloads/CheckpointCompanion-Source.zip" download>C# source code</a><a href="https://github.com/MaksymZhadko/checkpoint-runlog" target="_blank" rel="noopener noreferrer" class="text-link">GitHub repository</a></div>
+      <div class="desktop-downloads"><a class="btn primary" href="https://github.com/MaksymZhadko/checkpoint-runlog/releases/latest/download/Checkpoint-Companion-Setup.zip">${icon('download',17)} Download installer</a>
+      <a class="text-link" href="https://github.com/MaksymZhadko/checkpoint-runlog/releases/latest/download/CheckpointCompanion-Source.zip">C# source code</a><a href="https://github.com/MaksymZhadko/checkpoint-runlog" target="_blank" rel="noopener noreferrer" class="text-link">GitHub repository</a></div>
       <p class="desktop-requirements">Unsigned installer · .NET Framework 4.8 or later</p>
     </div>${desktopPreview()}
   </section><div class="detail-grid desktop-guides">
     <section class="panel">${sectionTitle('settings','Quick start')}<div class="block">
       <ol class="guide-steps"><li><strong>Install the companion.</strong> Extract the ZIP and run the setup executable on your Windows PC.</li>
       <li><strong>Choose your game.</strong> Sign in to Steam, open Checkpoint, then launch your game. Set the timer to <strong>Game launch</strong> in Steam &amp; timing.</li>
-      <li><strong>Set up the overlay.</strong> Choose a screen corner in Recording. In OBS, add the overlay URL as a Browser Source above Game Capture.</li></ol>
+      <li><strong>Set up the overlay.</strong> Choose a screen corner in Recording. In OBS, add the overlay URL as a Browser Source above Game Capture.</li>
+      <li><strong>Keep it updated.</strong> Open <strong>Tools → Updates</strong> to manage automatic checks, downloads and installation on close. Public updates need no GitHub login.</li></ol>
       <a class="text-link" download href="downloads/Checkpoint-Celeste-Everest.zip">${icon('download',15)} Celeste live collectible add-on</a>
     </div></section>
     <section class="panel">${sectionTitle('upload','Import desktop data')}<div class="block">

@@ -3,11 +3,11 @@
 A Windows game companion and a browser dashboard for tracking Steam achievements, route flags, challenge rules, and personal speedruns. Game libraries and progress are stored locally.
 
 **Website** · [Open Checkpoint](https://maksymzhadko.github.io/checkpoint-runlog/) · [Browse route flags](https://maksymzhadko.github.io/checkpoint-runlog/#routes)  
-**Windows download** · [Checkpoint Companion installer](docs/downloads/Checkpoint-Companion-Setup.zip)  
+**Windows download** · [Checkpoint Companion installer](https://github.com/MaksymZhadko/checkpoint-runlog/releases/latest/download/Checkpoint-Companion-Setup.zip) · [Release notes](https://github.com/MaksymZhadko/checkpoint-runlog/releases/latest)\
 **Source** · [Visual Studio solution](CheckpointCompanion.sln) · [Build instructions](companion-build/BUILD.md)  
 **Routes** · [Route library and data sources](ROUTES.md) · [Game route files](companion-src/routes) · [Achievement goal index](companion-src/assets/goal-catalog/index.json)
 
-The published installer remains the **1.2.0 release**. The **1.3.0 review branch** adds the organized tracker and automatic Windows updates described below. Its Windows CI builds an installer for review; it has not published a new stable release or deployed the website.
+**Version 1.3.0** adds organized tracker menus, chapter-based achievement options and automatic Windows updates. Download the installer from the public release above. Users of 1.2.0 need to install this version once to enable future automatic updates.
 
 ## Getting started with the released installer
 
@@ -16,7 +16,7 @@ The published installer remains the **1.2.0 release**. The **1.3.0 review branch
 3. Open **Route flags** to select a step for your overlay. Under **Recording** use **Preview desktop HUD** to check its position. For OBS, copy the displayed URL into a 480 × 180 Browser source above Game Capture.
 4. Open the web dashboard's **Route library** to browse the same flag codes. Import individual or bundled personal snapshots to see Steam-verified states. Web and native HUD pins are stored separately.
 
-## Organized tracker on the review branch
+## Organized tracker
 
 The menu groups pages by what you are doing. The browser dashboard and Windows companion use the same three groups, while keeping their existing tools and destinations.
 
