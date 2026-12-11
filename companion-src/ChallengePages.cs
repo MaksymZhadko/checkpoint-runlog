@@ -171,7 +171,7 @@ namespace CheckpointDesktop {
             if(a!=null&&a.runId==runId&&ChallengeEngine.Fail(w,"The linked timer attempt was reset.",DateTime.UtcNow)){Persist();RefreshChallengeView();}
         }
         void ChallengeSignal(RouteEvent ev,bool native){
-            if(selected==null||!active||ev==null)return;
+            if(selected==null||!active||ev==null||ev.Baseline)return;
             if(ev.Kind!="FlagComplete"&&ev.Kind!="Death")return;
             var now=DateTime.UtcNow;
             if(ChallengeEngine.Observe(ChallengeState(),new ChallengeObservation{appId=selected.Id,runId=attemptId,kind=ev.Kind=="Death"?"death":"checkpoint",target=ev.Value,eventId=ev.Kind=="Death"?ev.Value:"",source=native?"save":"adapter",at=now.ToString("o")},now)){Persist();RefreshChallengeDetails();}

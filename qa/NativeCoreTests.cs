@@ -45,6 +45,7 @@ namespace CheckpointDesktop {
                 checks+=NativeTimingTests.Run();
                 checks+=NativeSpeedrunComTests.Run();
                 checks+=NativeChallengeTests.Run();
+                checks+=NativeCelesteTimingTests.Run();
                 checks+=NativeUpdateTests.Run();
                 checks+=NativeUpdateInstallTests.Run();
                 Console.WriteLine(checks+" native core checks passed.");return 0;

@@ -23,10 +23,10 @@ try {
         $compilerArguments += '/r:' + (Join-Path $ReferenceDirectory ($assembly + '.dll'))
     }
     foreach ($sourceFile in @('companion-src/Data.cs', 'companion-src/SteamGames.cs',
-                              'companion-src/RouteSignals.cs', 'companion-src/LibraryRoutes.cs', 'companion-src/OpportunityEngine.cs',
+                              'companion-src/RouteSignals.cs', 'companion-src/CelesteSaveReader.cs', 'companion-src/LibraryRoutes.cs', 'companion-src/OpportunityEngine.cs',
                               'companion-src/Updates.cs', 'companion-src/UpdateInstall.cs',
                               'companion-src/SpeedrunTiming.cs', 'companion-src/SpeedrunCom.cs', 'companion-src/ChallengeEngine.cs',
-                              'qa/NativeTimingTests.cs', 'qa/NativeSpeedrunComTests.cs', 'qa/NativeChallengeTests.cs',
+                              'qa/NativeTimingTests.cs', 'qa/NativeSpeedrunComTests.cs', 'qa/NativeChallengeTests.cs', 'qa/NativeCelesteTimingTests.cs',
                               'qa/NativeCoreTests.cs', 'qa/NativeOpportunityTests.cs', 'qa/NativeUpdateTests.cs', 'qa/NativeUpdateInstallTests.cs')) {
         $compilerArguments += Join-Path $repositoryRoot $sourceFile
     }

@@ -34,6 +34,9 @@ namespace CheckpointDesktop
     {
         public string Kind { get; set; }
         public string Value { get; set; }
+        // Persisted state observed on the first save poll may update a checklist,
+        // but it is not evidence that the runner completed a task this attempt.
+        public bool Baseline { get; set; }
     }
 
     public sealed class RoutePack
