@@ -1,0 +1,10 @@
+{
+  "name": "checkpoint-runlog",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Development commands for the Checkpoint Runlog browser and Windows companion sources.",
+  "scripts": {
+    "test": "node qa/run.cjs",
+    "test:browser": "node qa/run.cjs"
+  }
+}

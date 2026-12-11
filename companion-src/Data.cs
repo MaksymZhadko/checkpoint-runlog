@@ -8,6 +8,9 @@ namespace CheckpointDesktop {
     public class Preferences {
         public string SteamId = "", SteamRoot = "", Selected = "412020", Corner = "Top right";
         public bool Detect = true, Overlay = true, OverlayWhileIdle = false;
+        public bool OpportunityAlerts = true, ShowAchievementSpoilers = false;
+        public bool CheckForUpdates = true, DownloadUpdates = true, InstallUpdatesOnExit = true;
+        public string UpdateCheckedUtc = "", UpdateRetryUtc = "";
         public int Monitor = 0;
         public bool? DetectSteamAccount;
         public Dictionary<string, GamePrefs> Games = new Dictionary<string, GamePrefs>();
@@ -20,6 +23,8 @@ namespace CheckpointDesktop {
         public string StartMode = "Game launch", Category = "Any%", EventFile = "", SaveFolder = "", Zone = "", Endings = "", CelesteFile = "";
         public bool AutoEnd = false, CustomEndings = false;
         public string RouteView="", PinnedFlag="", RouteFocus="";
+        public string OpportunityChapter="", OpportunityDifficulty="", OpportunityMode="";
+        public bool FollowOpportunitySignals=true;
         public List<string> Done = new List<string>();
         public List<string> Checkpoints = new List<string>();
     }
@@ -51,8 +56,11 @@ namespace CheckpointDesktop {
             } finally {if(File.Exists(tmp))File.Delete(tmp);}
         }
         public static string Time(long ms) {
-            var ts=TimeSpan.FromMilliseconds(Math.Max(0,ms));
-            return String.Format("{0:00}:{1:00}:{2:00}.{3:00}",(int)ts.TotalHours,ts.Minutes,ts.Seconds,ts.Milliseconds/10);
+            ms=Math.Max(0,ms);
+            // Keep elapsed values integral: TimeSpan converts through double and can overflow
+            // on an invalid report duration before the report viewer can display it.
+            return String.Format(System.Globalization.CultureInfo.InvariantCulture,"{0:00}:{1:00}:{2:00}.{3:00}",
+                ms/3600000,(ms/60000)%60,(ms/1000)%60,(ms%1000)/10);
         }
     }
 }

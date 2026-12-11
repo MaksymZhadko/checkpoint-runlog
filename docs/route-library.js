@@ -52,8 +52,8 @@ function readOwnedGames(input){
   const response=data?.response;
   const items=Array.isArray(data)?data:response?.games || data?.games || (response?.game_count===0?[]:null);
   if(!Array.isArray(items)||items.length>50000)throw Error('Choose an owned-games JSON or Steam games XML file with up to 50,000 entries.');
-  if(response && Number.isInteger(response.game_count) && response.game_count>items.length)
-    throw Error('This owned-games response is incomplete. Import the full games list.');
+  if(response && (!Number.isInteger(response.game_count) || response.game_count<0 || response.game_count>50000 || response.game_count!==items.length))
+    throw Error('This owned-games response has an invalid or incomplete game count. Import the full games list.');
   const games=new Map();
   for(const inputItem of items){
     const item=Array.isArray(inputItem)?{appId:inputItem[0],name:inputItem[1]}:inputItem;
@@ -293,26 +293,27 @@ async function importRouteLibrary(data){
   const raw=typeof data==='string' && data.trimStart().startsWith('{') ? JSON.parse(data) : data;
   const owned=readOwnedGames(raw);
   const isProgress=raw?.format==='checkpoint.library-progress/1';
-  let total;
+  let total,snapshots=[];
   if(isProgress){
     if(!Array.isArray(raw.snapshots) || raw.snapshots.length>owned.length)throw Error('This library progress file has invalid game snapshots.');
     const known=new Set(owned.map(g=>g.appId)),seen=new Set();
-    const snapshots=raw.snapshots.map(readCatalogSnapshot);
+    snapshots=raw.snapshots.map(readCatalogSnapshot);
     for(const snap of snapshots){
       if(!known.has(snap.appId)||seen.has(snap.appId))throw Error('Each snapshot must belong to a different game in this library.');
       seen.add(snap.appId);
     }
-    persistRouteChange((personal,workspace)=>{
-      personal.owned=mergeOwnedGames(personal.owned,owned);total=personal.owned.length;
-      for(const snap of snapshots)applyCatalogSnapshot(workspace,snap);
-    });
   }
   if(owned.some(g=>g.name==='Steam app '+g.appId)){
     if(!routePublicNames)routePublicNames=routeJson('app-names.json').catch(()=>{routePublicNames=null;return {};});
     const names=await routePublicNames;
     for(const g of owned)if(g.name==='Steam app '+g.appId && typeof names[g.appId]==='string')g.name=names[g.appId].slice(0,512);
   }
-  if(!isProgress)persistRouteChange(p=>{p.owned=mergeOwnedGames(p.owned,owned);total=p.owned.length;});
+  // Resolve names before the single save, then merge into the latest workspace
+  // so edits made while the name file was loading are retained.
+  persistRouteChange((personal,workspace)=>{
+    personal.owned=mergeOwnedGames(personal.owned,owned);total=personal.owned.length;
+    for(const snap of snapshots)applyCatalogSnapshot(workspace,snap);
+  });
   routeUi.view='routes';routeMessage='Read '+owned.length+' games · '+total+' in your imported library.'+(isProgress?' Checked Steam snapshots for '+raw.snapshots.length+' games.':'');
   if(owned.length){routeUi.scope='owned';routeUi.gameQuery='';routeUi.gameLimit=45;
     if(!owned.some(g=>g.appId===routeUi.appId))routeUi.appId=owned[0].appId;}

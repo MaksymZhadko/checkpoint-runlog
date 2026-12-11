@@ -9,8 +9,15 @@ using System.Windows.Forms;
 
 namespace CheckpointDesktop {
     internal static class Program {
-        [STAThread] static void Main() {
-            bool first;using(var mutex=new Mutex(true,@"Local\CheckpointCompanion-66BDC614",out first)){
+        [STAThread] static void Main(string[] args) {
+            if(UpdateInstaller.TryRunWorker(args))return;
+            bool first;Mutex appMutex;
+            using(var updateGuard=new Mutex(false,UpdateInstaller.GuardName)) {
+                bool ownsGuard=false;try{ownsGuard=updateGuard.WaitOne(0);}catch(AbandonedMutexException){ownsGuard=true;}
+                if(!ownsGuard){MessageBox.Show("Checkpoint is installing an update. Open it again when installation finishes.","Updating Checkpoint");return;}
+                try{appMutex=new Mutex(true,UpdateInstaller.AppMutexName,out first);}finally{updateGuard.ReleaseMutex();}
+            }
+            using(var mutex=appMutex){
                 if(!first){MessageBox.Show("Checkpoint Companion is already running.");return;}
                 Application.EnableVisualStyles();Application.SetCompatibleTextRenderingDefault(false);
                 try{Disk.Init();Application.Run(new ConsoleWindow());}
@@ -40,8 +47,8 @@ namespace CheckpointDesktop {
         readonly Label crumb=Note();
         readonly GameHero hero=new GameHero();
         readonly AchievementList achPreview=new AchievementList();
-        readonly string[] navNames={"Dashboard","Route flags","Achievements","Steam & timing","Recording","Reports"};
-        readonly string[] navIcons={"run","flag","trophy","settings","display","report"};
+        readonly string[] navNames={"Dashboard","Route flags","Achievements","Steam & timing","Recording","Reports","Available now","Updates"};
+        readonly string[] navIcons={"run","flag","trophy","settings","display","report","trophy","settings"};
         readonly RecorderFeed feed=new RecorderFeed();
         readonly MiniOverlay overlay=new MiniOverlay();
         readonly List<RoutePack> packs=new List<RoutePack>();
@@ -67,7 +74,7 @@ namespace CheckpointDesktop {
             try{feed.Start();sourceUrl.Text=feed.Url;}catch(Exception e){sourceUrl.Text="Recorder feed unavailable: "+e.Message;}
             ReadLibrary();LoadPacks();PopulateGames(new List<SteamGame>());
             games.SelectedIndexChanged+=(s,e)=>{if(rendering)return;var item=games.SelectedItem as GameChoice;if(item!=null)SelectGame(item.Game);};
-            zones.SelectedIndexChanged+=(s,e)=>{if(!rendering&&route!=null){route.SetZone(Convert.ToString(zones.SelectedItem));RememberRoute();DrawFlags();Message("Selected route area · "+route.Zone);}};
+            zones.SelectedIndexChanged+=(s,e)=>{if(!rendering&&route!=null){route.SetZone(Convert.ToString(zones.SelectedItem));RememberRoute();DrawFlags();ManualRouteContext();Message("Selected route area · "+route.Zone);}};
             goals.SelectedIndexChanged+=(s,e)=>{if(!rendering&&route!=null){prefs.For(selected.Id).RouteFocus=Convert.ToString(goals.SelectedItem);Persist();DrawFlags();}};
             routeView.SelectedIndexChanged+=(s,e)=>{if(rendering||route==null)return;prefs.For(selected.Id).RouteView=Convert.ToString(routeView.SelectedItem);Persist();DrawFlags();};
             routeSearch.TextChanged+=(s,e)=>{if(!rendering&&route!=null)DrawFlags();};
@@ -81,7 +88,7 @@ namespace CheckpointDesktop {
             showHud.CheckedChanged+=(s,e)=>{prefs.Overlay=showHud.Checked;Persist();};
             corner.SelectedIndexChanged+=(s,e)=>{prefs.Corner=Convert.ToString(corner.SelectedItem);Persist();};
             monitor.SelectedIndexChanged+=(s,e)=>{prefs.Monitor=monitor.SelectedIndex;Persist();};
-            Shown+=async(s,e)=>{LayoutTabs();ActivatePage();RegisterKeys();ReloadHistory();await ScanGames();beat.Start();};
+            Shown+=async(s,e)=>{LayoutTabs();ActivatePage();RegisterKeys();ReloadHistory();_=InitializeUpdates();await ScanGames();if(!shuttingDown)beat.Start();};
             FormClosing+=OnClosingWindow;
             beat.Tick+=(s,e)=>Tick();
         }

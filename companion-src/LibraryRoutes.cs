@@ -101,10 +101,14 @@ namespace CheckpointDesktop {
                         return Merge(entries);
                     }
                     if(root.TryGetValue("format",out format)&&Convert.ToString(format)!="checkpoint.library/1")throw new InvalidDataException("Unsupported library format.");
-                    if(root.TryGetValue("response",out response))root=response as Dictionary<string,object>;
+                    // Saved Valve exports need the same completeness check as live API responses.
+                    if(root.TryGetValue("response",out response)){
+                        root=response as Dictionary<string,object>;
+                        requireSteamCount=true;
+                    }
                     if(requireSteamCount){
                         object count;
-                        if(root==null||!root.TryGetValue("game_count",out count)||!(count is int)||(int)count<0)throw new InvalidDataException("Missing Steam library size.");
+                        if(root==null||!root.TryGetValue("game_count",out count)||!(count is int)||(int)count<0||(int)count>MaxGames)throw new InvalidDataException("Missing or invalid Steam library size.");
                         expected=(int)count;
                         if(expected==0&&!root.ContainsKey("games"))return Merge(entries);
                     }

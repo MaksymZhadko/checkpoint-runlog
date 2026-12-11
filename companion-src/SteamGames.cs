@@ -22,7 +22,7 @@ namespace CheckpointDesktop
         public string ApiName, Name, Description, Icon, LocalIcon;
         public double? GlobalPercent;
         // Legacy profile caches contain verified states and omit Unknown, whose default is false.
-        public bool Unlocked, Unknown;
+        public bool Unlocked, Unknown, Hidden;
     }
 
     public static class SteamTools

@@ -30,14 +30,14 @@ namespace CheckpointDesktop
         private static readonly string BundleDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "assets", "steam-catalog");
 
         internal static readonly string GoalCatalogDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"assets","goal-catalog");
-        internal sealed class GoalEntry {public string id {get;set;} public string name {get;set;} public string description {get;set;}}
+        internal sealed class GoalEntry {public string id {get;set;} public string name {get;set;} public string description {get;set;} public bool hidden {get;set;}}
         internal sealed class GoalCatalog {public string appId {get;set;} public List<GoalEntry> achievements {get;set;}}
 
         // Field names correspond to Valve's IPlayerService JSON contract.
         internal sealed class CatalogLeaf {
             public string internal_name {get;set;} public string localized_name {get;set;} public string localized_desc {get;set;}
             public string icon {get;set;} public string player_percent_unlocked {get;set;}
-            public uint? internal_key {get;set;} public bool archived {get;set;}
+            public uint? internal_key {get;set;} public bool archived {get;set;} public bool hidden {get;set;}
         }
         internal sealed class CatalogBody {public uint? schema_hash {get;set;} public List<CatalogLeaf> achievements {get;set;}}
         internal sealed class CatalogFile {public CatalogBody response {get;set;}}
@@ -89,12 +89,12 @@ namespace CheckpointDesktop
             if(compact.achievements.Any(a=>a==null||String.IsNullOrWhiteSpace(a.id))||
                compact.achievements.Select(a=>a.id).Distinct(StringComparer.OrdinalIgnoreCase).Count()!=compact.achievements.Count)return null;
             // Compact public data has no Valve schema hash. Never use its list as a player unlock bitmap.
-            return new CatalogBody{achievements=compact.achievements.Select(a=>new CatalogLeaf{internal_name=a.id,localized_name=a.name,localized_desc=a.description}).ToList()};
+            return new CatalogBody{achievements=compact.achievements.Select(a=>new CatalogLeaf{internal_name=a.id,localized_name=a.name,localized_desc=a.description,hidden=a.hidden}).ToList()};
         }
         private static SteamAchievement FromCatalog(string app,CatalogLeaf def) {
             double percent;
             var row=new SteamAchievement{ApiName=def.internal_name,Name=String.IsNullOrWhiteSpace(def.localized_name)?def.internal_name:def.localized_name,
-                Description=def.localized_desc??"",Unknown=true};
+                Description=def.localized_desc??"",Unknown=true,Hidden=def.hidden};
             if(Double.TryParse(def.player_percent_unlocked,NumberStyles.Float,CultureInfo.InvariantCulture,out percent)&&percent>=0&&percent<=100)row.GlobalPercent=percent;
             if(def.icon!=null&&IconName.IsMatch(def.icon)){
                 row.Icon="https://shared.fastly.steamstatic.com/community_assets/images/apps/"+app+"/"+def.icon;
@@ -110,7 +110,7 @@ namespace CheckpointDesktop
                 if(profile==null||profile.Unknown||String.IsNullOrWhiteSpace(Id(profile)))continue;
                 SteamAchievement row;
                 if(!mapped.TryGetValue(Id(profile),out row)){
-                    row=new SteamAchievement{ApiName=profile.ApiName,Name=String.IsNullOrWhiteSpace(profile.Name)?profile.ApiName:profile.Name,Description=profile.Description};
+                    row=new SteamAchievement{ApiName=profile.ApiName,Name=String.IsNullOrWhiteSpace(profile.Name)?profile.ApiName:profile.Name,Description=profile.Description,Hidden=profile.Hidden};
                     mapped[Id(profile)]=row;
                 }
                 row.Unlocked=profile.Unlocked;row.Unknown=false;
@@ -214,7 +214,7 @@ namespace CheckpointDesktop
             var earned=new HashSet<uint>(entries.Where(x=>x.unlocked).Select(x=>x.internal_key.Value));
             if(groups.Any(g=>g!=null&&g.completed_achievements.GetValueOrDefault()>earned.Count))return null;
             return catalog.achievements.Where(x=>!x.archived).Select(d=>new SteamAchievement{ApiName=d.internal_name,Name=String.IsNullOrWhiteSpace(d.localized_name)?d.internal_name:d.localized_name,
-                Description=d.localized_desc,Unlocked=earned.Contains(d.internal_key.Value)}).ToList();
+                Description=d.localized_desc,Unlocked=earned.Contains(d.internal_key.Value),Hidden=d.hidden}).ToList();
         }
         public static AchievementSnapshot Refresh(string appId,string steamId,string apiKey,bool forceCatalog=false){
             if(!ValidApp(appId))return new AchievementSnapshot{Message="Choose a valid Steam game."};

@@ -1,0 +1,89 @@
+name: Checkpoint verification
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checkpoint-verification-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-and-packaging:
+    name: Browser and packaging checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Verify hosted and native browser bundles
+        run: node qa/run.cjs
+      - name: Verify source packaging
+        run: python -m unittest discover -s companion-build -p 'test_*.py' -v
+      - name: Build source archive
+        run: python companion-build/build.py --source-only
+
+  windows:
+    name: Windows build and native core checks
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@30375c66a4eea26614e0d39710365f22f8b0af57 # v3
+      - name: Build Debug
+        run: msbuild CheckpointCompanion.sln /m /p:Configuration=Debug '/p:Platform=Any CPU' /verbosity:minimal
+      - name: Build Release
+        run: msbuild CheckpointCompanion.sln /m /p:Configuration=Release '/p:Platform=Any CPU' /verbosity:minimal
+      - name: Run native core regressions
+        shell: pwsh
+        run: ./companion-build/test-native.ps1
+      - name: Install NSIS packaging tool
+        shell: pwsh
+        run: |
+          choco upgrade nsis --version=3.11 --allow-downgrade --yes --no-progress
+          if ($LASTEXITCODE -notin @(0, 1641, 3010)) { throw 'NSIS installation failed.' }
+      - name: Build and verify Windows installer
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $compiler = & $vswhere -latest -products * -find 'MSBuild\Current\Bin\Roslyn\csc.exe' | Select-Object -First 1
+          $references = "${env:ProgramFiles(x86)}\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8"
+          $nsis = "${env:ProgramFiles(x86)}\NSIS\makensis.exe"
+          python companion-build/build.py --csc "$compiler" --references "$references" --makensis "$nsis"
+          if ($LASTEXITCODE -ne 0) { throw 'Installer packaging failed.' }
+          python companion-build/build.py --verify-release
+          if ($LASTEXITCODE -ne 0) { throw 'Installer verification failed.' }
+      - name: Exercise isolated installed update and recovery
+        shell: pwsh
+        run: ./companion-build/test-update-install.ps1
+      - name: Upload reviewed Windows build
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Checkpoint-Companion-Review
+          if-no-files-found: error
+          retention-days: 14
+          path: |
+            companion-build/release/CheckpointCompanion-Setup.exe
+            companion-build/release/Checkpoint-Companion-Setup.zip
+            companion-build/release/CheckpointCompanion-Portable.zip
+            companion-build/release/CheckpointCompanion-Source.zip
+            companion-build/release/SHA256SUMS.txt

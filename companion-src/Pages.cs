@@ -42,13 +42,20 @@ namespace CheckpointDesktop {
             SuspendLayout();
             var rail=new Panel{Dock=DockStyle.Left,Width=194,BackColor=Palette.Rail};
             var line=new Panel{Dock=DockStyle.Right,Width=1,BackColor=Palette.Line};rail.Controls.Add(line);
-            var brand=new BrandPanel();rail.Controls.Add(brand);
-            var navBox=new Panel{BackColor=Palette.Rail,Top=98,Left=10,Width=174,Height=6*47};
+            var brand=new BrandPanel();
+            var navScroll=new Panel{Dock=DockStyle.Fill,BackColor=Palette.Rail,AutoScroll=true};
+            var navBox=new Panel{BackColor=Palette.Rail,Top=0,Left=10,Width=174};
             for(int i=0;i<navNames.Length;i++){
-                int index=i;var b=new RailButton(navNames[i],navIcons[i]){Left=0,Top=i*47,Width=navBox.Width,Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right};
+                int index=i;var b=new RailButton(navNames[i],navIcons[i]){Left=0,Width=navBox.Width,Anchor=AnchorStyles.Top|AnchorStyles.Left|AnchorStyles.Right};
                 b.Click+=(s,e)=>Go(index);nav.Add(b);navBox.Controls.Add(b);
             }
-            var label=Note();label.Text="WORKSPACE";label.Font=Palette.Body(8,FontStyle.Bold);label.SetBounds(23,72,155,25);rail.Controls.Add(label);rail.Controls.Add(navBox);
+            int navY=4;
+            string[] groups={"PLAY","PLAN","TOOLS"};int[][] items={new[]{0,6,2},new[]{1},new[]{3,4,5,7}};
+            for(int group=0;group<groups.Length;group++){
+                var label=Note();label.Text=groups[group];label.Font=Palette.Body(8,FontStyle.Bold);label.SetBounds(13,navY,155,25);navBox.Controls.Add(label);navY+=29;
+                foreach(int index in items[group]){nav[index].Top=navY;navY+=45;}navY+=8;
+            }
+            navBox.Height=navY;navScroll.Controls.Add(navBox);rail.Controls.Add(navScroll);rail.Controls.Add(brand);
             var local=new RailButton("Local dashboard","web"){Dock=DockStyle.Bottom,Height=50};local.Click+=(s,e)=>OpenDashboard();rail.Controls.Add(local);
             var main=new Panel{Dock=DockStyle.Fill,BackColor=Bg};var top=new Panel{Height=61,Dock=DockStyle.Top,Padding=new Padding(18,8,18,8),BackColor=Bg};
             var divider=new Panel{Height=1,Dock=DockStyle.Bottom,BackColor=Palette.Line};top.Controls.Add(divider);
@@ -95,8 +102,8 @@ namespace CheckpointDesktop {
             timer.Place(runState,27);Primary(startButton);Actions(timer,startButton,pauseButton,splitButton,endButton);
             startButton.Click+=(s,e)=>BeginRun("Manual");pauseButton.Click+=(s,e)=>PauseRun();splitButton.Click+=(s,e)=>AddSplit();endButton.Click+=(s,e)=>FinishRun("Manual","Completed");
             var focus=Section("Current focus","flag");focus.Place(focusFlag,79);Action(Actions(focus),"Choose route flag",(s,e)=>Go(1));run.Place(new Pair(timer,focus));
-            var preview=Section("Achievement catalog","trophy");preview.Place(achPreview,108);achPreview.AccessibleName="Achievement catalog preview";achPreview.DoubleClick+=(s,e)=>Go(2);
-            Action(Actions(preview),"View all achievements",(s,e)=>Go(2));run.Place(preview);
+            var preview=Section("Available now","trophy");preview.Place(opportunityPreviewNote);preview.Place(achPreview,108);achPreview.AccessibleName="Current achievement opportunities";achPreview.DoubleClick+=(s,e)=>Go(OpportunityPageIndex);
+            Action(Actions(preview),"View options / set chapter",(s,e)=>Go(OpportunityPageIndex));run.Place(preview);
             var session=Section("Session events","report");session.Place(logList,74);session.Place(hotkeys);run.Place(session);
             var detection=Section("Game detection","settings");detection.Place(autoSelect,26);Action(Actions(detection),"Rescan Steam",async(s,e)=>await ScanGames());var library=Actions(detection);
             Action(library,"Import game library",(s,e)=>ImportLibrary());Action(library,"Export game library",(s,e)=>ExportLibrary());
@@ -116,6 +123,8 @@ namespace CheckpointDesktop {
             var a=Page("Achievements");var catalog=Section("Steam achievement catalog","trophy");achSummary.Font=Palette.Body(12,FontStyle.Bold);achSummary.ForeColor=Ink;catalog.Place(achSummary);catalog.Place(syncStatus);
             achSearch.Width=220;achSearch.AccessibleName="Search achievements";achFilter.AccessibleName="Achievement status";achFilter.Width=130;achFilter.Items.AddRange(new object[]{"All","Unlocked","Locked","Unknown"});achFilter.SelectedIndex=0;
             var searchLabel=Note();searchLabel.Text="Search achievements";searchLabel.Font=Palette.Body(9,FontStyle.Bold);catalog.Place(searchLabel);
+            Field(catalog,"Achievement category",achievementCategory);
+            TextNote(catalog,"An achievement can appear in several categories. Categories without a reviewed mapping are suggested from its description.");
             Actions(catalog,achSearch,achFilter);achSearch.TextChanged+=(s,e)=>DrawAchievements();achFilter.SelectedIndexChanged+=(s,e)=>DrawAchievements();
             catalog.Place(achList,285);var ar=Actions(catalog);Action(ar,"Check Steam now",async(s,e)=>await SyncSteam(true));Action(ar,"Export catalog",(s,e)=>ExportSteamCatalog());Action(ar,"Steam settings",(s,e)=>Go(3));a.Place(catalog);
             achList.DoubleClick+=(s,e)=>ShowAchievement();achList.KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Enter){ShowAchievement();e.Handled=true;}};
@@ -135,17 +144,13 @@ namespace CheckpointDesktop {
             var hpage=Page("Reports");var reports=Section("Saved runs","report");reports.Place(history,235);var hr=Actions(reports);
             Action(hr,"Open report",(s,e)=>ShowReport());Action(hr,"Open reports folder",(s,e)=>OpenFolder(Disk.Reports));Action(hr,"Refresh",(s,e)=>ReloadHistory());hpage.Place(reports);
             history.DoubleClick+=(s,e)=>ShowReport();
+            BuildOpportunityPage();
+            BuildUpdatePage();
             syncStatus.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);achSummary.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);hotkeys.TextChanged+=(s,e)=>LayoutPage(tabs.SelectedTab);
             foreach(TabPage page in tabs.TabPages)LayoutPage(page);
         }
         internal void RefreshCatalogPreview(){
-            achPreview.BeginUpdate();try{
-                achPreview.Items.Clear();
-                foreach(var a in steamRows.OrderBy(x=>!x.Unknown&&x.Unlocked).Take(2)){
-                    string art=String.IsNullOrEmpty(a.LocalIcon)?null:Path.Combine(AppDomain.CurrentDomain.BaseDirectory,a.LocalIcon);
-                    achPreview.Items.Add(new AchievementDisplay(String.IsNullOrEmpty(a.Name)?a.ApiName:a.Name,a.Description,a.Unknown?"Unknown":a.Unlocked?"Unlocked":"Locked",art));
-                }
-            }finally{achPreview.EndUpdate();}
+            RefreshOpportunityView(true);
         }
         void ShowAchievement(){
             var item=achList.SelectedItem as AchievementDisplay;if(item==null)return;
